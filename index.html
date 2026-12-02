@@ -95,6 +95,8 @@ details li{margin:6px 0;max-width:80ch}
 .bl .out b.dn,.bagsum b.dn{color:var(--red)}.bl .out b.up,.bagsum b.up{color:var(--gain)}
 .bl .echo{min-height:18px}
 .bl small{white-space:normal;overflow-wrap:anywhere}
+.bl2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
+.bl2 label{flex:1 1 190px;max-width:300px}.bl2 .out{flex:1 1 170px}
 .bl .rm{min-height:40px}
 @container (max-width:900px){.bl{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.bl .it{grid-column:1/-1}.bl .rm{grid-column:1/-1;justify-self:start}.bl .out b{line-height:1.4}}
 @media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best{grid-column:1/-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
@@ -122,6 +124,7 @@ details li{margin:6px 0;max-width:80ch}
  <div class="grp"><span class="lbl">Qualidade da ordem do BM</span><div class="chips" id="c-qual"></div></div>
  <div class="grp"><span class="lbl">Categorias</span><div class="chips" id="c-cats"></div></div>
  <div class="grp"><span class="lbl">Como você compra</span><div class="chips" id="c-mode"></div></div>
+ <div class="grp"><span class="lbl">Como você vende no BM</span><div class="chips" id="c-sell"></div><p class="hint">Pedido de venda mira a média de 7 dias quando ela é maior que a ordem atual, e você espera o BM chegar no seu preço.</p></div>
  <div class="grp"><span class="lbl">Imposto de venda</span><div class="chips" id="c-prem"></div></div>
  <div class="grp"><label class="lbl" for="age">Idade máxima dos preços</label>
   <select id="age"><option value="0.5">30 minutos</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="24">24 horas</option></select>
@@ -140,7 +143,7 @@ details li{margin:6px 0;max-width:80ch}
  <section class="card bag" id="bag" hidden>
   <div class="bagh"><div><span class="lbl">Minha bag</span><div class="bagsum" id="bagSum"></div></div><button type="button" class="ghost" id="bagRefresh">Atualizar preços do BM</button></div>
   <div id="bagBody"></div>
-  <p class="hint" id="bagNote">Retorno = preço atual da ordem do BM × quantidade, já descontado o imposto. Você pode digitar valores como <b>4,61kk</b>, <b>770k</b> ou <b>999.963</b>.</p>
+  <p class="hint" id="bagNote">Venda direta usa a ordem atual do BM menos o imposto. Pedido de venda usa o preço que você colocar, menos o imposto e 2,5% de taxa do pedido. Ordem de compra soma 2,5% ao que você gastou. Você pode digitar valores como <b>4,61kk</b>, <b>770k</b> ou <b>999.963</b>.</p>
  </section>
  <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
  <div id="msg"></div>
@@ -159,6 +162,7 @@ details li{margin:6px 0;max-width:80ch}
  <details><summary>Como o cálculo funciona (e cuidados)</summary><ul>
   <li><b>Lucro</b> = ordem de compra do Black Market × (1 − imposto) − custo na cidade. O imposto de venda é 4% com premium e 8% sem.</li>
   <li><b>Compra instantânea</b> usa a menor ordem de venda da cidade. <b>Ordem de compra</b> usa a maior ordem de compra da cidade + 1 prata, mais 2,5% de taxa de criação: margem maior, mas você espera ser atendido. Ordens de compra abaixo de 60% do menor preço de venda da cidade são ignoradas, porque dificilmente alguém venderia para elas.</li>
+  <li><b>Pedido de venda no BM</b>: você cria um pedido a um preço seu e espera o BM chegar nele. Paga 2,5% de taxa ao criar, mais o imposto ao vender. No modo pedido, o site usa como preço-alvo a média de 7 dias do BM quando ela é maior que a ordem atual (só para os 150 melhores, que têm histórico carregado).</li>
   <li><b>Minha bag</b>: clique em <b>Comprei</b> num item, informe a quantidade e o preço médio (ou o total gasto) e veja o retorno estimado se vender tudo para a ordem atual do BM. A bag fica salva neste navegador e os preços do BM são atualizados ao abrir a página. O BM pode não ter ordens suficientes para comprar tudo pelo mesmo preço.</li>
   <li><b>Vendas/dia</b> e <b>média 7d</b> vêm do histórico do BM e são carregados para os 150 melhores flips. Uma média marcada com <span class="spike">▲</span> indica que o preço atual está mais de 30% acima dela: é um pico: a ordem pode sumir antes de você chegar.</li>
   <li>Os preços vêm do Albion Online Data Project, enviados por jogadores que usam o Albion Data Client. Podem estar defasados: confira o preço no jogo antes de comprar. Se você instalar o client, os mercados que você abrir atualizam aqui na hora.</li>
@@ -191,7 +195,7 @@ const ago=t=>{if(!t)return'sem data';const m=(Date.now()-t)/6e4;return m<1?'agor
 const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const parseId=id=>{const m=id.match(/^T(\d)_(.+?)(?:@(\d))?$/);return {t:+m[1],b:m[2],e:+(m[3]||0)}};
 
-const DEF={server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',prem:'sim',age:'4',hq:false,q:'',minProfit:5000,minRoi:10,maxCost:'',lang:'pt',sort:'profit',dir:-1};
+const DEF={server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',sell:'direct',prem:'sim',age:'4',hq:false,q:'',minProfit:5000,minRoi:10,maxCost:'',lang:'pt',sort:'profit',dir:-1};
 const KEY='bmflip.v1';
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -216,6 +220,7 @@ chipGroup('c-ench','ench',[0,1,2,3,4].map(e=>[e,'.'+e]),true,stale);
 chipGroup('c-qual','qual',[1,2,3,4,5].map(q=>[q,QN[q]]),true,stale);
 chipGroup('c-cats','cats',CATS,true,stale);
 chipGroup('c-mode','mode',[['instant','Compra instantânea'],['order','Ordem de compra (+2,5%)']],false,compute);
+chipGroup('c-sell','sell',[['direct','Venda direta'],['order','Pedido de venda (+2,5%)']],false,()=>{compute();bagCalc()});
 chipGroup('c-prem','prem',[['sim','Com premium (4%)'],['nao','Sem premium (8%)']],false,compute);
 
 for(const k of ['age','q','minProfit','minRoi','maxCost','lang']){const el=$('#'+k);el.value=S[k];
@@ -285,7 +290,7 @@ async function scan(){
         for(const h of arr){const d=(h.data||[]).filter(x=>ts(x.timestamp)>=cut);if(!d.length)continue;
           const n=d.reduce((s,x)=>s+x.item_count,0);if(!n)continue;
           VOL.set(h.item_id+'|'+h.quality,{v:n/d.length,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n})}},'3/3 Volume de vendas no BM');
-      render();
+      compute();bagCalc();
     }
     $('#prog').hidden=true;
   }catch(e){
@@ -301,7 +306,7 @@ function compute(){
   const maxAge=parseFloat(S.age)*36e5,now=Date.now(),tax=S.prem==='sim'?0.04:0.08,rows=[];
   for(const [k,v] of RAW.bm){
     if(now-v.d>maxAge)continue;
-    const [id,qs]=k.split('|'),q=+qs,rev=v.p*(1-tax),cands=[];
+    const [id,qs]=k.split('|'),q=+qs,av=VOL.get(k),so=S.sell==='order',sp=so?Math.round(Math.max(v.p,av?av.a:0)):v.p,rev=sp*(1-tax-(so?0.025:0)),cands=[];
     for(const c of RAW.cities)for(let qq=q;qq<=(S.hq?5:q);qq++){
       const o=RAW.city.get(id+'|'+qq+'|'+c);if(!o)continue;
       let price,cost,d;
@@ -313,7 +318,7 @@ function compute(){
     if(!cands.length)continue;
     cands.sort((a,b)=>b.profit-a.profit);
     const p=parseId(id),it=BYB[p.b];if(!it)continue;
-    rows.push({id,q,bm:v.p,bmd:v.d,rev,best:cands[0],cands,...p,it});
+    rows.push({id,q,bm:v.p,bmd:v.d,sp,rev,best:cands[0],cands,...p,it});
   }
   ROWS=rows;render();
 }
@@ -321,7 +326,7 @@ const nameOf=r=>S.lang==='en'?r.it.en:r.it.pt;
 const fullName=r=>S.lang==='en'?`${TEN[r.t]} ${r.it.en}`:`${r.it.pt} do ${TPT[r.t]}`;
 const vol=r=>VOL.get(r.id+'|'+r.q);
 const oldest=r=>Math.min(r.best.d,r.bmd);
-const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.bm,vol:r=>vol(r)?.v??null,pot:r=>vol(r)?r.best.profit*vol(r).v:null,age:oldest,name:r=>nameOf(r),city:r=>r.best.c};
+const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.sp,vol:r=>vol(r)?.v??null,pot:r=>vol(r)?r.best.profit*vol(r).v:null,age:oldest,name:r=>nameOf(r),city:r=>r.best.c};
 function filtered(){
   const q=S.q.trim().toLowerCase(),minP=+S.minProfit||0,minR=(+S.minRoi||0)/100,maxC=+S.maxCost||0;
   const f=ROWS.filter(r=>r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!q||nameOf(r).toLowerCase().includes(q)||r.it.en.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
@@ -335,13 +340,13 @@ function rowHTML(r){
   let h=`<tr class="row" data-k="${esc(k)}">
 <td data-l="Item"><div class="it"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${esc(r.id)}.png?quality=${r.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${r.t}.${r.e} · ${QN[r.q]}${c.q!==r.q?` · compra ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="cp add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bag ✓':'Comprei'}</button><button type="button" class="cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></div></td>
 <td data-l="Comprar em"><span class="city"><span class="dot" style="background:${CCOL[c.c]}"></span>${esc(c.c)}</span>${c.c==='Caerleon'?'<span class="tag">sem viagem</span>':''}<div class="px">${fmt(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></td>
-<td data-l="Vender no BM" class="n"><div class="px">${fmt(r.bm)}</div><small class="${fresh(r.bmd)}">${ago(r.bmd)}</small>${spike}</td>
+<td data-l="Vender no BM" class="n"><div class="px">${fmt(r.sp)}</div><small class="${fresh(r.bmd)}">${ago(r.bmd)}</small>${S.sell==='order'?`<small>pedido de venda${r.sp>r.bm?` · BM paga ${fmt(r.bm)} agora`:''}</small>`:''}${spike}</td>
 <td data-l="Lucro" class="n"><span class="gain">${c.profit>=0?'+':''}${fmt(c.profit)}</span></td>
 <td data-l="ROI" class="n"><b>${pct(c.roi)}</b></td>
 <td data-l="Vendas/dia" class="n">${v?(v.v<10?v.v.toLocaleString('pt-BR',{maximumFractionDigits:1}):fmt(v.v)):'—'}</td>
 <td data-l="Potencial/dia" class="n">${v?fmt(c.profit*v.v):'—'}</td>
 <td data-l="Atualizado" class="n"><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></td></tr>`;
-  if(OPEN.has(k))h+=`<tr class="det"><td colspan="8"><div class="sc"><table><thead><tr><th>Cidade</th><th>Qualidade</th><th class="n">${S.mode==='instant'?'Menor venda':'Sua ordem'}</th><th class="n">Custo total</th><th class="n">Lucro</th><th class="n">ROI</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td><span class="city"><span class="dot" style="background:${CCOL[x.c]}"></span>${esc(x.c)}</span></td><td>${QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td class="n ${x.profit>0?'gain':''}">${fmt(x.profit)}</td><td class="n">${pct(x.roi)}</td><td>${ago(x.d)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Venda no BM: ${fmt(r.bm)} − ${S.prem==='sim'?'4%':'8%'} de imposto = ${fmt(r.rev)} líquido.${v?` Média 7d no BM: ${fmt(v.a)} · ~${v.v.toLocaleString('pt-BR',{maximumFractionDigits:1})} vendidos/dia.`:''} Nome no jogo: <b>${esc(fullName(r))}</b> (encantamento .${r.e}).</p></td></tr>`;
+  if(OPEN.has(k))h+=`<tr class="det"><td colspan="8"><div class="sc"><table><thead><tr><th>Cidade</th><th>Qualidade</th><th class="n">${S.mode==='instant'?'Menor venda':'Sua ordem'}</th><th class="n">Custo total</th><th class="n">Lucro</th><th class="n">ROI</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td><span class="city"><span class="dot" style="background:${CCOL[x.c]}"></span>${esc(x.c)}</span></td><td>${QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td class="n ${x.profit>0?'gain':''}">${fmt(x.profit)}</td><td class="n">${pct(x.roi)}</td><td>${ago(x.d)}</td></tr>`).join('')}</tbody></table></div><p class="hint">${S.sell==='order'?`Pedido de venda a ${fmt(r.sp)}${r.sp>r.bm?` (média de 7 dias; o BM paga ${fmt(r.bm)} agora)`:''}`:`Venda direta no BM: ${fmt(r.bm)}`} − ${S.prem==='sim'?'4%':'8%'} de imposto${S.sell==='order'?' − 2,5% de taxa do pedido':''} = ${fmt(r.rev)} líquido.${v?` Média 7d no BM: ${fmt(v.a)} · ~${v.v.toLocaleString('pt-BR',{maximumFractionDigits:1})} vendidos/dia.`:''} Nome no jogo: <b>${esc(fullName(r))}</b> (encantamento .${r.e}).</p></td></tr>`;
   return h;
 }
 function render(){
@@ -356,7 +361,7 @@ function render(){
   const best=list.reduce((a,b)=>!a||b.best.profit>a.best.profit?b:a,null),top=list.reduce((a,b)=>!a||b.best.roi>a.best.roi?b:a,null);
   $('#bName').textContent=best?`${nameOf(best)} ${best.t}.${best.e} · ${QN[best.q]}`:'Nenhum flip nos filtros';
   $('#bProfit').textContent=best?'+'+fmt(best.best.profit):'—';
-  $('#bRoute').textContent=best?`${best.best.c} ${fmt(best.best.price)} → Black Market ${fmt(best.bm)} · ROI ${pct(best.best.roi)}`:'';
+  $('#bRoute').textContent=best?`${best.best.c} ${fmt(best.best.price)} → Black Market ${fmt(best.sp)} · ROI ${pct(best.best.roi)}`:'';
   $('#kCount').textContent=fmt(list.length);$('#kCount2').textContent=`de ${fmt(ROWS.length)} com margem calculada`;
   $('#kRoi').textContent=top?pct(top.best.roi):'—';$('#kRoi2').textContent=top?`${nameOf(top)} ${top.t}.${top.e}`:'';
   $('#kTime').textContent=new Date(RAW.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
@@ -398,7 +403,7 @@ function parseSilver(v){
 function addToBag(k){
   const [id,qs]=k.split('|'),q=+qs;
   let i=BAG.findIndex(b=>b.id===id&&b.q===q);
-  if(i<0){const r=ROWS.find(x=>x.id===id&&x.q===q);BAG.push({id,q,qty:1,total:Math.round(r?r.best.cost:0),city:r?r.best.c:''});i=BAG.length-1;saveBag();render()}
+  if(i<0){const r=ROWS.find(x=>x.id===id&&x.q===q);BAG.push({id,q,qty:1,total:Math.round(r?r.best.price:0),city:r?r.best.c:'',buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'&&r?r.sp:null});i=BAG.length-1;saveBag();render()}
   renderBag();
   const inp=document.querySelector(`.bl[data-i="${i}"] .qty`);
   if(inp){inp.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});inp.focus({preventScroll:true});inp.select()}
@@ -411,30 +416,53 @@ function renderBag(){
 <label>Qtd.<input class="qty" type="number" min="1" step="1" inputmode="numeric" value="${b.qty}"><small class="echo"></small></label>
 <label>Preço médio<input class="avg" inputmode="decimal" value="${fmt(avg)}"><small class="echo"></small></label>
 <label>Total gasto<input class="tot" inputmode="decimal" value="${fmt(b.total)}"><small class="echo"></small></label>
-<div class="out">BM agora (líquido)<b class="o-bm">—</b><small class="o-age"></small></div>
+<div class="out">Você recebe (cada)<b class="o-bm">—</b><small class="o-age"></small></div>
 <div class="out">Retorno<b class="o-ret">—</b><small class="o-unit"></small></div>
 <div class="out">Lucro<b class="o-pro">—</b><small class="o-roi"></small></div>
-<button type="button" class="ghost rm">Remover</button></div>`}).join('');
+<button type="button" class="ghost rm">Remover</button>
+<div class="bl2">
+<label>Comprei por<select class="bbuy"><option value="direct"${b.buy!=='order'?' selected':''}>Compra direta</option><option value="order"${b.buy==='order'?' selected':''}>Ordem de compra (+2,5%)</option></select></label>
+<label>Vou vender por<select class="bsell"><option value="direct"${b.sell!=='order'?' selected':''}>Venda direta para a ordem do BM</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select></label>
+<label class="sp"${b.sell==='order'?'':' hidden'}>Preço do seu pedido<input class="sprice" inputmode="decimal" value="${b.sellPrice?fmt(b.sellPrice):''}" placeholder="ex.: 1.293.993"><small class="echo"></small></label>
+<div class="out">Para não ter prejuízo<b class="o-min">—</b><small class="o-min2"></small></div>
+</div></div>`}).join('');
   bagCalc();
 }
 function bagCalc(){
   const tax=S.prem==='sim'?0.04:0.08;let inv=0,ret=0,n=0,miss=0;
-  BAG.forEach((b,i)=>{const el=document.querySelector(`.bl[data-i="${i}"]`);if(!el)return;const m=bmFor(b.id,b.q);const set=(c,t,cls)=>{const x=el.querySelector(c);x.textContent=t;if(cls!==undefined)x.className=c.slice(1)+' '+cls};
-    if(!m){set('.o-bm','sem dados');set('.o-age','clique em Atualizar');set('.o-ret','—');set('.o-pro','—','');set('.o-roi','');set('.o-unit','');miss++;return}
-    const net=m.p*(1-tax),R=net*b.qty,P=R-b.total;inv+=b.total;ret+=R;n+=b.qty;
-    set('.o-bm',fmt(net));set('.o-age',`ordem ${fmt(m.p)} · ${ago(m.d)}`);set('.o-ret',fmt(R));set('.o-unit',`${fmt(net-(b.qty?b.total/b.qty:0))} por item`);
-    set('.o-pro',(P>=0?'+':'')+fmt(P),P>=0?'up':'dn');set('.o-roi',b.total?pct(P/b.total):'');
+  BAG.forEach((b,i)=>{const el=document.querySelector(`.bl[data-i="${i}"]`);if(!el)return;
+    const set=(c,t,cls)=>{const x=el.querySelector(c);x.textContent=t;if(cls!==undefined)x.className=c.slice(1)+' '+cls};
+    const m=bmFor(b.id,b.q),so=b.sell==='order',fee=tax+(so?0.025:0),cost=b.total*(b.buy==='order'?1.025:1),unitC=b.qty?cost/b.qty:0;
+    set('.o-min',unitC?fmt(Math.ceil(unitC/(1-fee))):'—');set('.o-min2',so?'preço mínimo do seu pedido':'ordem mínima do BM para vender');
+    const price=so?(b.sellPrice||0):(m?m.p:0);
+    if(!price){set('.o-bm',so?'informe o preço':'sem dados');set('.o-age',so?'do pedido de venda, abaixo':'clique em Atualizar');set('.o-ret','—');set('.o-pro','—','');set('.o-roi','');set('.o-unit','');miss++;return}
+    const net=price*(1-fee),R=net*b.qty,P=R-cost;inv+=cost;ret+=R;n+=b.qty;
+    set('.o-bm',fmt(net));
+    set('.o-age',so?`pedido ${fmt(price)} − ${pct(fee)}${m?` · BM paga ${fmt(m.p)} agora`:''}`:`ordem ${fmt(m.p)} − ${pct(fee)} · ${ago(m.d)}`);
+    set('.o-ret',fmt(R));set('.o-unit',`${fmt(net-unitC)} por item`);
+    set('.o-pro',(P>=0?'+':'')+fmt(P),P>=0?'up':'dn');set('.o-roi',cost?pct(P/cost):'');
   });
   const P=ret-inv;
-  $('#bagSum').innerHTML=BAG.length?`<div><span>Itens</span><b>${fmt(n)}</b></div><div><span>Investido</span><b>${fmt(inv)}</b></div><div><span>Retorno estimado</span><b>${fmt(ret)}</b></div><div><span>Lucro estimado</span><b class="big2 ${P>=0?'up':'dn'}">${P>=0?'+':''}${fmt(P)}</b></div><div><span>ROI</span><b>${inv?pct(P/inv):'—'}</b></div>`+(miss?`<div><span>Sem preço no BM</span><b>${miss}</b></div>`:''):'';
+  $('#bagSum').innerHTML=BAG.length?`<div><span>Itens</span><b>${fmt(n)}</b></div><div><span>Investido</span><b>${fmt(inv)}</b></div><div><span>Retorno estimado</span><b>${fmt(ret)}</b></div><div><span>Lucro estimado</span><b class="big2 ${P>=0?'up':'dn'}">${P>=0?'+':''}${fmt(P)}</b></div><div><span>ROI</span><b>${inv?pct(P/inv):'—'}</b></div>`+(miss?`<div><span>Sem preço</span><b>${miss}</b></div>`:''):'';
 }
 $('#bagBody').addEventListener('input',e=>{
   const el=e.target.closest('.bl');if(!el)return;const i=+el.dataset.i,b=BAG[i];if(!b)return;
   const qI=el.querySelector('.qty'),aI=el.querySelector('.avg'),tI=el.querySelector('.tot');
-  const echo=(inp,n)=>{inp.nextElementSibling.textContent=isFinite(n)?(inp.value.trim()===fmt(n)?'':'= '+fmt(n)+' prata'):'valor inválido'};
+  const echo=(inp,n)=>{inp.nextElementSibling.textContent=!inp.value.trim()?'':isFinite(n)?(inp.value.trim()===fmt(n)?'':'= '+fmt(n)+' prata'):'valor inválido'};
   if(e.target===qI){const q=Math.max(1,Math.floor(+qI.value||0));const avg=b.qty?b.total/b.qty:0;b.qty=q;b.total=Math.round(avg*q);tI.value=fmt(b.total);echo(tI,b.total);qI.nextElementSibling.textContent=''}
   else if(e.target===aI){const a=parseSilver(aI.value);echo(aI,a);if(isFinite(a)){b.total=Math.round(a*b.qty);tI.value=fmt(b.total);tI.nextElementSibling.textContent=''}}
   else if(e.target===tI){const t=parseSilver(tI.value);echo(tI,t);if(isFinite(t)){b.total=t;aI.value=fmt(b.qty?t/b.qty:0);aI.nextElementSibling.textContent=''}}
+  else if(e.target.matches('.sprice')){const v=parseSilver(e.target.value);echo(e.target,v);b.sellPrice=isFinite(v)&&v>0?v:null}
+  else return;
+  saveBag();bagCalc();
+});
+$('#bagBody').addEventListener('change',e=>{
+  const el=e.target.closest('.bl');if(!el)return;const b=BAG[+el.dataset.i];if(!b)return;
+  if(e.target.matches('.bbuy'))b.buy=e.target.value;
+  else if(e.target.matches('.bsell')){b.sell=e.target.value;
+    if(b.sell==='order'&&!b.sellPrice){const m=bmFor(b.id,b.q),v=VOL.get(b.id+'|'+b.q);b.sellPrice=Math.round(Math.max(m?m.p:0,v?v.a:0))||null;el.querySelector('.sprice').value=b.sellPrice?fmt(b.sellPrice):''}
+    el.querySelector('label.sp').hidden=b.sell!=='order'}
+  else return;
   saveBag();bagCalc();
 });
 $('#bagBody').addEventListener('click',e=>{const rm=e.target.closest('.rm');if(!rm)return;const i=+rm.closest('.bl').dataset.i;BAG.splice(i,1);saveBag();renderBag();if(RAW)render()});
