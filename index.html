@@ -1295,7 +1295,7 @@ function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.la
   if(RAW&&RAW.server===S.server){
     if(loc===BM){const o=RAW.bm.get(id+'|'+q);if(m.bd&&m.b>0&&(!o||m.bd>=o.d))RAW.bm.set(id+'|'+q,{p:m.b,d:m.bd})}
     else{const kk=id+'|'+q+'|'+loc;RAW.city.set(kk,upd(RAW.city.get(kk),m))}}
-  if(loc===BM&&m.b>0&&m.bd){const o=CAPBM.get(id+'|'+q);if(!o||m.bd>=o.d)CAPBM.set(id+'|'+q,{p:m.b,d:m.bd})}
+  if(loc===BM&&m.b>0&&m.bd){const o=CAPBM.get(id+'|'+q);if(!o||m.bd>=o.d)CAPBM.set(id+'|'+q,{p:m.b,d:m.bd,cap:1})}
   if(RAWC&&RAWC.server===S.server&&loc!==BM){const kk=id+'|'+q;let l=RAWC.g.get(kk);if(!l)RAWC.g.set(kk,l=[]);
     const x=l.findIndex(z=>z[0]===loc),n=upd(x>=0?l[x][1]:null,m);if(x>=0)l[x]=[loc,n];else l.push([loc,n])}}
 function overlayAll(){for(const [k,m] of MINE)applyMine(k,m)}
@@ -1303,7 +1303,7 @@ function mineLocs(){const r=new Map();for(const [k,m] of MINE){if(m.srv!==S.serv
 function recentIds(n){const a=[...MINE].filter(([k,m])=>m.srv===S.server&&!k.startsWith(BM+'|')).sort((x,y)=>Math.max(y[1].sd,y[1].bd)-Math.max(x[1].sd,x[1].bd));const s=new Set();for(const [k] of a){s.add(k.slice(k.indexOf('|')+1,k.lastIndexOf('|')));if(s.size>=n)break}return [...s]}
 function capFlips(){const tax=S.prem==='sim'?.04:.08,now=Date.now(),fl=[];
   for(const [k,m] of MINE){if(m.srv!==S.server||!m.s)continue;const i=k.indexOf('|'),j=k.lastIndexOf('|'),loc=k.slice(0,i);if(loc===BM)continue;const id=k.slice(i+1,j),q=+k.slice(j+1);
-    const b=CAPBM.get(id+'|'+q);if(!b||now-b.d>24*36e5)continue;const p=b.p*(1-tax)-m.s;if(p>0)fl.push({loc,id,q,s:m.s,sd:m.sd,b:b.p,bd:b.d,p})}
+    const b=CAPBM.get(id+'|'+q);if(!b||now-b.d>24*36e5)continue;const p=b.p*(1-tax)-m.s;if(p>0)fl.push({loc,id,q,s:m.s,sd:m.sd,b:b.p,bd:b.d,cap:!!b.cap,p})}
   return fl.sort((a,b)=>b.p-a.p)}
 async function capOpenBM(){$('#capDlg').close();if(busy)return;
   if(S.tab!=='flip'||S.view!=='bm'){save();S.view='bm';loadFilters('bm');for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];OPEN.clear();LIMIT=120}
@@ -1343,7 +1343,8 @@ async function capFetch(ids,mk){if(!ids.length)return;const srvNow=S.server;
         if(r.quality===1&&PXSRV===srvNow){const pk=pxk(r.city,r.item_id);PX.set(pk,upd(PX.get(pk),rec))}}}
   }catch(e){}
   overlayAll();capRefresh();drawCap()}
-setInterval(()=>{if(document.visibilityState==='visible')loadShared(false)},45000);
+setInterval(()=>{if(document.visibilityState==='visible')loadShared(false)},30000);
+setInterval(()=>{if($('#capDlg').open)loadShared(false)},12000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadShared(false)});
 srv.addEventListener('change',()=>loadShared(true));
 
@@ -1359,10 +1360,12 @@ function drawCap(){
   body.innerHTML=`<div class="capst ${shErr?'err':fresh?'on':n?'try':'off'}"><span class="cdot"></span><span>${shErr?'Não consegui ler o banco de preços agora ('+esc(shErr)+'). Tento de novo em instantes.':n?`<b>${fmt(n)}</b> preços capturados no servidor ${SRV[S.server]} nos últimos 7 dias. O mais novo chegou ${ago(last)}.`:`Nenhum preço capturado ainda no servidor ${SRV[S.server]}.`}</span></div>
 ${(()=>{const fl=capFlips(),tx=S.prem==='sim'?'4%':'8%';if(!n)return '';
   if(!fl.length)return `<p class="tip">Nenhum item capturado está dando lucro no Mercado Negro agora${CAPBM.size?'':' (ainda lendo os preços do Mercado Negro…)'}.</p>`;
+  const stale=fl.slice(0,12).filter(f=>!f.cap&&Date.now()-f.bd>36e5).length;
   return `<h3 class="h3" style="margin-top:4px">Melhores para vender no Mercado Negro</h3>
-<div class="det"><div class="sc"><table><thead><tr><th>Item</th><th>Comprar em</th><th class="n">Por</th><th class="n">MN paga</th><th>Preço do MN</th><th class="n">Lucro</th></tr></thead><tbody>${fl.slice(0,12).map(f=>{const x=item(f.loc+'|'+f.id+'|'+f.q),age=Date.now()-f.bd;return `<tr><td>${x.html}</td><td>${locTag(f.loc)}</td><td class="n">${fmt(f.s)}</td><td class="n">${fmt(f.b)}</td><td${age>4*36e5?' class="old" title="Preço do Mercado Negro antigo: confira no jogo antes de comprar"':''}>${ago(f.bd)}</td><td class="n"><b style="color:var(--green)">+${fmt(f.p)}</b> <small style="display:inline">${pct(f.p/f.s)}</small></td></tr>`}).join('')}</tbody></table></div>
-<p>Compra pelo menor preço capturado e venda na hora para o Mercado Negro, já com ${tx} de imposto. O preço do Mercado Negro vem do Albion Data Project: quanto mais velho, maior a chance de ter mudado. <button type="button" class="btn sm" data-capbm>Ver todos na aba Mercado Negro</button></p></div>`})()}
-<p class="tip">Você não precisa ir ao Mercado Negro: capture as cidades e o site junta com o preço do Mercado Negro do Albion Data Project. Num mercado, cada página que você abre captura dezenas de itens de uma vez. Abra também a aba de vender para pegar as ordens de compra.</p>
+${stale?`<p class="tip"><b>Está no Mercado Negro?</b> Procure lá os itens marcados "Albion Data": a sua captura atualiza o preço do MN e esta lista se corrige sozinha em menos de 1 minuto (some quem deixar de dar lucro).</p>`:''}
+<div class="det"><div class="sc"><table><thead><tr><th>Item</th><th>Comprar em</th><th class="n">Por</th><th class="n">MN paga</th><th>Preço do MN</th><th class="n">Lucro</th></tr></thead><tbody>${fl.slice(0,12).map(f=>{const x=item(f.loc+'|'+f.id+'|'+f.q),age=Date.now()-f.bd;return `<tr><td>${x.html}</td><td>${locTag(f.loc)}</td><td class="n">${fmt(f.s)}</td><td class="n">${fmt(f.b)}</td><td${!f.cap&&age>4*36e5?' class="old" title="Preço do Mercado Negro antigo: confira no jogo antes de comprar"':''}>${ago(f.bd)}${f.cap?' · <b class="mine">captura</b>':' · Albion Data'}</td><td class="n"><b style="color:var(--green)">+${fmt(f.p)}</b> <small style="display:inline">${pct(f.p/f.s)}</small></td></tr>`}).join('')}</tbody></table></div>
+<p>Compra pelo menor preço capturado e venda na hora para o Mercado Negro, já com ${tx} de imposto. O preço do Mercado Negro vem da captura quando você abriu o item lá; se não, do Albion Data Project, e quanto mais velho, maior a chance de ter mudado. <button type="button" class="btn sm" data-capbm>Ver todos na aba Mercado Negro</button></p></div>`})()}
+<p class="tip">A captura funciona em qualquer mercado, inclusive no Mercado Negro. Sem ir ao MN, o site usa o preço do MN do Albion Data Project. Num mercado, cada página que você abre captura dezenas de itens de uma vez. Abra também a aba de vender para pegar as ordens de compra.</p>
 ${rec.length?`<div class="det"><div class="sc"><table><thead><tr><th>Quando</th><th>Mercado</th><th>Item</th><th class="n">Vendendo por</th><th class="n">Comprando por</th></tr></thead><tbody>${rec.map(([k,m])=>{const x=item(k);return `<tr><td>${ago(Math.max(m.sd,m.bd))}</td><td>${locTag(x.loc)}</td><td>${x.html}</td><td class="n">${m.s?fmt(m.s):'—'}</td><td class="n">${m.b?fmt(m.b):'—'}</td></tr>`}).join('')}</tbody></table></div></div>`:''}
 <details class="help" style="margin-top:14px"><summary>Como os preços são capturados</summary><ul>
 <li>O dono do site roda o Albion Data Client no PC dele, configurado para mandar só para o banco deste site (nada vai para o Albion Data Project).</li>
