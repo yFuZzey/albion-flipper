@@ -464,7 +464,7 @@ const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const num1=x=>x<10?x.toLocaleString('pt-BR',{maximumFractionDigits:1}):fmt(x);
 const coin='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><use href="#coin"/></svg>';
 const money=n=>`<span class="p">${coin}${fmt(n)}</span>`;
-const parseId=id=>{const m=id.match(/^T(\d)_(.+?)(?:_LEVEL\d)?(?:@(\d))?$/);return {t:+m[1],b:m[2],e:+(m[3]||0)}};
+const parseId=id=>{const m=String(id).match(/^T(\d)_(.+?)(?:_LEVEL\d)?(?:@(\d))?$/);return m?{t:+m[1],b:m[2],e:+(m[3]||0)}:{t:0,b:String(id),e:0}};
 const mkId=(t,b,e)=>BYB[b]&&BYB[b].res?`T${t}_${b}${e?`_LEVEL${e}@${e}`:''}`:`T${t}_${b}${e?'@'+e:''}`;
 const locName=l=>l===BM?'Mercado Negro':l;
 const locTag=l=>l===BM?`<span class="loc"><svg viewBox="0 0 48 48"><use href="#flag"/></svg>Mercado Negro</span>`:`<span class="loc"><span class="dot" style="background:${CCOL[l]||'#888'}"></span>${esc(l)}</span>`;
@@ -720,6 +720,7 @@ function labels(){
   $('#introP').textContent=city?'Aqui você acha itens e recursos que valem mais numa cidade do que em outra. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. O lucro por unidade costuma ser pequeno, mas alguns vendem milhares por dia.':'O Mercado Negro de Caerleon compra equipamentos para os monstros dropparem. Aqui você acha itens que custam menos numa cidade do que ele está pagando. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. Quando comprar um item, aperte Comprei para acompanhar o lucro na sua bolsa.';
   estimate();
 }
+document.addEventListener('click',e=>{if(e.target.closest('#offMine')){S.onlyMine=false;save();drawOpts();compute()}});
 function syncModes(){document.querySelectorAll('#buySeg [data-buym]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.buym===(S.mode==='order'?'order':'instant'))));
   document.querySelectorAll('#sellSeg [data-sellm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sellm===(S.sell==='order'?'order':'direct'))))}
 document.querySelector('.tmode').addEventListener('click',e=>{const b=e.target.closest('[data-buym],[data-sellm]');if(!b)return;
@@ -741,7 +742,7 @@ function render(){
   $('#bestbar').hidden=!b;
   if(b){const c=b.best,bv=vol(b),perDay=S.sort==='pot'&&bv&&bv.v>0;
     $('#bestbar').innerHTML=`<div class="bt">${icon(b.id,b.q,54)}<div><div class="k">Melhor oportunidade agora</div><div class="bn">Compre <b>${esc(nameOf(b))}</b> (${tierLine(b,c.q)}) em <b>${esc(locName(c.c))}</b> por ${money(c.price)} e venda ${c.dest===BM?'no <b>Mercado Negro</b>':`em <b>${esc(c.dest)}</b>`} por ${money(c.sp)}</div></div></div><div class="bp">${perDay?`+${short(c.profit*bv.v)}<small>por dia, se vender ~${num1(bv.v)} (+${fmt(c.profit)} cada)</small>`:`+${fmt(c.profit)}<small>de lucro por item (${pct(c.roi)})</small>`}</div>`}
-  $('#stats').textContent=`${fmt(list.length)} oportunidades com os seus filtros · preços do servidor ${SRV[R.server]} · busca feita às ${new Date(R.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+  $('#stats').innerHTML=`${fmt(list.length)} oportunidades com os seus filtros · preços do servidor ${SRV[R.server]} · busca feita às ${new Date(R.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${S.onlyMine?` · <b class="mine">mostrando só preços capturados</b> <button type="button" class="btnd sm" id="offMine">Mostrar todos</button>`:''}`;
 }
 $('#more').addEventListener('click',()=>{LIMIT+=120;render()});
 function setSort(k,flip){if(flip||S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=DEFDIR[k]||-1}save();render()}
