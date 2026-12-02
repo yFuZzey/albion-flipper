@@ -185,6 +185,7 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
 .tools input[type=search]{width:13em}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .seg button{font:700 16px Alegreya,serif;color:#f1e5cd;background:linear-gradient(#6a5a4c,#463a30);border:1px solid #2c231c;border-radius:999px;padding:6px 18px;min-height:40px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.3)}
+.seg.sm button{font-size:14.5px;min-height:34px;padding:4px 14px}
 .seg button[aria-selected=true]{color:#fff8cf;background:linear-gradient(#7d8e31,#5c6b20);border-color:#2f3a0c}
 .chips{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
 .chips .cl{font-weight:600;margin-right:4px}
@@ -615,7 +616,7 @@ $('#go').addEventListener('click',scan);
 
 /* ---------- cálculo ---------- */
 function compute(){
-  const R=isCity()?RAWC:RAW;
+  const city0=isCity(),R=city0?RAWC:RAW;
   if(!R){ROWS=[];render();return}
   const maxAge=parseFloat(S.age)*36e5,now=Date.now(),tax=S.prem==='sim'?0.04:0.08,so=S.sell==='order',fee=tax+(so?0.025:0),rows=[];
   const buyOf=o=>{if(S.mode==='instant')return o.s>0&&now-o.sd<=maxAge?{price:o.s,cost:o.s,d:o.sd}:null;
@@ -635,23 +636,26 @@ function compute(){
       rows.push({id,q,...p,it,best:cands[0],cands:cands.slice(0,10)});
     }
   }else{
-    const MLOCS=mineLocs();
-    for(const [k,v] of R.bm){
-      if(now-v.d>maxAge)continue;
-      const [id,qs]=k.split('|'),q=+qs,av=VOL.get(vkey(BM,id,q)),sp=so?Math.round(Math.max(v.p,av&&av.a||0)):v.p,rev=sp*(1-fee),cands=[];
+    const MLOCS=mineLocs(),keys=new Set(R.bm.keys());
+    if(so)for(const k of capKeys())keys.add(k);
+    for(const k of keys){
+      const v=R.bm.get(k),[id,qs]=k.split('|'),q=+qs;let sp,sd,basis='',comp=0;
+      if(so){const o=bmOrderPrice(id,q,now,maxAge);if(!o)continue;sp=o.sp;sd=o.d;basis=o.basis;comp=o.comp}
+      else{if(!v||now-v.d>maxAge)continue;sp=v.p;sd=v.d}
+      const rev=sp*(1-fee),cands=[];
       const ml=MLOCS.get(id);
       for(const c of ml?[...new Set([...R.cities,...ml])]:R.cities)for(let qq=q;qq<=(S.hq?5:q);qq++){
         const o=R.city.get(id+'|'+qq+'|'+c);if(!o)continue;const b=buyOf(o);if(!b)continue;
-        const profit=rev-b.cost;cands.push({c,q:qq,...b,dest:BM,sp,sd:v.d,rev,profit,roi:profit/b.cost});
+        const profit=rev-b.cost;cands.push({c,q:qq,...b,dest:BM,sp,sd,basis,comp,rev,profit,roi:profit/b.cost});
       }
       if(!cands.length)continue;
       cands.sort((a,b)=>b.profit-a.profit);
       const p=parseId(id),it=BYB[p.b];if(!it)continue;
-      rows.push({id,q,bm:v.p,...p,it,best:cands[0],cands});
+      rows.push({id,q,bm:v&&now-v.d<=maxAge?v.p:0,...p,it,best:cands[0],cands});
     }
   }
   ROWS=rows;render();
-  if(!busy)setTimeout(ensureVolume);
+  if(!busy){setTimeout(ensureVolume);if(so&&!city0)setTimeout(ensureCapVol)}
 }
 let volBusy=false;
 async function ensureVolume(){
@@ -682,7 +686,7 @@ function rowHTML(r){
   const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5,city=isCity(),so=S.sell==='order',open=OPEN.has(k);
   const fresh=t=>Date.now()-t<Math.min(36e5,maxAge/2)?'fresh':'';
   const avgLine=v&&v.a?(c.sp>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média: pode sumir antes de você chegar">⚠ média da semana ${fmt(v.a)}</small>`:`<small>média da semana ${fmt(v.a)}</small>`):'';
-  const sellNote=so?`<small>com pedido de venda${!city&&c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''}</small>`:'';
+  const sellNote=so?`<small>com pedido de venda${!city?(c.basis==='comp'?` · 1 abaixo do menor pedido lá (${fmt(c.comp)})`:c.basis==='avg'?' · média da semana':''):''}${!city?(r.bm?(c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''):' · sem ordem de compra agora'):''}</small>`:'';
   let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
 <div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}" title="Copiar o nome do item para colar na busca do jogo">Copiar</button></div></div></div></div>
 <div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${mineTag(c.c,r.id,c.q,c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></div>
@@ -692,7 +696,7 @@ function rowHTML(r){
 <div><span class="lab">Atualizado</span><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></div></div>`;
   if(open){
     const tx=S.prem==='sim'?'4%':'8%';
-    const how=city?`Vender em ${esc(locName(c.dest))} ${so?`com pedido de venda a ${fmt(c.sp)}`:`para a ordem de compra de ${fmt(c.sp)}`}`:(so?`Pedido de venda no Mercado Negro a ${fmt(c.sp)}${c.sp>r.bm?` (média da semana; agora ele paga ${fmt(r.bm)})`:''}`:`Vender na hora para o Mercado Negro por ${fmt(r.bm)}`);
+    const how=city?`Vender em ${esc(locName(c.dest))} ${so?`com pedido de venda a ${fmt(c.sp)}`:`para a ordem de compra de ${fmt(c.sp)}`}`:(so?`Pedido de venda no Mercado Negro a ${fmt(c.sp)} (${c.basis==='comp'?`1 prata abaixo do menor pedido que já está lá, de ${fmt(c.comp)}`:c.basis==='avg'?'o que ele pagou em média na última semana':'igual à ordem de compra de agora'}${r.bm?(c.sp>r.bm?`; agora ele paga ${fmt(r.bm)} na hora`:''):'; agora não tem ordem de compra, o pedido espera o Mercado Negro voltar a comprar'})`:`Vender na hora para o Mercado Negro por ${fmt(r.bm)}`);
     h+=`<div class="det"><div class="sc"><table><thead><tr><th>Comprar em</th><th>Qualidade</th><th class="n">Preço</th><th class="n">Custo total</th><th>Vender em</th><th class="n">Você recebe</th><th class="n">Lucro</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td>${locTag(x.c)}</td><td>${r.it.res?'—':QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td>${locTag(x.dest)}</td><td class="n">${fmt(x.rev)}</td><td class="n"><b style="color:${x.profit>0?'var(--green)':'var(--fee)'}">${fmt(x.profit)}</b> (${pct(x.roi)})</td><td>${ago(Math.min(x.d,x.sd))}</td></tr>`).join('')}</tbody></table></div>
 <p>${how}, menos ${tx} de imposto${so?' e 2,5% de taxa do pedido':''}: você recebe <b>${fmt(c.rev)}</b> por item.${v&&v.a?` Na última semana, ${esc(locName(c.dest))} vendeu ~${num1(v.v)} por dia, a ${fmt(v.a)} em média.`:v?` Nenhuma venda registrada em ${esc(locName(c.dest))} na última semana.`:''} No jogo, procure por <b>${esc(fullName(r))}</b>${r.e?` com encantamento .${r.e}`:''}.${city&&[c.c,c.dest].some(x=>x==='Caerleon'||x==='Brecilien')?' Atenção: a rota passa por zona vermelha ou pelas Brumas.':''}</p></div>`;
   }
@@ -847,7 +851,7 @@ function bagEdit(el,target){
 $('#bagBody').addEventListener('input',e=>{const el=e.target.closest('.bc');if(el&&bagEdit(el,e.target)){saveBag();bagCalc()}});
 $('#bagBody').addEventListener('change',e=>{
   const el=e.target.closest('.bc');if(!el)return;const b=BAG[+el.dataset.i];if(!b)return;
-  const defPrice=()=>{const d=b.dest||BM,m=priceAt(d,b.id,b.q),v=VOL.get(vkey(d,b.id,b.q));return Math.round(d!==BM&&m&&m.s>1?m.s-1:Math.max(m&&m.p||0,v&&v.a||0))||null};
+  const defPrice=()=>{const d=b.dest||BM,m=priceAt(d,b.id,b.q),v=VOL.get(vkey(d,b.id,b.q));if(d===BM){const o=bmOrderPrice(b.id,b.q,Date.now(),24*36e5);if(o)return o.sp}return Math.round(d!==BM&&m&&m.s>1?m.s-1:Math.max(m&&m.p||0,v&&v.a||0))||null};
   if(e.target.matches('.bbuy'))b.buy=e.target.value;
   else if(e.target.matches('.bdest')){b.dest=e.target.value;if(b.sell==='order'){b.sellPrice=defPrice();el.querySelector('.sprice').value=b.sellPrice?fmt(b.sellPrice):''}}
   else if(e.target.matches('.bsell')){b.sell=e.target.value;
@@ -1299,11 +1303,29 @@ function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.la
   if(RAWC&&RAWC.server===S.server&&loc!==BM){const kk=id+'|'+q;let l=RAWC.g.get(kk);if(!l)RAWC.g.set(kk,l=[]);
     const x=l.findIndex(z=>z[0]===loc),n=upd(x>=0?l[x][1]:null,m);if(x>=0)l[x]=[loc,n];else l.push([loc,n])}}
 function overlayAll(){for(const [k,m] of MINE)applyMine(k,m)}
+function bmOrderPrice(id,q,now,maxAge){
+  const k=id+'|'+q,v=(RAW&&RAW.server===S.server&&RAW.bm.get(k))||null,c=CAPBM.get(k),bv=[v,c].filter(x=>x&&now-x.d<=maxAge).sort((a,b)=>b.d-a.d)[0];
+  const buy=bv?bv.p:0,av=VOL.get(vkey(BM,id,q)),avg=av&&av.a?Math.round(av.a):0;
+  const m=MINE.get(BM+'|'+k),comp=m&&m.srv===S.server&&m.s>1&&now-m.sd<=maxAge?m.s:0;
+  const base=Math.max(buy,avg);
+  if(comp&&(!base||comp-1<base))return {sp:comp-1,basis:'comp',comp,buy,avg,d:m.sd};
+  if(!base)return null;
+  return {sp:base,basis:buy>=avg?'buy':'avg',comp,buy,avg,d:bv?bv.d:now}}
+function capKeys(){const s=new Set();for(const [k,m] of MINE){if(m.srv!==S.server||!(m.s>0))continue;s.add(k.slice(k.indexOf('|')+1))}return s}
+let capVolBusy=false;
+async function ensureCapVol(){if(capVolBusy||busy)return;
+  const want=[];for(const k of capKeys()){const [id,q]=k.split('|');if(!VOL.has(vkey(BM,id,+q)))want.push({id,q:+q,best:{dest:BM}});if(want.length>=700)break}
+  if(!want.length)return;capVolBusy=true;
+  try{await loadVolume(HOSTS[S.server],want,'Lendo o histórico do Mercado Negro',{sig:null,prog:()=>{}})}catch(e){}
+  finally{capVolBusy=false}
+  if(S.tab==='flip'&&!isCity()&&!busy)compute();drawCap()}
 function mineLocs(){const r=new Map();for(const [k,m] of MINE){if(m.srv!==S.server||!m.s)continue;const i=k.indexOf('|'),j=k.lastIndexOf('|'),loc=k.slice(0,i);if(loc===BM)continue;const id=k.slice(i+1,j);let s=r.get(id);if(!s)r.set(id,s=new Set());s.add(loc)}return r}
 function recentIds(n){const a=[...MINE].filter(([k,m])=>m.srv===S.server&&!k.startsWith(BM+'|')).sort((x,y)=>Math.max(y[1].sd,y[1].bd)-Math.max(x[1].sd,x[1].bd));const s=new Set();for(const [k] of a){s.add(k.slice(k.indexOf('|')+1,k.lastIndexOf('|')));if(s.size>=n)break}return [...s]}
-function capFlips(){const tax=S.prem==='sim'?.04:.08,now=Date.now(),fl=[];
+function capFlips(){const so=S.sell==='order',tax=(S.prem==='sim'?.04:.08)+(so?.025:0),now=Date.now(),fl=[];
   for(const [k,m] of MINE){if(m.srv!==S.server||!m.s)continue;const i=k.indexOf('|'),j=k.lastIndexOf('|'),loc=k.slice(0,i);if(loc===BM)continue;const id=k.slice(i+1,j),q=+k.slice(j+1);
-    const b=CAPBM.get(id+'|'+q);if(!b||now-b.d>24*36e5)continue;const p=b.p*(1-tax)-m.s;if(p>0)fl.push({loc,id,q,s:m.s,sd:m.sd,b:b.p,bd:b.d,cap:!!b.cap,p})}
+    let b;if(so){const o=bmOrderPrice(id,q,now,24*36e5);if(!o)continue;const c=CAPBM.get(id+'|'+q);b={p:o.sp,d:o.d,basis:o.basis,comp:o.comp,cap:o.basis==='comp'||(o.basis==='buy'&&c&&c.cap&&c.d===o.d)}}
+    else{b=CAPBM.get(id+'|'+q);if(!b||now-b.d>24*36e5)continue}
+    const p=b.p*(1-tax)-m.s;if(p>0)fl.push({loc,id,q,s:m.s,sd:m.sd,b:b.p,bd:b.d,cap:!!b.cap,basis:b.basis||'',comp:b.comp||0,p})}
   return fl.sort((a,b)=>b.p-a.p)}
 async function capOpenBM(){$('#capDlg').close();if(busy)return;
   if(S.tab!=='flip'||S.view!=='bm'){save();S.view='bm';loadFilters('bm');for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];OPEN.clear();LIMIT=120}
@@ -1358,21 +1380,22 @@ function drawCap(){
   const rec=[...MINE].filter(([,m])=>m.srv===S.server).sort((a,b)=>Math.max(b[1].sd,b[1].bd)-Math.max(a[1].sd,a[1].bd)).slice(0,20);
   const item=k=>{const [loc,id,q]=k.split('|');const it=BYB[parseId(id).b];return {loc,html:esc(idName(id))+` <small style="display:inline">${teTxt(id)}${it&&!it.res?' · '+QN[+q]:''}</small>`}};
   body.innerHTML=`<div class="capst ${shErr?'err':fresh?'on':n?'try':'off'}"><span class="cdot"></span><span>${shErr?'Não consegui ler o banco de preços agora ('+esc(shErr)+'). Tento de novo em instantes.':n?`<b>${fmt(n)}</b> preços capturados no servidor ${SRV[S.server]} nos últimos 7 dias. O mais novo chegou ${ago(last)}.`:`Nenhum preço capturado ainda no servidor ${SRV[S.server]}.`}</span></div>
-${(()=>{const fl=capFlips(),tx=S.prem==='sim'?'4%':'8%';if(!n)return '';
-  if(!fl.length)return `<p class="tip">Nenhum item capturado está dando lucro no Mercado Negro agora${CAPBM.size?'':' (ainda lendo os preços do Mercado Negro…)'}.</p>`;
-  const stale=fl.slice(0,12).filter(f=>!f.cap&&Date.now()-f.bd>36e5).length;
-  return `<h3 class="h3" style="margin-top:4px">Melhores para vender no Mercado Negro</h3>
+${(()=>{const fl=capFlips(),tx=S.prem==='sim'?'4%':'8%';if(!n)return '';const seg=`<div class="seg sm" role="group" aria-label="Como vender no Mercado Negro"><button type="button" data-capsell="direct" aria-selected="${S.sell!=='order'}">Vender na hora</button><button type="button" data-capsell="order" aria-selected="${S.sell==='order'}">Pedido de venda</button></div>`;
+  if(!fl.length)return `<h3 class="h3" style="margin-top:4px">Melhores para vender no Mercado Negro</h3>${seg}<p class="tip">Nenhum item capturado está dando lucro no Mercado Negro ${S.sell==='order'?'com pedido de venda':'vendendo na hora'} agora${CAPBM.size?'':' (ainda lendo os preços do Mercado Negro…)'}${S.sell==='order'&&capVolBusy?' (lendo o histórico do Mercado Negro…)':''}.</p>`;
+  const stale=fl.slice(0,12).filter(f=>f.basis!=='avg'&&!f.cap&&Date.now()-f.bd>36e5).length;
+  return `<h3 class="h3" style="margin-top:4px">Melhores para vender no Mercado Negro</h3>${seg}
 ${stale?`<p class="tip"><b>Está no Mercado Negro?</b> Procure lá os itens marcados "Albion Data": a sua captura atualiza o preço do MN e esta lista se corrige sozinha em menos de 1 minuto (some quem deixar de dar lucro).</p>`:''}
-<div class="det"><div class="sc"><table><thead><tr><th>Item</th><th>Comprar em</th><th class="n">Por</th><th class="n">MN paga</th><th>Preço do MN</th><th class="n">Lucro</th></tr></thead><tbody>${fl.slice(0,12).map(f=>{const x=item(f.loc+'|'+f.id+'|'+f.q),age=Date.now()-f.bd;return `<tr><td>${x.html}</td><td>${locTag(f.loc)}</td><td class="n">${fmt(f.s)}</td><td class="n">${fmt(f.b)}</td><td${!f.cap&&age>4*36e5?' class="old" title="Preço do Mercado Negro antigo: confira no jogo antes de comprar"':''}>${ago(f.bd)}${f.cap?' · <b class="mine">captura</b>':' · Albion Data'}</td><td class="n"><b style="color:var(--green)">+${fmt(f.p)}</b> <small style="display:inline">${pct(f.p/f.s)}</small></td></tr>`}).join('')}</tbody></table></div>
-<p>Compra pelo menor preço capturado e venda na hora para o Mercado Negro, já com ${tx} de imposto. O preço do Mercado Negro vem da captura quando você abriu o item lá; se não, do Albion Data Project, e quanto mais velho, maior a chance de ter mudado. <button type="button" class="btn sm" data-capbm>Ver todos na aba Mercado Negro</button></p></div>`})()}
+<div class="det"><div class="sc"><table><thead><tr><th>Item</th><th>Comprar em</th><th class="n">Por</th><th class="n">MN paga</th><th>Preço do MN</th><th class="n">Lucro</th></tr></thead><tbody>${fl.slice(0,12).map(f=>{const x=item(f.loc+'|'+f.id+'|'+f.q),age=Date.now()-f.bd;return `<tr><td>${x.html}</td><td>${locTag(f.loc)}</td><td class="n">${fmt(f.s)}</td><td class="n">${fmt(f.b)}</td><td${f.basis!=='avg'&&!f.cap&&age>4*36e5?' class="old" title="Preço do Mercado Negro antigo: confira no jogo antes de comprar"':''}>${f.basis==='avg'?'média de 7 dias':f.basis==='comp'?`1 abaixo do menor pedido (${fmt(f.comp)}) · <b class="mine">captura</b>`:ago(f.bd)+(f.cap?' · <b class="mine">captura</b>':' · Albion Data')}</td><td class="n"><b style="color:var(--green)">+${fmt(f.p)}</b> <small style="display:inline">${pct(f.p/f.s)}</small></td></tr>`}).join('')}</tbody></table></div>
+<p>${S.sell==='order'?`Compra pelo menor preço capturado e pedido de venda no Mercado Negro, já com ${tx} de imposto e 2,5% do pedido. O preço do pedido fica 1 prata abaixo do menor pedido que já está lá; se não tiver, é o que o MN pagou em média na semana. Pedido de venda pode demorar: o MN só compra quando precisa.`:`Compra pelo menor preço capturado e venda na hora para o Mercado Negro, já com ${tx} de imposto.`} O preço do Mercado Negro vem da captura quando você abriu o item lá; se não, do Albion Data Project, e quanto mais velho, maior a chance de ter mudado. <button type="button" class="btn sm" data-capbm>Ver todos na aba Mercado Negro</button></p></div>`})()}
 <p class="tip">A captura funciona em qualquer mercado, inclusive no Mercado Negro. Sem ir ao MN, o site usa o preço do MN do Albion Data Project. Num mercado, cada página que você abre captura dezenas de itens de uma vez. Abra também a aba de vender para pegar as ordens de compra.</p>
 ${rec.length?`<div class="det"><div class="sc"><table><thead><tr><th>Quando</th><th>Mercado</th><th>Item</th><th class="n">Vendendo por</th><th class="n">Comprando por</th></tr></thead><tbody>${rec.map(([k,m])=>{const x=item(k);return `<tr><td>${ago(Math.max(m.sd,m.bd))}</td><td>${locTag(x.loc)}</td><td>${x.html}</td><td class="n">${m.s?fmt(m.s):'—'}</td><td class="n">${m.b?fmt(m.b):'—'}</td></tr>`}).join('')}</tbody></table></div></div>`:''}
 <details class="help" style="margin-top:14px"><summary>Como os preços são capturados</summary><ul>
 <li>O dono do site roda o Albion Data Client no PC dele, configurado para mandar só para o banco deste site (nada vai para o Albion Data Project).</li>
 <li>Cada mercado que ele abre no jogo chega aqui em menos de um minuto, para todo mundo que usa o site.</li>
 </ul></details>`}
-$('#capChip').addEventListener('click',()=>{const d=$('#capDlg');if(d.open)return;d.showModal();drawCap();loadShared(false)});
-$('#capDlg').addEventListener('click',e=>{const d=$('#capDlg');if(e.target===d||e.target.closest('[data-cclose]')){d.close();return}if(e.target.closest('[data-capbm]'))capOpenBM()});
+$('#capChip').addEventListener('click',()=>{const d=$('#capDlg');if(d.open)return;d.showModal();drawCap();loadShared(false);if(S.sell==='order')ensureCapVol()});
+$('#capDlg').addEventListener('click',e=>{const d=$('#capDlg');if(e.target===d||e.target.closest('[data-cclose]')){d.close();return}if(e.target.closest('[data-capbm]'))capOpenBM();
+  const cs=e.target.closest('[data-capsell]');if(cs&&cs.dataset.capsell!==S.sell){S.sell=cs.dataset.capsell;save();drawOpts();if(S.sell==='order')ensureCapVol();drawCap();if(S.tab==='flip'&&!busy)compute()}});
 setInterval(()=>{drawCap()},30000);
 
 /* ======================= Meus lucros (histórico de vendas) ======================= */
