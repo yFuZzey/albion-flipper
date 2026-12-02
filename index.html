@@ -263,6 +263,19 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
 .steps{padding-left:22px;margin:6px 0}.steps li{margin:8px 0;color:var(--ink2);line-height:1.45}
 .steps pre{margin:6px 0;padding:8px 10px;border-radius:6px;background:#2a2018;color:#f1e4c9;font-size:14px;white-space:pre-wrap;word-break:break-all}
 code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:4px}
+.bact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sellf{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(255,250,236,.6);border:1px dashed #a98457}
+.sprev{margin:8px 0 0;font-size:15.5px;color:var(--ink2)}
+#histDlg{max-width:min(1000px,96vw)}
+.hcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:4px}
+.hcard{padding:10px 12px;border-radius:8px;background:rgba(255,250,236,.65);border:1px solid rgba(150,110,70,.45);display:flex;flex-direction:column;gap:2px}
+.hcard span{font-weight:700;color:var(--ink2)}
+.hcard b{font:800 22px/1.2 Alegreya,serif;color:var(--green);font-variant-numeric:lining-nums tabular-nums}
+.hcard b.neg{color:var(--fee)}
+.hcard small{font-size:13.5px;color:var(--ink2)}
+.hx{white-space:nowrap}.hx .btnd{padding:2px 9px;min-height:30px;margin-left:4px}
+.histchip b{color:#bfe08a}.histchip b.neg{color:#ffb09a}
+@media(max-width:620px){.hcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1200px){.content.hasbag{grid-template-columns:minmax(0,1fr)}.bag{position:static;max-height:none}}
 @media(max-width:720px){.top .sub{display:none}.go{margin-left:0;flex:1 1 100%}.srch{max-width:none;flex-basis:100%}.tab{flex:1;justify-content:center;padding:8px 10px;font-size:15.5px}.intro{flex-direction:column}.menu{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:8px;max-width:none;max-height:70vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -276,6 +289,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
  <symbol id="fish" viewBox="0 0 48 48"><path d="M4 24c7-10 20-12 30-5l9-7v24l-9-7C24 36 11 34 4 24z" fill="#4f86d9" stroke="#14202f" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.2" fill="#14202f"/><path d="M21 17c3 4 3 10 0 14M27 18c2 3 2 9 0 12" stroke="#b7d1f5" stroke-width="2" fill="none"/></symbol>
  <symbol id="cart" viewBox="0 0 48 48"><path d="M6 30h36l-4 9H10z" fill="#8a5a2b" stroke="#2a1a0c" stroke-width="2"/><path d="M10 30l3-12h22l3 12" fill="#c58b45" stroke="#2a1a0c" stroke-width="2"/><circle cx="15" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><circle cx="33" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><path d="M16 14h16M24 6v16M18 10l6-6 6 6" stroke="#e8b450" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
 </svg>
+<dialog class="dlg" id="histDlg" aria-label="Meus lucros"><div class="dlgh"><h2>Meus lucros</h2><button type="button" class="x" data-hclose aria-label="Fechar">✕</button></div><div id="histBody"></div></dialog>
 <dialog class="dlg" id="capDlg" aria-label="Preços capturados"><div class="dlgh"><h2>Preços capturados</h2><button type="button" class="x" data-cclose aria-label="Fechar">✕</button></div>
 <p class="tip" style="margin:0 0 10px">Preços que o próprio Mercador de Flips captura nos mercados do jogo. O site junta com os dados do Albion Data Project e usa sempre o preço mais novo.</p><div id="capBody"></div></dialog>
 <div class="world">
@@ -284,6 +298,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
   <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
   <div><h1>Mercador de Flips</h1><p class="sub">Flips, refino e fabricação com os preços do mercado do Albion</p></div>
   <div class="topr">
+   <button type="button" class="btnd histchip" id="histChip" hidden title="Quanto você já lucrou com as vendas salvas"></button>
    <button type="button" class="btnd capchip off" id="capChip" title="Preços capturados pelo site"><span class="cdot"></span>Capturados</button>
    <button type="button" class="btnd bagchip" id="bagChip" hidden></button>
    <select class="selp" id="server" aria-label="Servidor"></select>
@@ -347,6 +362,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
    <li><b>Vende por dia</b> é a média dos últimos 7 dias no lugar onde você vai vender. Itens com pouca venda podem demorar dias para sair: use o filtro "Vende ao menos".</li>
    <li><b>Minha Bolsa</b>: aperte <b>Comprei</b> num item, diga a quantidade e quanto pagou, e veja o lucro de tudo. Fica salva neste navegador e os preços se atualizam ao abrir a página.</li>
    <li>Os preços vêm do Albion Online Data Project, enviados por jogadores com o Albion Data Client. Podem estar atrasados: confira no jogo antes de comprar.</li>
+   <li><b>Vendi</b> e <b>Perdi</b> (na Minha Bolsa): salve cada venda, mesmo parcial, para acompanhar em <b>Meus lucros</b> quanto você já ganhou por dia, semana e mês.</li>
    <li><b>Capturados</b> (botão lá em cima): preços que o próprio site captura nos mercados do jogo. Quando são mais novos que os do Albion Data Project, entram no lugar e aparecem marcados como <b class="mine">captura</b>.</li>
    <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga.</li>
   </ul></details>
@@ -761,7 +777,7 @@ function addToBag(k){
   const [id,qs]=k.split('|'),q=+qs;
   let i=BAG.findIndex(b=>b.id===id&&b.q===q);
   if(i<0){const r=ROWS.find(x=>x.id===id&&x.q===q),c=r&&r.best;
-    BAG.push({id,q,qty:1,total:Math.round(c?c.price:0),city:c?c.c:'',dest:c?c.dest:BM,buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'&&c?c.sp:null});
+    BAG.push({id,q,qty:1,at:Date.now(),total:Math.round(c?c.price:0),city:c?c.c:'',dest:c?c.dest:BM,buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'&&c?c.sp:null});
     i=BAG.length-1;saveBag();render()}
   renderBag();
   const inp=document.querySelector(`.bc[data-i="${i}"] .qty`);
@@ -771,7 +787,7 @@ function renderBag(){
   $('#bag').hidden=!BAG.length;$('#content').classList.toggle('hasbag',BAG.length>0);
   $('#bagBody').innerHTML=BAG.map((b,i)=>{const p=parseId(b.id),it=BYB[p.b],r={...p,it};const avg=b.qty?b.total/b.qty:0,dest=b.dest||BM;
     return `<div class="bc" data-i="${i}">
-<div class="bch">${icon(b.id,b.q,54)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,b.q)}${b.city?' · comprado em '+esc(b.city):''}</small></div><button type="button" class="x rm" title="Tirar da bolsa" aria-label="Tirar da bolsa">✕</button></div>
+<div class="bch">${icon(b.id,b.q,54)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,b.q)}${b.city?' · comprado em '+esc(b.city):''}</small></div><button type="button" class="x rm" title="Tirar da bolsa sem salvar" aria-label="Tirar da bolsa sem salvar">✕</button></div>
 <div class="frm">
 <span>Quantia</span><div class="step"><button type="button" data-st="-1" aria-label="Menos um">−</button><input class="qty" type="number" min="1" step="1" inputmode="numeric" value="${b.qty}" aria-label="Quantia"><button type="button" data-st="1" aria-label="Mais um">+</button></div>
 <span>Paguei cada</span><div class="money">${coin}<input class="avg" inputmode="decimal" value="${fmt(avg)}" aria-label="Preço pago por item"></div><small class="echo e-avg"></small>
@@ -789,7 +805,8 @@ function renderBag(){
 <div class="ln"><span class="v-cl">Você pagou</span><span class="v-cost">—</span></div>
 <div class="ln big"><span>Lucro</span><span class="v-pro">—</span></div>
 </div>
-<p class="tip v-min"></p><p class="tip v-best"></p></div>`}).join('');
+<p class="tip v-min"></p><p class="tip v-best"></p>
+<div class="bact"><button type="button" class="btn sm bsold">Vendi</button><button type="button" class="btnd sm blost">Perdi</button></div><div class="sellf" hidden></div></div>`}).join('');
   bagCalc();
 }
 function bagCalc(){
@@ -1355,7 +1372,105 @@ $('#capChip').addEventListener('click',()=>{const d=$('#capDlg');if(d.open)retur
 $('#capDlg').addEventListener('click',e=>{const d=$('#capDlg');if(e.target===d||e.target.closest('[data-cclose]')){d.close();return}if(e.target.closest('[data-capbm]'))capOpenBM()});
 setInterval(()=>{drawCap()},30000);
 
-labels();compute();renderBag();refreshBag();showTab();drawCap();loadShared(true);
+/* ======================= Meus lucros (histórico de vendas) ======================= */
+const HKEY='bmflip.hist.v1';
+let HIST=[];try{HIST=JSON.parse(localStorage.getItem(HKEY)||'[]').filter(h=>h&&h.id&&h.at)}catch(e){HIST=[]}
+const saveHist=()=>{try{localStorage.setItem(HKEY,JSON.stringify(HIST))}catch(e){}};
+let HLIMIT=60;
+const unitCost=b=>b.qty?b.total*(b.buy==='order'?1.025:1)/b.qty:0;
+const dur=ms=>{if(!(ms>0))return '';const h=ms/36e5;return h<1?Math.max(1,Math.round(ms/6e4))+' min':h<48?num1(h)+' h':num1(h/24)+' dias'};
+const hName=h=>{const p=parseId(h.id),it=BYB[p.b];return esc(idName(h.id))+` <small style="display:inline">${teTxt(h.id)}${it&&!it.res?' · '+QN[h.q]:''}</small>`};
+
+function sellPreview(f,b){const n=Math.min(b.qty,Math.max(1,Math.floor(+f.querySelector('.sq').value||0))),kind=f.dataset.kind,c=unitCost(b)*n;
+  if(kind==='lost')return {n,cost:c,recv:0,profit:-c,price:0};
+  const price=parseSilver(f.querySelector('.sp2').value),how=f.querySelector('.show').value,fee=(S.prem==='sim'?.04:.08)+(how==='order'?.025:0);
+  if(!isFinite(price)||price<=0)return {n,cost:c,bad:true};
+  const recv=price*n*(1-fee);return {n,cost:c,recv,profit:recv-c,price,how,loc:f.querySelector('.sloc').value}}
+function drawPreview(f,b){const r=sellPreview(f,b),out=f.querySelector('.sprev');
+  if(f.dataset.kind!=='lost'){const e=f.querySelector('.e-sp2'),v=f.querySelector('.sp2').value.trim(),n=parseSilver(v);e.textContent=!v?'':isFinite(n)?(v===fmt(n)?'':'= '+fmt(n)+' de prata'):'não entendi esse valor'}
+  out.innerHTML=r.bad?'Informe por quanto vendeu cada um.':f.dataset.kind==='lost'?`Prejuízo de <b style="color:var(--fee)">${fmt(r.cost)}</b> (o que você pagou por ${fmt(r.n)}).`
+    :`Recebeu <b>${fmt(r.recv)}</b> (já sem ${S.prem==='sim'?'4%':'8%'} de imposto${r.how==='order'?' e 2,5% do pedido':''}) · pagou ${fmt(r.cost)} · lucro <b style="color:${r.profit>=0?'var(--green)':'var(--fee)'}">${sg(r.profit)}</b> (${r.cost?pct(r.profit/r.cost):'—'})`}
+function openSellForm(i,kind){const b=BAG[i],el=document.querySelector(`.bc[data-i="${i}"]`);if(!b||!el)return;const f=el.querySelector('.sellf');
+  if(!f.hidden&&f.dataset.kind===kind){f.hidden=true;return}
+  const dest=b.dest||BM,m=priceAt(dest,b.id,b.q),def=b.sell==='order'?(b.sellPrice||0):(m&&m.p||0);
+  f.dataset.kind=kind;f.hidden=false;
+  f.innerHTML=`<div class="frm">
+<span>${kind==='lost'?'Quantos perdi':'Quantos vendi'}</span><div class="step"><button type="button" data-sst="-1" aria-label="Menos um">−</button><input class="sq" type="number" min="1" max="${b.qty}" step="1" inputmode="numeric" value="${b.qty}" aria-label="Quantidade"><button type="button" data-sst="1" aria-label="Mais um">+</button></div>
+${kind==='lost'?'':`<span>Vendi cada por</span><div class="money">${coin}<input class="sp2" inputmode="decimal" value="${def?fmt(def):''}" placeholder="ex.: 1.293.993" aria-label="Preço de venda de cada um"></div><small class="echo e-sp2"></small>
+<span>Onde</span><select class="selp sloc">${LOCS.map(l=>`<option value="${esc(l)}"${l===dest?' selected':''}>${esc(locName(l))}</option>`).join('')}</select>
+<span>Como</span><select class="selp show"><option value="direct"${b.sell!=='order'?' selected':''}>Venda na hora</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select>`}
+</div><p class="sprev"></p>
+<div class="bact"><button type="button" class="btn sm sok">${kind==='lost'?'Salvar perda':'Salvar venda'}</button><button type="button" class="btnd sm scancel">Cancelar</button></div>`;
+  drawPreview(f,b);const inp=f.querySelector(kind==='lost'?'.sq':'.sp2');inp.focus();inp.select()}
+function commitSale(i){const b=BAG[i],el=document.querySelector(`.bc[data-i="${i}"]`);if(!b||!el)return;const f=el.querySelector('.sellf'),r=sellPreview(f,b);if(r.bad){drawPreview(f,b);return}
+  const lost=f.dataset.kind==='lost';
+  HIST.unshift({id:b.id,q:b.q,n:r.n,cost:Math.round(r.cost),city:b.city||'',buy:b.buy||'direct',bAt:b.at||null,at:Date.now(),kind:lost?'lost':'sold',
+    loc:lost?'':r.loc,how:lost?'':r.how,price:lost?0:r.price,recv:Math.round(r.recv),profit:Math.round(r.profit),prem:S.prem==='sim',srv:S.server});
+  b.total=Math.round(b.total*(b.qty-r.n)/b.qty);b.qty-=r.n;if(b.qty<=0)BAG.splice(i,1);
+  saveBag();saveHist();renderBag();render();drawHistChip();
+  note(`${lost?'Perda salva':'Venda salva'}: <b style="color:${r.profit>=0?'var(--green)':'var(--fee)'}">${sg(Math.round(r.profit))}</b>. <button type="button" class="btnd sm" data-openhist>Ver meus lucros</button>`)}
+$('#bagBody').addEventListener('click',e=>{
+  const b=e.target.closest('.bsold,.blost');if(b){const i=+b.closest('.bc').dataset.i;openSellForm(i,b.classList.contains('blost')?'lost':'sold');return}
+  const st=e.target.closest('[data-sst]');if(st){const el=st.closest('.bc'),bg=BAG[+el.dataset.i],q=el.querySelector('.sq');q.value=Math.min(bg.qty,Math.max(1,(+q.value||1)+(+st.dataset.sst)));drawPreview(el.querySelector('.sellf'),bg);return}
+  if(e.target.closest('.scancel')){e.target.closest('.sellf').hidden=true;return}
+  if(e.target.closest('.sok'))commitSale(+e.target.closest('.bc').dataset.i)},true);
+const onSellEdit=e=>{const f=e.target.closest('.sellf');if(!f)return;e.stopPropagation();const b=BAG[+f.closest('.bc').dataset.i];if(b)drawPreview(f,b)};
+$('#bagBody').addEventListener('input',onSellEdit,true);$('#bagBody').addEventListener('change',onSellEdit,true);
+$('#bagBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.sellf')){e.preventDefault();commitSale(+e.target.closest('.bc').dataset.i)}});
+$('#msg').addEventListener('click',e=>{if(e.target.closest('[data-openhist]'))openHist()});
+
+/* resumo e lista */
+function hStats(since){const r=HIST.filter(h=>h.at>=since);let profit=0,cost=0,recv=0,n=0,sales=0,wins=0;
+  for(const h of r){profit+=h.profit;cost+=h.cost;recv+=h.recv;n+=h.n;if(h.kind==='sold'){sales++;if(h.profit>0)wins++}}
+  return {profit,cost,recv,n,sales,wins,count:r.length}}
+function drawHistChip(){const c=$('#histChip');if(!HIST.length){c.hidden=true;return}const P=HIST.reduce((s,h)=>s+h.profit,0);c.hidden=false;
+  c.innerHTML=`Meus lucros <b class="${P<0?'neg':''}">${P>=0?'+':''}${short(P)}</b>`}
+function openHist(){const d=$('#histDlg');HLIMIT=60;drawHist();if(!d.open)d.showModal()}
+function drawHist(){
+  const now=new Date(),day=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const P=[['Hoje',day],['7 dias',Date.now()-7*864e5],['30 dias',Date.now()-30*864e5],['Tudo',0]].map(([l,t])=>[l,hStats(t)]);
+  const all=P[3][1],per=new Map();for(const h of HIST){const k=h.id+'|'+h.q;const o=per.get(k)||{h,profit:0,c:0};o.profit+=h.profit;o.c++;per.set(k,o)}
+  const best=[...per.values()].sort((a,b)=>b.profit-a.profit)[0];
+  const timed=HIST.filter(h=>h.kind==='sold'&&h.bAt&&h.at>h.bAt),avgT=timed.length?timed.reduce((s,h)=>s+(h.at-h.bAt),0)/timed.length:0;
+  const first=HIST.length?Math.min(...HIST.map(h=>h.at)):0,days=first?Math.max(1,(Date.now()-first)/864e5):0;
+  const open=BAG.reduce((s,b)=>s+unitCost(b)*b.qty,0),openN=BAG.reduce((s,b)=>s+b.qty,0);
+  const list=HIST.slice(0,HLIMIT).map((h,i)=>`<tr><td>${new Date(h.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td>
+<td><span class="mi">${icon(h.id,h.q,32)}<span>${hName(h)}</span></span></td><td class="n">${fmt(h.n)}</td>
+<td>${h.city?locTag(h.city):'—'}<small>${fmt(h.cost/h.n)} cada</small></td>
+<td>${h.kind==='lost'?'<span style="color:var(--fee)">Perdi</span>':`${locTag(h.loc)}<small>${fmt(h.price)} cada${h.how==='order'?' · pedido':''}</small>`}</td>
+<td class="n"><b style="color:${h.profit>=0?'var(--green)':'var(--fee)'}">${sg(h.profit)}</b><small>${h.cost?pct(h.profit/h.cost):''}</small></td>
+<td>${h.bAt&&h.kind==='sold'?dur(h.at-h.bAt):'—'}</td>
+<td class="hx"><button type="button" class="btnd sm" data-hundo="${i}" title="Desfazer: os itens voltam para a bolsa">↩</button><button type="button" class="btnd sm" data-hdel="${i}" title="Apagar este registro">✕</button></td></tr>`).join('');
+  $('#histBody').innerHTML=!HIST.length?`<p class="tip">Nenhuma venda salva ainda. Na <b>Minha Bolsa</b>, quando vender, aperte <b>Vendi</b> no item: o lucro fica guardado aqui.</p>${openN?`<p class="tip">Na bolsa agora: ${fmt(openN)} ${openN===1?'item':'itens'}, ${fmt(open)} investidos.</p>`:''}`:`
+<div class="hcards">${P.map(([l,s])=>`<div class="hcard"><span>${l}</span><b class="${s.profit<0?'neg':''}">${s.profit>=0?'+':''}${fmt(s.profit)}</b><small>${s.count?`${fmt(s.sales)} ${s.sales===1?'venda':'vendas'}${s.cost?` · ${pct(s.profit/s.cost)} sobre o investido`:''}`:'nada'}</small></div>`).join('')}</div>
+<ul class="bul">
+${best&&best.profit>0?`<li>Item que mais deu lucro: <b>${hName(best.h)}</b>, ${sg(best.profit)} em ${best.c} ${best.c===1?'registro':'registros'}.</li>`:''}
+${all.sales?`<li>${pct(all.wins/all.sales)} das vendas deram lucro.${avgT?` Em média, levou ${dur(avgT)} entre comprar e vender.`:''}</li>`:''}
+${days>=1?`<li>Média de <b>${sg(Math.round(all.profit/days))}</b> por dia desde ${new Date(first).toLocaleDateString('pt-BR')}.</li>`:''}
+${openN?`<li>Ainda na bolsa: ${fmt(openN)} ${openN===1?'item':'itens'}, ${fmt(open)} investidos esperando venda.</li>`:''}
+</ul>
+<div class="det"><div class="sc"><table><thead><tr><th>Quando</th><th>Item</th><th class="n">Qtd.</th><th>Comprei em</th><th>Vendi em</th><th class="n">Lucro</th><th>Tempo</th><th></th></tr></thead><tbody>${list}</tbody></table></div>
+${HIST.length>HLIMIT?`<button type="button" class="btnd more" data-hmore>Mostrar mais (${fmt(HIST.length-HLIMIT)})</button>`:''}</div>
+<div class="acts" style="margin-top:12px"><button type="button" class="btnd sm" data-hcsv>Baixar planilha (CSV)</button><button type="button" class="btnd sm" data-hclear>Apagar todo o histórico</button></div>
+<p class="tip">O histórico fica salvo neste navegador. Baixe a planilha de vez em quando para ter uma cópia.</p>`}
+function histCSV(){const q=v=>{const s=String(v??'');return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},d=t=>t?new Date(t).toLocaleString('pt-BR'):'';
+  const rows=[['vendido_em','comprado_em','item','id','qualidade','quantidade','comprei_em','custo_total','resultado','vendi_em','como','preco_cada','recebido','lucro']];
+  for(const h of HIST)rows.push([d(h.at),d(h.bAt),idName(h.id),h.id,QN[h.q]||h.q,h.n,h.city,h.cost,h.kind==='lost'?'perdi':'vendi',h.loc?locName(h.loc):'',h.how==='order'?'pedido de venda':h.how?'na hora':'',h.price,h.recv,h.profit]);
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`meus-lucros-albion-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('#histChip').addEventListener('click',openHist);
+$('#histDlg').addEventListener('click',e=>{const d=$('#histDlg');
+  if(e.target===d||e.target.closest('[data-hclose]')){d.close();return}
+  if(e.target.closest('[data-hmore]')){HLIMIT+=100;drawHist();return}
+  if(e.target.closest('[data-hcsv]')){histCSV();return}
+  const cl=e.target.closest('[data-hclear]');if(cl){if(!cl.dataset.sure){cl.dataset.sure='1';cl.textContent='Apagar tudo mesmo? Clique de novo';return}HIST=[];saveHist();drawHist();drawHistChip();return}
+  const del=e.target.closest('[data-hdel]');if(del){if(!del.dataset.sure){del.dataset.sure='1';del.textContent='Apagar?';return}HIST.splice(+del.dataset.hdel,1);saveHist();drawHist();drawHistChip();return}
+  const un=e.target.closest('[data-hundo]');if(un){const h=HIST[+un.dataset.hundo];if(!h)return;
+    const raw=Math.round(h.cost/(h.buy==='order'?1.025:1));let b=BAG.find(x=>x.id===h.id&&x.q===h.q);
+    if(b){b.qty+=h.n;b.total+=raw}else BAG.push({id:h.id,q:h.q,qty:h.n,total:raw,city:h.city,dest:h.loc||BM,buy:h.buy||'direct',sell:h.how==='order'?'order':'direct',sellPrice:h.how==='order'?h.price:null,at:h.bAt||Date.now()});
+    HIST.splice(+un.dataset.hundo,1);saveBag();saveHist();renderBag();render();drawHist();drawHistChip()}});
+
+labels();compute();renderBag();refreshBag();showTab();drawCap();drawHistChip();loadShared(true);
 }
 </script>
 </body>
