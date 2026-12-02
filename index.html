@@ -275,15 +275,15 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
  <symbol id="fish" viewBox="0 0 48 48"><path d="M4 24c7-10 20-12 30-5l9-7v24l-9-7C24 36 11 34 4 24z" fill="#4f86d9" stroke="#14202f" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.2" fill="#14202f"/><path d="M21 17c3 4 3 10 0 14M27 18c2 3 2 9 0 12" stroke="#b7d1f5" stroke-width="2" fill="none"/></symbol>
  <symbol id="cart" viewBox="0 0 48 48"><path d="M6 30h36l-4 9H10z" fill="#8a5a2b" stroke="#2a1a0c" stroke-width="2"/><path d="M10 30l3-12h22l3 12" fill="#c58b45" stroke="#2a1a0c" stroke-width="2"/><circle cx="15" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><circle cx="33" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><path d="M16 14h16M24 6v16M18 10l6-6 6 6" stroke="#e8b450" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
 </svg>
-<dialog class="dlg" id="capDlg" aria-label="Meus preços"><div class="dlgh"><h2>Meus preços</h2><button type="button" class="x" data-cclose aria-label="Fechar">✕</button></div>
-<p class="tip" style="margin:0 0 10px">Capture os preços dos mercados que você abre no jogo, sem enviar nada para ninguém. O site junta com os dados do Albion Data Project e usa sempre o preço mais novo.</p><div id="capBody"></div></dialog>
+<dialog class="dlg" id="capDlg" aria-label="Preços capturados"><div class="dlgh"><h2>Preços capturados</h2><button type="button" class="x" data-cclose aria-label="Fechar">✕</button></div>
+<p class="tip" style="margin:0 0 10px">Preços que o próprio Mercador de Flips captura nos mercados do jogo. O site junta com os dados do Albion Data Project e usa sempre o preço mais novo.</p><div id="capBody"></div></dialog>
 <div class="world">
 <div class="win">
  <div class="top">
   <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
   <div><h1>Mercador de Flips</h1><p class="sub">Flips, refino e fabricação com os preços do mercado do Albion</p></div>
   <div class="topr">
-   <button type="button" class="btnd capchip off" id="capChip" title="Capturar os seus próprios preços com o Albion Data Client"><span class="cdot"></span>Meus preços</button>
+   <button type="button" class="btnd capchip off" id="capChip" title="Preços capturados pelo site"><span class="cdot"></span>Capturados</button>
    <button type="button" class="btnd bagchip" id="bagChip" hidden></button>
    <select class="selp" id="server" aria-label="Servidor"></select>
   </div>
@@ -346,7 +346,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
    <li><b>Vende por dia</b> é a média dos últimos 7 dias no lugar onde você vai vender. Itens com pouca venda podem demorar dias para sair: use o filtro "Vende ao menos".</li>
    <li><b>Minha Bolsa</b>: aperte <b>Comprei</b> num item, diga a quantidade e quanto pagou, e veja o lucro de tudo. Fica salva neste navegador e os preços se atualizam ao abrir a página.</li>
    <li>Os preços vêm do Albion Online Data Project, enviados por jogadores com o Albion Data Client. Podem estar atrasados: confira no jogo antes de comprar.</li>
-   <li><b>Meus preços</b> (botão lá em cima): capture os mercados que você abre no jogo, só para você. O site junta com o Albion Data Project e usa o preço mais novo; os seus aparecem marcados como <b class="mine">seu</b>.</li>
+   <li><b>Capturados</b> (botão lá em cima): preços que o próprio site captura nos mercados do jogo. Quando são mais novos que os do Albion Data Project, entram no lugar e aparecem marcados como <b class="mine">captura</b>.</li>
    <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga.</li>
   </ul></details>
   </div>
@@ -489,7 +489,7 @@ function drawOpts(){
 <div class="mh">Taxas</div><label><input type="checkbox" data-k="prem"${S.prem==='sim'?' checked':''}>Tenho Premium (imposto de 4% em vez de 8%)</label>
 <div class="mh">Preços</div><label>Ignorar com mais de <select data-k="age"><option value="0.5">30 min</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="24">24 horas</option></select></label>
 ${city?'':`<label><input type="checkbox" data-k="hq"${S.hq?' checked':''}>Aceitar qualidade melhor que a pedida</label><small>Às vezes o "Bom" sai mais barato que o "Normal". Confira no jogo.</small>`}
-<label><input type="checkbox" data-k="onlyMine"${S.onlyMine?' checked':''}>Só itens com preço capturado por mim</label><small>Mostra só o que você abriu no mercado com Meus preços.</small>
+<label><input type="checkbox" data-k="onlyMine"${S.onlyMine?' checked':''}>Só flips com preço capturado</label><small>Mostra só itens com preço vindo da captura do site (botão Capturados).</small>
 <div class="mh">Nomes dos itens</div>${r('lang','pt','Português')}${r('lang','en','English')}
 <div class="mrow"><span></span><button type="button" class="lnk" data-close="1">Fechar</button></div></div>`;
   el.querySelector('select[data-k=age]').value=S.age;el.open=open;
@@ -1264,18 +1264,10 @@ function showTab(){const t=S.tab;syncTabs();
   if(t==='craft')craftEnter();else if(t==='items')itemsEnter()}
 srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();if(S.tab!=='flip')showTab()});
 
-/* ======================= Meus preços (captura própria) ======================= */
-const MLOC={'0007':'Thetford','0000':'Thetford','1002':'Lymhurst','1000':'Lymhurst','2004':'Bridgewatch','2000':'Bridgewatch','3008':'Martlock','3004':'Martlock',
-  '4002':'Fort Sterling','4000':'Fort Sterling','3005':'Caerleon','5003':'Brecilien','5000':'Brecilien','5001':'Brecilien','3003':BM,'3013-Auction2':BM};
-const MKEY='bmflip.mine.v1';
-const MINE=new Map();let CAPLOG=[],capUnk=new Set(),capLast=0;
-try{const j=JSON.parse(localStorage.getItem(MKEY)||'null');if(j&&Array.isArray(j.e)){const cut=Date.now()-7*864e5;
-  for(const [k,s,sd,b,bd,srv] of j.e)if(Math.max(sd,bd)>cut)MINE.set(k,{s,sd,b,bd,srv});capLast=j.last||0}}catch(e){}
-let mSaveT=null;
-function saveMine(){clearTimeout(mSaveT);mSaveT=setTimeout(()=>{
-  let e=[...MINE].map(([k,m])=>[k,m.s,m.sd,m.b,m.bd,m.srv]);
-  if(e.length>20000){e.sort((a,b)=>Math.max(b[2],b[4])-Math.max(a[2],a[4]));e=e.slice(0,20000)}
-  try{localStorage.setItem(MKEY,JSON.stringify({last:capLast,e}))}catch(x){}},1200)}
+/* ======================= Preços capturados (banco do site) ======================= */
+const SB_URL='https://fqgkdhyavgzylppmlrbl.supabase.co',SB_KEY='sb_publishable_NKT4AgfaXj58_gxK5Atorg_yG_insVI';
+const MINE=new Map();let shAt=0,shSrv='',shBusy=false,shErr='',shLoaded=false,shNew=0;
+try{localStorage.removeItem('bmflip.mine.v1')}catch(e){}
 const upd=(o,m)=>{o=o?{...o}:{s:0,sd:0,b:0,bd:0};if(m.sd&&m.s>0&&m.sd>=(o.sd||0)){o.s=m.s;o.sd=m.sd}if(m.bd&&m.b>0&&m.bd>=(o.bd||0)){o.b=m.b;o.bd=m.bd}return o};
 function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.lastIndexOf('|'),loc=k.slice(0,i),id=k.slice(i+1,j),q=+k.slice(j+1);
   if(q===1&&PXSRV===S.server)PX.set(pxk(loc,id),upd(PX.get(pxk(loc,id)),m));
@@ -1287,25 +1279,25 @@ function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.la
     const x=l.findIndex(z=>z[0]===loc),n=upd(x>=0?l[x][1]:null,m);if(x>=0)l[x]=[loc,n];else l.push([loc,n])}}
 function overlayAll(){for(const [k,m] of MINE)applyMine(k,m)}
 const mineAt=(loc,id,q,t)=>{if(!t)return false;const m=MINE.get(loc+'|'+id+'|'+q);return !!m&&m.srv===S.server&&(m.sd===t||m.bd===t)};
-const mineTag=(loc,id,q,t)=>mineAt(loc,id,q,t)?' · <b class="mine">seu</b>':'';
-const normId=o=>{let id=String(o.ItemTypeId||'');const e=+o.EnchantmentLevel||0;if(e&&!/@\d$/.test(id))id+='@'+e;return id};
-
-let capQ=new Set(),capT=null,capRT=null;
-function onCapture(data){const orders=data&&data.Orders;if(!Array.isArray(orders)||!orders.length)return;
-  const now=Date.now(),grp=new Map();
-  for(const o of orders){const lid=String(o.LocationId??''),loc=MLOC[lid];if(!loc){if(lid)capUnk.add(lid);continue}
-    const id=normId(o),q=+o.QualityLevel||1,p=Math.round((+o.UnitPriceSilver||0)/10000);if(!id||!(p>0))continue;
-    const k=loc+'|'+id+'|'+q;let g=grp.get(k);if(!g)grp.set(k,g={s:0,b:0,n:0});g.n++;
-    if(o.AuctionType==='offer'){if(!g.s||p<g.s)g.s=p}else if(o.AuctionType==='request'){if(p>g.b)g.b=p}}
-  if(!grp.size){drawCap();return}
-  for(const [k,g] of grp){const m=MINE.get(k)||{s:0,sd:0,b:0,bd:0};if(g.s){m.s=g.s;m.sd=now}if(g.b){m.b=g.b;m.bd=now}m.srv=S.server;MINE.set(k,m);applyMine(k,m);
-    const [loc,id,q]=k.split('|');CAPLOG.unshift({t:now,loc,id,q:+q,s:g.s,b:g.b});capQ.add(id)}
-  CAPLOG=CAPLOG.slice(0,40);capLast=now;saveMine();
-  clearTimeout(capT);capT=setTimeout(capFetch,2500);
-  clearTimeout(capRT);capRT=setTimeout(capRefresh,700);drawCap()}
+const mineTag=(loc,id,q,t)=>mineAt(loc,id,q,t)?' · <b class="mine" title="Preço capturado pelo Mercador de Flips">captura</b>':'';
 function capRefresh(){if(S.tab==='flip'){if(!busy)compute()}else if(S.tab==='craft'){if(!cBusy)craftCompute()}else if(S.tab==='items'){renderGrid();if(IS.sel&&$('#iDet .idet'))$('#iDet').innerHTML=itemDetHTML(IS.sel)}bagCalc()}
-async function capFetch(){if(busy){capT=setTimeout(capFetch,3000);return}const ids=[...capQ];capQ.clear();if(!ids.length)return;
-  const srvNow=S.server;
+async function loadShared(full){if(shBusy)return;shBusy=true;const srv=S.server;
+  try{
+    if(full||shSrv!==srv){if(shSrv!==srv)MINE.clear();shSrv=srv;shAt=Date.now()-7*864e5}
+    let since=new Date(shAt).toISOString(),maxT=shAt,ids=new Set(),n=0;
+    for(let off=0;off<60000;off+=1000){
+      const r=await fetch(`${SB_URL}/rest/v1/prices?select=loc,item_id,quality,s,sd,b,bd,updated_at&server=eq.${srv}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=1000&offset=${off}`,{headers:{apikey:SB_KEY}});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const arr=await r.json();
+      for(const x of arr){const k=x.loc+'|'+x.item_id+'|'+x.quality,m={s:+x.s||0,sd:x.sd?Date.parse(x.sd):0,b:+x.b||0,bd:x.bd?Date.parse(x.bd):0,srv};
+        MINE.set(k,m);applyMine(k,m);ids.add(x.item_id);n++;const u=Date.parse(x.updated_at);if(u>maxT)maxT=u}
+      if(arr.length<1000)break}
+    shAt=maxT;shErr='';
+    if(n){if(shLoaded)shNew+=n;if(shLoaded)capFetch([...ids]);else capRefresh()}
+    shLoaded=true;
+  }catch(e){shErr=String(e.message||e)}
+  finally{shBusy=false;drawCap()}}
+async function capFetch(ids){if(busy||!ids.length)return;const srvNow=S.server;
   try{
     if(!RAW||RAW.server!==srvNow)RAW={bm:new Map(),city:new Map(),cities:[...S.cities],server:srvNow,at:Date.now(),n:0};
     if(!RAWC||RAWC.server!==srvNow)RAWC={g:new Map(),cities:[...S.cities],server:srvNow,at:Date.now(),n:0};
@@ -1316,58 +1308,33 @@ async function capFetch(){if(busy){capT=setTimeout(capFetch,3000);return}const i
         else{const k3=r.item_id+'|'+r.quality+'|'+r.city;RAW.city.set(k3,upd(RAW.city.get(k3),rec));
           if(RAWC.cities.includes(r.city)){const kk=r.item_id+'|'+r.quality;let l=RAWC.g.get(kk);if(!l)RAWC.g.set(kk,l=[]);const x=l.findIndex(z=>z[0]===r.city),n=upd(x>=0?l[x][1]:null,rec);if(x>=0)l[x]=[r.city,n];else l.push([r.city,n])}}
         if(r.quality===1&&PXSRV===srvNow){const pk=pxk(r.city,r.item_id);PX.set(pk,upd(PX.get(pk),rec))}}}
-    overlayAll();capRefresh();
-  }catch(e){}}
+  }catch(e){}
+  overlayAll();capRefresh()}
+setInterval(()=>{if(document.visibilityState==='visible')loadShared(false)},45000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadShared(false)});
+srv.addEventListener('change',()=>loadShared(true));
 
-/* conexão com o Albion Data Client deste PC */
-let WS=null,wsState='off',wsTimer=null,wsTry=0;
-function capConnect(){S.capOn=true;save();if(WS)return;clearTimeout(wsTimer);wsState='try';drawCap();
-  let ws;try{ws=new WebSocket('ws://localhost:8099/ws')}catch(e){wsState='err';capRetry();drawCap();return}
-  WS=ws;
-  ws.onopen=()=>{wsState='on';wsTry=0;drawCap()};
-  ws.onmessage=e=>{for(const line of String(e.data).split('\n')){if(!line.trim())continue;let msg;try{msg=JSON.parse(line)}catch(x){continue}
-    if(msg&&msg.topic==='marketorders.ingest')onCapture(msg.data)}};
-  ws.onclose=()=>{WS=null;if(S.capOn){wsState='err';capRetry()}else wsState='off';drawCap()};
-  ws.onerror=()=>{}}
-function capRetry(){clearTimeout(wsTimer);if(!S.capOn)return;wsTimer=setTimeout(capConnect,Math.min(20000,2500*(++wsTry)))}
-function capOff(){S.capOn=false;save();wsState='off';clearTimeout(wsTimer);if(WS){const w=WS;WS=null;w.close()}drawCap()}
-function capItem(e){const id=e.id,q=e.q;const it=BYB[parseId(id).b];return esc(idName(id))+` <small style="display:inline">${teTxt(id)}${it&&!it.res?' · '+QN[q]:''}</small>`}
 function drawCap(){
-  const chip=$('#capChip'),n=[...MINE.values()].filter(m=>m.srv===S.server).length;
-  const st=wsState==='on'?['on','Conectado ao Albion Data Client deste PC. Abra o mercado no jogo e os preços chegam aqui.']:wsState==='try'?['try','Procurando o Albion Data Client neste PC…']:wsState==='err'?['err','Não achei o Albion Data Client neste PC. Confira os passos abaixo; o site tenta de novo sozinho.']:['off','Desligado.'];
-  chip.className='btnd capchip '+st[0];chip.innerHTML=`<span class="cdot"></span>Meus preços${n?` <b>${fmt(n)}</b>`:''}`;
+  const chip=$('#capChip'),all=[...MINE.values()].filter(m=>m.srv===S.server),n=all.length,last=all.reduce((a,m)=>Math.max(a,m.sd||0,m.bd||0),0);
+  const fresh=last&&Date.now()-last<15*6e4;
+  chip.className='btnd capchip '+(shErr?'err':fresh?'on':n?'try':'off');
+  chip.innerHTML=`<span class="cdot"></span>Capturados${n?` <b>${fmt(n)}</b>`:''}`;
+  chip.title=shErr?'Não consegui ler os preços capturados agora':last?`Última captura ${ago(last)}`:'Nenhum preço capturado ainda';
   const body=$('#capBody');if(!body||!$('#capDlg').open)return;
-  const host=location.hostname||'albion-flipper-t338.onrender.com';
-  const cfg=`EnableWebsockets: true\nAllowedWebsocketHosts:\n  - ${host}`;
-  const tgt=`"C:\\Program Files\\Albion Data Client\\albiondata-client.exe" -d`;
-  body.innerHTML=`<div class="capst ${st[0]}"><span class="cdot"></span><span>${st[1]}</span></div>
-<div class="acts">${wsState==='off'?'<button type="button" class="btn sm" data-cap="on">Conectar</button>':'<button type="button" class="btnd sm" data-cap="off">Desligar</button>'}
-<button type="button" class="btnd sm" data-cap="clear"${n?'':' disabled'}>Apagar meus preços</button></div>
-<p class="tip">${n?`<b>${fmt(n)}</b> preços seus guardados neste navegador${capLast?`, o último ${ago(capLast)}`:''}. Eles valem por 7 dias e entram em todas as abas: quando o seu preço é mais novo que o do Albion Data Project, o site usa o seu e marca com <b class="mine">seu</b>.`:'Nenhum preço seu ainda.'}${capUnk.size?` <br>Locais que o site não reconheceu: ${[...capUnk].map(esc).join(', ')}.`:''}</p>
-${CAPLOG.length?`<div class="det"><div class="sc"><table><thead><tr><th>Quando</th><th>Mercado</th><th>Item</th><th class="n">Vendendo por</th><th class="n">Comprando por</th></tr></thead><tbody>${CAPLOG.slice(0,15).map(e=>`<tr><td>${ago(e.t)}</td><td>${locTag(e.loc)}</td><td>${capItem(e)}</td><td class="n">${e.s?fmt(e.s):'—'}</td><td class="n">${e.b?fmt(e.b):'—'}</td></tr>`).join('')}</tbody></table></div></div>`:''}
-<h3 class="h3">Como ligar (Windows, uma vez só)</h3>
-<ol class="steps">
-<li>Feche o Albion Data Client se ele estiver aberto. Se ele abre sozinho com o Windows, desative em <b>Agendador de Tarefas → Albion Data Client</b>, para ele não tentar mandar nada pra fora.</li>
-<li>Crie a pasta <code>C:\\AlbionPrivado</code>. Dentro dela, crie no Bloco de Notas um arquivo chamado <code>config.yaml</code> com isto (em "Salvar como", escolha <b>Todos os arquivos</b> para não virar .txt):
-<pre id="capCfg">${esc(cfg)}</pre><button type="button" class="btnd sm cp" data-copy="${esc(cfg)}">Copiar</button></li>
-<li>Crie um atalho na área de trabalho (botão direito → Novo → Atalho) com este destino:
-<pre>${esc(tgt)}</pre><button type="button" class="btnd sm cp" data-copy="${esc(tgt)}">Copiar</button>
-Depois, nas propriedades do atalho, ponha <b>Iniciar em:</b> <code>C:\\AlbionPrivado</code>. O <b>-d</b> desliga todo envio: nada sai do seu PC.</li>
-<li>Abra o atalho e depois o jogo. Se o Windows perguntar sobre o firewall, pode bloquear: a conversa com o site é só dentro do seu PC.</li>
-<li>Abra este site <b>no mesmo PC</b> e aperte <b>Conectar</b>. Se o navegador pedir para acessar dispositivos da rede local, aceite.</li>
-<li>No jogo, abra o mercado e procure os itens. Cada página que você abre aparece aqui na hora, e as abas já recalculam o lucro juntando com o Albion Data Project.</li>
-</ol>
-<p class="tip">Os preços ficam só neste navegador, neste PC. No celular eles não aparecem.</p>`}
-$('#capChip').addEventListener('click',()=>{const d=$('#capDlg');if(d.open)return;d.showModal();drawCap()});
-$('#capDlg').addEventListener('click',e=>{const d=$('#capDlg');
-  if(e.target===d||e.target.closest('[data-cclose]')){d.close();return}
-  const cp=e.target.closest('.cp');if(cp)return copyBtn(cp);
-  const b=e.target.closest('[data-cap]');if(!b)return;const a=b.dataset.cap;
-  if(a==='on'){wsTry=0;capConnect()}else if(a==='off')capOff();
-  else if(a==='clear'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Apagar mesmo? Clique de novo';return}MINE.clear();CAPLOG=[];capLast=0;try{localStorage.removeItem(MKEY)}catch(x){}drawCap()}});
-setInterval(()=>{if($('#capDlg').open)drawCap()},30000);
+  const rec=[...MINE].filter(([,m])=>m.srv===S.server).sort((a,b)=>Math.max(b[1].sd,b[1].bd)-Math.max(a[1].sd,a[1].bd)).slice(0,20);
+  const item=k=>{const [loc,id,q]=k.split('|');const it=BYB[parseId(id).b];return {loc,html:esc(idName(id))+` <small style="display:inline">${teTxt(id)}${it&&!it.res?' · '+QN[+q]:''}</small>`}};
+  body.innerHTML=`<div class="capst ${shErr?'err':fresh?'on':n?'try':'off'}"><span class="cdot"></span><span>${shErr?'Não consegui ler o banco de preços agora ('+esc(shErr)+'). Tento de novo em instantes.':n?`<b>${fmt(n)}</b> preços capturados no servidor ${SRV[S.server]} nos últimos 7 dias. O mais novo chegou ${ago(last)}.`:`Nenhum preço capturado ainda no servidor ${SRV[S.server]}.`}</span></div>
+<p class="tip">Quando um preço capturado é mais novo que o do Albion Data Project, o site usa o capturado em todas as abas e marca com <b class="mine">captura</b>. A lista se atualiza sozinha a cada minuto. Em Opções dá para ver só os flips com preço capturado.</p>
+${rec.length?`<div class="det"><div class="sc"><table><thead><tr><th>Quando</th><th>Mercado</th><th>Item</th><th class="n">Vendendo por</th><th class="n">Comprando por</th></tr></thead><tbody>${rec.map(([k,m])=>{const x=item(k);return `<tr><td>${ago(Math.max(m.sd,m.bd))}</td><td>${locTag(x.loc)}</td><td>${x.html}</td><td class="n">${m.s?fmt(m.s):'—'}</td><td class="n">${m.b?fmt(m.b):'—'}</td></tr>`}).join('')}</tbody></table></div></div>`:''}
+<details class="help" style="margin-top:14px"><summary>Como os preços são capturados</summary><ul>
+<li>O dono do site roda o Albion Data Client no PC dele, configurado para mandar só para o banco deste site (nada vai para o Albion Data Project).</li>
+<li>Cada mercado que ele abre no jogo chega aqui em menos de um minuto, para todo mundo que usa o site.</li>
+</ul></details>`}
+$('#capChip').addEventListener('click',()=>{const d=$('#capDlg');if(d.open)return;d.showModal();drawCap();loadShared(false)});
+$('#capDlg').addEventListener('click',e=>{const d=$('#capDlg');if(e.target===d||e.target.closest('[data-cclose]'))d.close()});
+setInterval(()=>{drawCap()},30000);
 
-overlayAll();labels();compute();renderBag();refreshBag();showTab();drawCap();if(S.capOn)capConnect();
+labels();compute();renderBag();refreshBag();showTab();drawCap();loadShared(true);
 }
 </script>
 </body>
