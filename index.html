@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Market Flipper</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1ee,#121014);--panel:light-dark(#fff,#1b171c);--line:light-dark(#e3ded8,#2d2731);
+--ink:light-dark(#1b1619,#efe8e1);--mute:light-dark(#655c61,#a59ca2);--red:light-dark(#b01f2a,#e0434d);
+--gain:light-dark(#0f7a4a,#4fcb91);--warn:light-dark(#9a5200,#f0a640);--soft:light-dark(#f7f5f2,#221d23)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:16px max(3vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
+header svg{width:42px;height:42px;flex:none}
+h1{font:700 clamp(22px,3vw,30px)/1.05 Cinzel,Georgia,serif;margin:0}
+.sub{margin:3px 0 0;color:var(--mute);font-size:14px}
+.wrap{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;max-width:1500px;margin:0 auto;padding:20px max(3vw,16px) 56px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.grp{margin:0 0 14px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+select,input[type=number],input[type=search]{font:inherit;font-size:16px;width:100%;min-height:42px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+label.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);flex:none}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+#go{width:100%;min-height:50px;border:0;border-radius:11px;background:var(--red);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+#go.busy{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.best{background:linear-gradient(135deg,#1f0b0e,#3a1217);color:#f6ece6;border:0}
+.best .lbl{color:#e6a9ad}
+.big{font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.05;color:#6fe0a8;font-variant-numeric:tabular-nums}
+.kv{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.route{font-size:14px;opacity:.9;margin-top:4px}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.note{padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:14px;margin:0 0 12px}
+.note.err{border-color:var(--red)}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;container-type:inline-size}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.n,td.n{text-align:right}
+th[data-on]{color:var(--ink)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
+.it{display:flex;align-items:center;gap:10px}
+.it img{width:44px;height:44px;flex:none}
+.it>div{flex:1}
+.it b{display:block;font-weight:600;line-height:1.25}
+small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.city{display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.px{font-weight:600;white-space:nowrap}
+.gain{color:var(--gain);font-weight:700;white-space:nowrap}
+.fresh{color:var(--gain)}.old{color:var(--warn)}
+.spike{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--mute);margin-left:4px}
+.cp{font:inherit;font-size:12.5px;min-height:32px;margin:5px 0 0;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.sc{overflow-x:auto}
+tr.det td{background:var(--soft);padding:12px 16px}
+.det table{background:var(--panel);border-radius:10px;font-size:14px}
+.det th{cursor:default}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+#more{display:block;margin:14px auto 0;font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+details{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+details li{margin:6px 0;max-width:80ch}
+@media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best{grid-column:1/-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
+@media(max-width:720px){header .sub{display:none}}
+@container (max-width:780px){.stack,.stack>tbody{display:block}.stack>thead{display:none}
+ .stack tr.row{display:grid;grid-template-columns:1fr 1fr;padding:10px 12px;border-bottom:1px solid var(--line)}
+ .stack tr.row td{border:0;padding:4px 0;text-align:left}.stack tr.row td:first-child{grid-column:1/-1}
+ .stack tr.row td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}
+ .stack>tbody>tr.det,.stack>tbody>tr.det>td{display:block}.det table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="3" height="40" rx="1.5" fill="currentColor" opacity=".7"/><path d="M12 7h27l-6 9 6 9H12z" fill="#16121a" stroke="#e0434d" stroke-width="1.5"/><path d="M22 12c-1-2 5-2 4 0l-1 1c4 1 6 5 6 7 0 3-3 3-7 3s-7 0-7-3c0-2 2-6 6-7z" fill="#e0434d"/><circle cx="24" cy="19" r="1.6" fill="#16121a"/></svg>
+ <div><h1>Black Market Flipper</h1><p class="sub">Compre nas cidades reais, venda para as ordens do Black Market em Caerleon</p></div>
+</header>
+<div class="wrap">
+<aside>
+ <div class="grp"><span class="lbl">Servidor</span><div class="chips" id="c-server"></div></div>
+ <div class="grp"><span class="lbl">Cidades onde comprar</span><div class="chips" id="c-cities"></div></div>
+ <div class="grp"><span class="lbl">Tier</span><div class="chips" id="c-tiers"></div></div>
+ <div class="grp"><span class="lbl">Encantamento</span><div class="chips" id="c-ench"></div></div>
+ <div class="grp"><span class="lbl">Qualidade da ordem do BM</span><div class="chips" id="c-qual"></div></div>
+ <div class="grp"><span class="lbl">Categorias</span><div class="chips" id="c-cats"></div></div>
+ <div class="grp"><span class="lbl">Como você compra</span><div class="chips" id="c-mode"></div></div>
+ <div class="grp"><span class="lbl">Imposto de venda</span><div class="chips" id="c-prem"></div></div>
+ <div class="grp"><label class="lbl" for="age">Idade máxima dos preços</label>
+  <select id="age"><option value="0.5">30 minutos</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="24">24 horas</option></select>
+  <p class="hint">Preços mais velhos que isso são ignorados (ordens antigas provavelmente já sumiram).</p></div>
+ <div class="grp"><label class="ck"><input type="checkbox" id="hq"><span>Considerar comprar qualidade superior à da ordem<span class="hint" style="display:block">Às vezes um item "Bom" sai mais barato que o "Normal" pedido. Confira no jogo se a ordem aceita.</span></span></label></div>
+ <button id="go" type="button">Buscar flips</button>
+ <p class="hint" id="est"></p>
+</aside>
+<main>
+ <section class="hero">
+  <div class="card best"><span class="lbl">Melhor flip agora</span><div id="bName" style="font-weight:600;font-size:17px">Faça uma busca</div><div class="big" id="bProfit">—</div><div class="route" id="bRoute"></div></div>
+  <div class="card"><span class="lbl">Flips lucrativos</span><div class="kv" id="kCount">—</div><small id="kCount2"></small></div>
+  <div class="card"><span class="lbl">Maior ROI</span><div class="kv" id="kRoi">—</div><small id="kRoi2"></small></div>
+  <div class="card"><span class="lbl">Última busca</span><div class="kv" id="kTime">—</div><small id="kTime2"></small></div>
+ </section>
+ <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
+ <div id="msg"></div>
+ <div class="tools">
+  <div class="q"><label class="lbl" for="q">Filtrar por nome</label><input type="search" id="q" placeholder="ex.: montante, bolsa, cajado"></div>
+  <div><label class="lbl" for="minProfit">Lucro mínimo</label><input type="number" id="minProfit" min="0" step="1000"></div>
+  <div><label class="lbl" for="minRoi">ROI mínimo %</label><input type="number" id="minRoi" min="0" step="1"></div>
+  <div><label class="lbl" for="maxCost">Custo máximo</label><input type="number" id="maxCost" min="0" step="10000" placeholder="sem limite"></div>
+  <div><label class="lbl" for="lang">Nomes</label><select id="lang"><option value="pt">Português</option><option value="en">English</option></select></div>
+ </div>
+ <div class="tbl"><table class="stack"><thead><tr>
+  <th data-s="name">Item</th><th data-s="city">Comprar em</th><th class="n" data-s="bm">Vender no BM</th><th class="n" data-s="profit">Lucro</th><th class="n" data-s="roi">ROI</th><th class="n" data-s="vol" title="Média de itens vendidos por dia no BM (últimos 7 dias)">Vendas/dia</th><th class="n" data-s="pot" title="Lucro × vendas/dia: teto teórico se você pegasse todas as vendas">Potencial/dia</th>
+ </tr></thead><tbody id="tb"></tbody></table><div id="empty" class="empty"><b>Pronto para buscar</b>Escolha os filtros à esquerda e clique em <em>Buscar flips</em>. A busca completa leva uns 20–40 segundos.</div></div>
+ <button id="more" type="button" hidden>Mostrar mais</button>
+ <details><summary>Como o cálculo funciona (e cuidados)</summary><ul>
+  <li><b>Lucro</b> = ordem de compra do Black Market × (1 − imposto) − custo na cidade. O imposto de venda é 4% com premium e 8% sem.</li>
+  <li><b>Compra instantânea</b> usa a menor ordem de venda da cidade. <b>Ordem de compra</b> usa a maior ordem de compra da cidade + 1 prata, mais 2,5% de taxa de criação: margem maior, mas você espera ser atendido. Ordens de compra abaixo de 60% do menor preço de venda da cidade são ignoradas, porque dificilmente alguém venderia para elas.</li>
+  <li><b>Vendas/dia</b> e <b>média 7d</b> vêm do histórico do BM e são carregados para os 150 melhores flips. Um preço marcado como <span class="spike">acima da média</span> é um pico: a ordem pode sumir antes de você chegar.</li>
+  <li>Os preços vêm do Albion Online Data Project, enviados por jogadores que usam o Albion Data Client. Podem estar defasados: confira o preço no jogo antes de comprar. Se você instalar o client, os mercados que você abrir atualizam aqui na hora.</li>
+  <li>Comprar em Caerleon não exige viagem. Das outras cidades, o caminho até Caerleon passa por zona vermelha, então pese o risco de perder a carga.</li>
+ </ul></details>
+</main>
+</div>
+<script>
+{
+const ITEMS_RAW="OFF_SHIELD|Shield|Escudo;OFF_TOWERSHIELD_UNDEAD|Sarcophagus|Sarcófago;OFF_SHIELD_HELL|Caitiff Shield|Escudo Vampírico;OFF_SPIKEDSHIELD_MORGANA|Facebreaker|Quebra-rostos;OFF_SHIELD_AVALON|Astral Aegis|Égide Astral;OFF_SHIELD_CRYSTAL|Unbreakable Ward|Barreira Inquebrável;OFF_BOOK|Tome of Spells|Tomo de Feitiços;OFF_ORB_MORGANA|Eye of Secrets|Olho dos Segredos;OFF_DEMONSKULL_HELL|Muisak|Muisec;OFF_TOTEM_KEEPER|Taproot|Raiz Mestra;OFF_CENSER_AVALON|Celestial Censer|Incensário Celeste;OFF_TOME_CRYSTAL|Timelocked Grimoire|Grimório Estagnado;OFF_TORCH|Torch|Tocha;OFF_HORN_KEEPER|Mistcaller|Brumário;OFF_TALISMAN_AVALON|Sacred Scepter|Cetro Sagrado;OFF_LAMP_UNDEAD|Cryptcandle|Lume Críptico;OFF_JESTERCANE_HELL|Leering Cane|Bengala Maligna;OFF_TORCH_CRYSTAL|Blueflame Torch|Tocha Chama Azul;CAPE|Cape|Capa;CAPEITEM_FW_BRIDGEWATCH|Bridgewatch Cape|Capa de Bridgewatch;CAPEITEM_FW_FORTSTERLING|Fort Sterling Cape|Capa de Fort Sterling;CAPEITEM_FW_LYMHURST|Lymhurst Cape|Capa de Lymhurst;CAPEITEM_FW_MARTLOCK|Martlock Cape|Capa de Martlock;CAPEITEM_FW_THETFORD|Thetford Cape|Capa de Thetford;CAPEITEM_FW_CAERLEON|Caerleon Cape|Capa de Caerleon;CAPEITEM_FW_BRECILIEN|Brecilien Cape|Capa de Brecilien;CAPEITEM_AVALON|Avalonian Cape|Capa Avaloniana;CAPEITEM_SMUGGLER|Smuggler Cape|Capa de Contrabandista;CAPEITEM_HERETIC|Heretic Cape|Capa Herege;CAPEITEM_UNDEAD|Undead Cape|Capa Morta-Viva;CAPEITEM_KEEPER|Keeper Cape|Capa Protetora;CAPEITEM_MORGANA|Morgana Cape|Capa de Morgana;CAPEITEM_DEMON|Demon Cape|Capa Demoníaca;BAG|Bag|Bolsa;BAG_INSIGHT|Satchel of Insight|Sacola da Visão;HEAD_PLATE_SET1|Soldier Helmet|Elmo de Soldado;ARMOR_PLATE_SET1|Soldier Armor|Armadura de Soldado;SHOES_PLATE_SET1|Soldier Boots|Botas de Soldado;HEAD_PLATE_SET2|Knight Helmet|Elmo de Cavaleiro;ARMOR_PLATE_SET2|Knight Armor|Armadura de Cavaleiro;SHOES_PLATE_SET2|Knight Boots|Botas de Cavaleiro;HEAD_PLATE_SET3|Guardian Helmet|Elmo de Guardião;ARMOR_PLATE_SET3|Guardian Armor|Armadura de Guardião;SHOES_PLATE_SET3|Guardian Boots|Botas de Guardião;HEAD_PLATE_UNDEAD|Graveguard Helmet|Elmo de Guarda-tumbas;ARMOR_PLATE_UNDEAD|Graveguard Armor|Armadura de Guarda-tumbas;SHOES_PLATE_UNDEAD|Graveguard Boots|Botas de Guarda-tumbas;HEAD_PLATE_HELL|Demon Helmet|Elmo Demônio;ARMOR_PLATE_HELL|Demon Armor|Armadura Demônia;SHOES_PLATE_HELL|Demon Boots|Botas Demônias;HEAD_PLATE_KEEPER|Judicator Helmet|Elmo Judicante;ARMOR_PLATE_KEEPER|Judicator Armor|Armadura Judicante;SHOES_PLATE_KEEPER|Judicator Boots|Botas Judicantes;HEAD_PLATE_FEY|Duskweaver Helmet|Elmo de Tecelão do Crepúsculo;ARMOR_PLATE_FEY|Duskweaver Armor|Armadura de Tecelão do Crepúsculo;SHOES_PLATE_FEY|Duskweaver Boots|Botas de Tecelão do Crepúsculo;HEAD_PLATE_AVALON|Helmet of Valor|Elmo da Bravura;ARMOR_PLATE_AVALON|Armor of Valor|Armadura da Bravura;SHOES_PLATE_AVALON|Boots of Valor|Botas da Bravura;HEAD_LEATHER_SET1|Mercenary Hood|Capuz de Mercenário;ARMOR_LEATHER_SET1|Mercenary Jacket|Casaco de Mercenário;SHOES_LEATHER_SET1|Mercenary Shoes|Sapatos de Mercenário;HEAD_LEATHER_SET2|Hunter Hood|Capuz de Caçador;ARMOR_LEATHER_SET2|Hunter Jacket|Casaco de Caçador;SHOES_LEATHER_SET2|Hunter Shoes|Sapatos de Caçador;HEAD_LEATHER_SET3|Assassin Hood|Capuz de Assassino;ARMOR_LEATHER_SET3|Assassin Jacket|Casaco de Assassino;SHOES_LEATHER_SET3|Assassin Shoes|Sapatos de Assassino;HEAD_LEATHER_MORGANA|Stalker Hood|Capuz de Espreitador;ARMOR_LEATHER_MORGANA|Stalker Jacket|Casaco de Espreitador;SHOES_LEATHER_MORGANA|Stalker Shoes|Sapatos de Espreitador;HEAD_LEATHER_HELL|Hellion Hood|Capuz Inferial;ARMOR_LEATHER_HELL|Hellion Jacket|Casaco Inferial;SHOES_LEATHER_HELL|Hellion Shoes|Sapatos Inferiais;HEAD_LEATHER_UNDEAD|Specter Hood|Capuz Espectral;ARMOR_LEATHER_UNDEAD|Specter Jacket|Casaco Espectral;SHOES_LEATHER_UNDEAD|Specter Shoes|Sapatos Espectrais;HEAD_LEATHER_FEY|Mistwalker Hood|Capuz de Andarilho da Névoa;ARMOR_LEATHER_FEY|Mistwalker Jacket|Casaco de Andarilho da Névoa;SHOES_LEATHER_FEY|Mistwalker Shoes|Sapatos de Andarilho da Névoa;HEAD_LEATHER_AVALON|Hood of Tenacity|Capuz da Tenacidade;ARMOR_LEATHER_AVALON|Jacket of Tenacity|Casaco da Tenacidade;SHOES_LEATHER_AVALON|Shoes of Tenacity|Sapatos da Tenacidade;HEAD_LEATHER_DRAGON|Dragonslayer Hood|Capuz Mata-dragões;ARMOR_LEATHER_DRAGON|Dragonslayer Jacket|Casaco Mata-dragões;SHOES_LEATHER_DRAGON|Dragonslayer Shoes|Sapatos Mata-dragões;HEAD_CLOTH_SET1|Scholar Cowl|Capote de Erudito;ARMOR_CLOTH_SET1|Scholar Robe|Robe de Erudito;SHOES_CLOTH_SET1|Scholar Sandals|Sandálias de Erudito;HEAD_CLOTH_SET2|Cleric Cowl|Capote de Clérigo;ARMOR_CLOTH_SET2|Cleric Robe|Robe de Clérigo;SHOES_CLOTH_SET2|Cleric Sandals|Sandálias de Clérigo;HEAD_CLOTH_SET3|Mage Cowl|Capote de Mago;ARMOR_CLOTH_SET3|Mage Robe|Robe de Mago;SHOES_CLOTH_SET3|Mage Sandals|Sandálias de Mago;HEAD_CLOTH_KEEPER|Druid Cowl|Capote de Druida;ARMOR_CLOTH_KEEPER|Druid Robe|Robe de Druida;SHOES_CLOTH_KEEPER|Druid Sandals|Sandálias de Druida;HEAD_CLOTH_HELL|Fiend Cowl|Capote Malévolo;ARMOR_CLOTH_HELL|Fiend Robe|Robe Malévolo;SHOES_CLOTH_HELL|Fiend Sandals|Sandálias Malévolas;HEAD_CLOTH_MORGANA|Cultist Cowl|Capote Sectário;ARMOR_CLOTH_MORGANA|Cultist Robe|Robe Sectário;SHOES_CLOTH_MORGANA|Cultist Sandals|Sandálias Sectárias;HEAD_CLOTH_FEY|Feyscale Hat|Capote Feérico;ARMOR_CLOTH_FEY|Feyscale Robe|Robe Feérico;SHOES_CLOTH_FEY|Feyscale Sandals|Sandálias Feéricas;HEAD_CLOTH_AVALON|Cowl of Purity|Capote da Pureza;ARMOR_CLOTH_AVALON|Robe of Purity|Robe da Pureza;SHOES_CLOTH_AVALON|Sandals of Purity|Sandálias da Pureza;HEAD_CLOTH_ROYAL|Royal Cowl|Capote Real;ARMOR_CLOTH_ROYAL|Royal Robe|Robe Real;SHOES_CLOTH_ROYAL|Royal Sandals|Sandálias Reais;HEAD_LEATHER_ROYAL|Royal Hood|Capuz Real;ARMOR_LEATHER_ROYAL|Royal Jacket|Casaco Real;SHOES_LEATHER_ROYAL|Royal Shoes|Sapatos Reais;HEAD_PLATE_ROYAL|Royal Helmet|Elmo Real;ARMOR_PLATE_ROYAL|Royal Armor|Armadura Real;SHOES_PLATE_ROYAL|Royal Boots|Botas Reais;2H_BOW|Bow|Arco;2H_WARBOW|Warbow|Arco de Guerra;2H_LONGBOW|Longbow|Arco Longo;2H_LONGBOW_UNDEAD|Whispering Bow|Arco Sussurrante;2H_BOW_HELL|Wailing Bow|Arco Plangente;2H_BOW_KEEPER|Bow of Badon|Arco Badônico;2H_BOW_AVALON|Mistpiercer|Fura-bruma;2H_BOW_CRYSTAL|Skystrider Bow|Arco do Andarilho Celeste;2H_CROSSBOW|Crossbow|Besta;2H_CROSSBOWLARGE|Heavy Crossbow|Besta Pesada;MAIN_1HCROSSBOW|Light Crossbow|Besta Leve;2H_REPEATINGCROSSBOW_UNDEAD|Weeping Repeater|Repetidor Lamentoso;2H_DUALCROSSBOW_HELL|Boltcasters|Lança-virotes;2H_CROSSBOWLARGE_MORGANA|Siegebow|Arco de Cerco;2H_CROSSBOW_CANNON_AVALON|Energy Shaper|Modelador de Energia;2H_DUALCROSSBOW_CRYSTAL|Arclight Blasters|Detonadores Reluzentes;MAIN_CURSEDSTAFF|Cursed Staff|Cajado Amaldiçoado;2H_CURSEDSTAFF|Great Cursed Staff|Cajado Amaldiçoado Elevado;2H_DEMONICSTAFF|Demonic Staff|Cajado Demoníaco;MAIN_CURSEDSTAFF_UNDEAD|Lifecurse Staff|Cajado Execrado;2H_SKULLORB_HELL|Cursed Skull|Caveira Amaldiçoada;2H_CURSEDSTAFF_MORGANA|Damnation Staff|Cajado da Danação;MAIN_CURSEDSTAFF_AVALON|Shadowcaller|Chama-sombra;MAIN_CURSEDSTAFF_CRYSTAL|Rotcaller Staff|Cajado Pútrido;MAIN_FIRESTAFF|Fire Staff|Cajado de Fogo;2H_FIRESTAFF|Great Fire Staff|Cajado de Fogo Elevado;2H_INFERNOSTAFF|Infernal Staff|Cajado Infernal;MAIN_FIRESTAFF_KEEPER|Wildfire Staff|Cajado Incendiário;2H_FIRESTAFF_HELL|Brimstone Staff|Cajado Sulfuroso;2H_INFERNOSTAFF_MORGANA|Blazing Staff|Cajado Fulgurante;2H_FIRE_RINGPAIR_AVALON|Dawnsong|Canção da Alvorada;MAIN_FIRESTAFF_CRYSTAL|Flamewalker Staff|Cajado do Andarilho Flamejante;MAIN_FROSTSTAFF|Frost Staff|Cajado de Gelo;2H_FROSTSTAFF|Great Frost Staff|Cajado de Gelo Elevado;2H_GLACIALSTAFF|Glacial Staff|Cajado Glacial;MAIN_FROSTSTAFF_KEEPER|Hoarfrost Staff|Cajado Enregelante;2H_ICEGAUNTLETS_HELL|Icicle Staff|Cajado de Sincelo;2H_ICECRYSTAL_UNDEAD|Permafrost Prism|Prisma Geleterno;MAIN_FROSTSTAFF_AVALON|Chillhowl|Uivo Frio;2H_FROSTSTAFF_CRYSTAL|Arctic Staff|Cajado Ártico;MAIN_ARCANESTAFF|Arcane Staff|Cajado Arcano;2H_ARCANESTAFF|Great Arcane Staff|Cajado Arcano Elevado;2H_ENIGMATICSTAFF|Enigmatic Staff|Cajado Enigmático;MAIN_ARCANESTAFF_UNDEAD|Witchwork Staff|Cajado Feiticeiro;2H_ARCANESTAFF_HELL|Occult Staff|Cajado Oculto;2H_ENIGMATICORB_MORGANA|Malevolent Locus|Local Malévolo;2H_ARCANE_RINGPAIR_AVALON|Evensong|Som Equilibrado;2H_ARCANESTAFF_CRYSTAL|Astral Staff|Cajado Astral;MAIN_HOLYSTAFF|Holy Staff|Cajado Sagrado;2H_HOLYSTAFF|Great Holy Staff|Cajado Sagrado Elevado;2H_DIVINESTAFF|Divine Staff|Cajado Divino;MAIN_HOLYSTAFF_MORGANA|Lifetouch Staff|Cajado Avivador;2H_HOLYSTAFF_HELL|Fallen Staff|Cajado Corrompido;2H_HOLYSTAFF_UNDEAD|Redemption Staff|Cajado da Redenção;MAIN_HOLYSTAFF_AVALON|Hallowfall|Queda Santa;2H_HOLYSTAFF_CRYSTAL|Exalted Staff|Cajado Exaltado;MAIN_NATURESTAFF|Nature Staff|Cajado da Natureza;2H_NATURESTAFF|Great Nature Staff|Cajado da Natureza Elevado;2H_WILDSTAFF|Wild Staff|Cajado Selvagem;MAIN_NATURESTAFF_KEEPER|Druidic Staff|Cajado Druídico;2H_NATURESTAFF_HELL|Blight Staff|Cajado Pustulento;2H_NATURESTAFF_KEEPER|Rampant Staff|Cajado Rampante;MAIN_NATURESTAFF_AVALON|Ironroot Staff|Raiz Férrea;MAIN_NATURESTAFF_CRYSTAL|Forgebark Staff|Cajado de Crosta Forjada;MAIN_DAGGER|Dagger|Adaga;2H_DAGGERPAIR|Dagger Pair|Par de Adagas;2H_CLAWPAIR|Claws|Garras;MAIN_RAPIER_MORGANA|Bloodletter|Dessangrador;MAIN_DAGGER_HELL|Demonfang|Presa Demoníaca;2H_IRONGAUNTLETS_HELL|Black Hands|Mãos Pretas;2H_DUALSICKLE_UNDEAD|Deathgivers|Mortíficos;2H_DAGGER_KATAR_AVALON|Bridled Fury|Fúria Contida;2H_DAGGERPAIR_CRYSTAL|Twin Slayers|Gêmeas Aniquiladoras;MAIN_SPEAR|Spear|Lança;2H_SPEAR|Pike|Pique;2H_GLAIVE|Glaive|Archa;MAIN_SPEAR_KEEPER|Heron Spear|Lança Garceira;2H_HARPOON_HELL|Spirithunter|Caça-espíritos;2H_TRIDENT_UNDEAD|Trinity Spear|Lança Trina;MAIN_SPEAR_LANCE_AVALON|Daybreaker|Alvorada;2H_GLAIVE_CRYSTAL|Rift Glaive|Archa Fraturada;MAIN_AXE|Battleaxe|Machado de Guerra;2H_AXE|Greataxe|Machadão;2H_HALBERD|Halberd|Alabarda;2H_HALBERD_MORGANA|Carrioncaller|Chama-corpos;2H_SCYTHE_HELL|Infernal Scythe|Segadeira Infernal;2H_DUALAXE_KEEPER|Bear Paws|Patas de Urso;2H_AXE_AVALON|Realmbreaker|Quebra-reino;2H_SCYTHE_CRYSTAL|Crystal Reaper|Foice de Cristal;MAIN_SWORD|Broadsword|Espada Larga;2H_CLAYMORE|Claymore|Montante;2H_DUALSWORD|Dual Swords|Espadas Duplas;MAIN_SCIMITAR_MORGANA|Clarent Blade|Lâmina Aclarada;2H_CLEAVER_HELL|Carving Sword|Espada Entalhada;2H_DUALSCIMITAR_UNDEAD|Galatine Pair|Par de Galatinas;2H_CLAYMORE_AVALON|Kingmaker|Cria-reis;MAIN_SWORD_CRYSTAL|Infinity Blade|Lâmina da Infinidade;2H_QUARTERSTAFF|Quarterstaff|Bordão;2H_IRONCLADEDSTAFF|Iron-clad Staff|Cajado Férreo;2H_DOUBLEBLADEDSTAFF|Double Bladed Staff|Cajado Bilaminado;2H_COMBATSTAFF_MORGANA|Black Monk Staff|Cajado de Monge Negro;2H_TWINSCYTHE_HELL|Soulscythe|Seganímica;2H_ROCKSTAFF_KEEPER|Staff of Balance|Cajado do Equilíbrio;2H_QUARTERSTAFF_AVALON|Grailseeker|Buscador do Graal;2H_DOUBLEBLADEDSTAFF_CRYSTAL|Phantom Twinblade|Lâminas Gêmeas Fantasmagóricas;MAIN_HAMMER|Hammer|Martelo;2H_POLEHAMMER|Polehammer|Martelo de Batalha;2H_HAMMER|Great Hammer|Martelo Elevado;2H_HAMMER_UNDEAD|Tombhammer|Martelo Fúnebre;2H_DUALHAMMER_HELL|Forge Hammers|Martelos de Forja;2H_RAM_KEEPER|Grovekeeper|Guarda-bosques;2H_HAMMER_AVALON|Hand of Justice|Mão da Justiça;2H_HAMMER_CRYSTAL|Truebolt Hammer|Martelo Estrondoso;MAIN_MACE|Mace|Maça;2H_MACE|Heavy Mace|Maça Pesada;2H_FLAIL|Morning Star|Mangual;MAIN_ROCKMACE_KEEPER|Bedrock Mace|Maça Pétrea;MAIN_MACE_HELL|Incubus Mace|Maça de Íncubo;2H_MACE_MORGANA|Camlann Mace|Maça Cambriana;2H_DUALMACE_AVALON|Oathkeepers|Jurador;MAIN_MACE_CRYSTAL|Dreadstorm Monarch|Monarca Tempestuoso;2H_KNUCKLES_SET1|Brawler Gloves|Luvas de Lutador;2H_KNUCKLES_SET2|Battle Bracers|Braçadeiras de Batalha;2H_KNUCKLES_SET3|Spiked Gauntlets|Manoplas Cravadas;2H_KNUCKLES_KEEPER|Ursine Maulers|Luvas Ursinas;2H_KNUCKLES_HELL|Hellfire Hands|Mãos Infernais;2H_KNUCKLES_MORGANA|Ravenstrike Cestus|Cestus Golpeadores;2H_KNUCKLES_AVALON|Fists of Avalon|Punhos de Avalon;2H_KNUCKLES_CRYSTAL|Forcepulse Bracers|Braçadeiras Pulsantes;2H_SHAPESHIFTER_SET1|Prowling Staff|Cajado de Predador;2H_SHAPESHIFTER_SET2|Rootbound Staff|Cajado Enraizado;2H_SHAPESHIFTER_SET3|Primal Staff|Cajado Primitivo;2H_SHAPESHIFTER_MORGANA|Bloodmoon Staff|Cajado da Lua de Sangue;2H_SHAPESHIFTER_HELL|Hellspawn Staff|Cajado Endemoniado;2H_SHAPESHIFTER_KEEPER|Earthrune Staff|Cajado Rúnico da Terra;2H_SHAPESHIFTER_AVALON|Lightcaller|Cajado Invocador da Luz;2H_SHAPESHIFTER_CRYSTAL|Stillgaze Staff|Cajado Petrificante";
+
+const HOSTS={west:'https://west.albion-online-data.com',europe:'https://europe.albion-online-data.com',east:'https://east.albion-online-data.com'};
+const CITIES=[['Bridgewatch','#e08a3c'],['Fort Sterling','#b9c8d4'],['Lymhurst','#5fae4e'],['Martlock','#4f86d9'],['Thetford','#9a62c9'],['Caerleon','#e0434d'],['Brecilien','#3fb3a4']];
+const CCOL=Object.fromEntries(CITIES);
+const QN=['','Normal','Bom','Excepcional','Excelente','Obra-prima'];
+const TPT=['','','','','Adepto','Perito','Mestre','Grão-mestre','Ancião'];
+const TEN=['','','','',"Adept's","Expert's","Master's","Grandmaster's","Elder's"];
+const CATS=[['arma','Armas'],['off','Off-hand'],['cabeca','Capacetes'],['armadura','Armaduras'],['botas','Botas'],['bolsa','Bolsas'],['capa','Capas']];
+const catOf=b=>/^(MAIN|2H)_/.test(b)?'arma':/^OFF_/.test(b)?'off':/^HEAD_/.test(b)?'cabeca':/^ARMOR_/.test(b)?'armadura':/^SHOES_/.test(b)?'botas':/^BAG/.test(b)?'bolsa':'capa';
+const ITEMS=ITEMS_RAW.split(';').map(s=>{const [b,en,pt]=s.split('|');return {b,en,pt,c:catOf(b)}});
+const BYB=Object.fromEntries(ITEMS.map(i=>[i.b,i]));
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('pt-BR');
+const fmt=n=>nf.format(Math.round(n));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ts=s=>{const t=Date.parse(String(s)+'Z');return t>0?t:0};
+const ago=t=>{if(!t)return'sem data';const m=(Date.now()-t)/6e4;return m<1?'agora':m<60?`há ${Math.round(m)} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`};
+const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const parseId=id=>{const m=id.match(/^T(\d)_(.+?)(?:@(\d))?$/);return {t:+m[1],b:m[2],e:+(m[3]||0)}};
+
+const DEF={server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',prem:'sim',age:'4',hq:false,q:'',minProfit:5000,minRoi:10,maxCost:'',lang:'pt',sort:'profit'};
+const KEY='bmflip.v1';
+let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let RAW=null,ROWS=[],VOL=new Map(),OPEN=new Set(),LIMIT=150,busy=false,ctrl=null;
+
+function chipGroup(id,key,opts,multi,after){
+  const el=$('#'+id);
+  const draw=()=>{el.innerHTML=opts.map(([v,l,c])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${multi?S[key].includes(v):S[key]===v}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('')};
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=opts.find(o=>String(o[0])===b.dataset.v)[0];
+    if(multi){S[key]=S[key].includes(v)?S[key].filter(x=>x!==v):[...S[key],v];if(!S[key].length)S[key]=[v]}else S[key]=v;
+    save();draw();after&&after()});
+  draw();
+}
+const stale=()=>{estimate();if(RAW)note('Você mudou filtros que exigem nova consulta. Clique em <b>Buscar flips</b> para atualizar.')};
+chipGroup('c-server','server',[['west','Américas'],['europe','Europa'],['east','Ásia']],false,stale);
+chipGroup('c-cities','cities',CITIES.map(([c,col])=>[c,c,col]),true,stale);
+chipGroup('c-tiers','tiers',[4,5,6,7,8].map(t=>[t,'T'+t]),true,stale);
+chipGroup('c-ench','ench',[0,1,2,3,4].map(e=>[e,'.'+e]),true,stale);
+chipGroup('c-qual','qual',[1,2,3,4,5].map(q=>[q,QN[q]]),true,stale);
+chipGroup('c-cats','cats',CATS,true,stale);
+chipGroup('c-mode','mode',[['instant','Compra instantânea'],['order','Ordem de compra (+2,5%)']],false,compute);
+chipGroup('c-prem','prem',[['sim','Com premium (4%)'],['nao','Sem premium (8%)']],false,compute);
+
+for(const k of ['age','q','minProfit','minRoi','maxCost','lang']){const el=$('#'+k);el.value=S[k];
+  el.addEventListener('input',()=>{S[k]=el.value;save();k==='age'?compute():(LIMIT=150,render())})}
+$('#hq').checked=S.hq;$('#hq').addEventListener('change',e=>{S.hq=e.target.checked;save();compute()});
+
+function buildIds(){
+  const ids=[];
+  for(const it of ITEMS){if(!S.cats.includes(it.c))continue;
+    for(const t of S.tiers)for(const e of S.ench)ids.push(`T${t}_${it.b}${e?'@'+e:''}`)}
+  return ids;
+}
+function batches(ids,pre,suf){
+  const out=[];let cur=[],len=pre.length+suf.length;
+  for(const id of ids){if(cur.length&&len+id.length+1>3900){out.push(pre+cur.join(',')+suf);cur=[];len=pre.length+suf.length}cur.push(id);len+=id.length+1}
+  if(cur.length)out.push(pre+cur.join(',')+suf);return out;
+}
+function estimate(){const n=buildIds().length;const r=Math.ceil(n*23/3800);$('#est').textContent=`${fmt(n)} itens · cerca de ${r*2} consultas à API`}
+
+const stamps=[];
+async function gate(){
+  for(;;){const now=Date.now();while(stamps.length&&now-stamps[0]>3e5)stamps.shift();
+    const lastMin=stamps.filter(t=>now-t<6e4).length;
+    if(lastMin<165&&stamps.length<285){stamps.push(now);return}
+    setProg(null,'Respeitando o limite da API, aguardando…');await sleep(3000)}
+}
+async function getJSON(url,tries=0){
+  await gate();
+  let r;
+  try{r=await fetch(url,{signal:ctrl.signal})}
+  catch(e){if(ctrl.signal.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1)}throw new Error('Sem conexão com a API do Albion Data')}
+  if(r.status===429){if(tries<6){setProg(null,'A API pediu uma pausa, tentando de novo em 20 s…');await sleep(20000);return getJSON(url,tries+1)}throw new Error('A API está limitando as consultas. Espere alguns minutos.')}
+  if(!r.ok){if(tries<2){await sleep(2000);return getJSON(url,tries+1)}throw new Error('A API respondeu com erro '+r.status)}
+  return r.json();
+}
+async function pool(urls,n,each,label){
+  let i=0,done=0;
+  const w=async()=>{while(i<urls.length){const k=i++;each(await getJSON(urls[k]));done++;setProg(done/urls.length,`${label} · ${done}/${urls.length}`)}};
+  await Promise.all(Array.from({length:Math.min(n,urls.length)},w));
+}
+function setProg(f,txt){$('#prog').hidden=false;if(f!=null)$('#bar').style.width=(f*100).toFixed(1)+'%';$('#progTxt').textContent=txt}
+function note(html,err){$('#msg').innerHTML=html?`<div class="note${err?' err':''}">${html}</div>`:''}
+
+async function scan(){
+  if(busy){ctrl.abort();return}
+  busy=true;ctrl=new AbortController();const go=$('#go');go.textContent='Cancelar';go.classList.add('busy');note('');
+  const host=HOSTS[S.server];const pre=`${host}/api/v2/stats/prices/`;
+  try{
+    const ids=buildIds();
+    const bm=new Map();
+    await pool(batches(ids,pre,`.json?locations=Black%20Market&qualities=${[...S.qual].sort().join(',')}`),3,arr=>{
+      for(const r of arr)if(r.buy_price_max>0)bm.set(r.item_id+'|'+r.quality,{p:r.buy_price_max,d:ts(r.buy_price_max_date)})},'1/3 Ordens do Black Market');
+    const maxAge=24*36e5,now=Date.now();
+    const ids2=[...new Set([...bm].filter(([,v])=>now-v.d<=maxAge).map(([k])=>k.split('|')[0]))];
+    const qmin=Math.min(...S.qual),qs=[1,2,3,4,5].filter(q=>q>=qmin);
+    const city=new Map();
+    const locs=S.cities.map(encodeURIComponent).join(',');
+    await pool(batches(ids2,pre,`.json?locations=${locs}&qualities=${qs.join(',')}`),3,arr=>{
+      for(const r of arr)city.set(r.item_id+'|'+r.quality+'|'+r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})},'2/3 Preços nas cidades');
+    RAW={bm,city,cities:[...S.cities],server:S.server,at:Date.now(),n:ids.length};VOL=new Map();OPEN.clear();LIMIT=150;
+    compute();
+    const top=[...ROWS].sort((a,b)=>b.best.profit-a.best.profit).slice(0,150);
+    const hid=[...new Set(top.map(r=>r.id))],hq=[...new Set(top.map(r=>r.q))].sort();
+    if(hid.length){
+      const cut=Date.now()-7*864e5;
+      await pool(batches(hid,`${host}/api/v2/stats/history/`,`.json?locations=Black%20Market&time-scale=24&qualities=${hq.join(',')}`),2,arr=>{
+        for(const h of arr){const d=(h.data||[]).filter(x=>ts(x.timestamp)>=cut);if(!d.length)continue;
+          const n=d.reduce((s,x)=>s+x.item_count,0);if(!n)continue;
+          VOL.set(h.item_id+'|'+h.quality,{v:n/d.length,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n})}},'3/3 Volume de vendas no BM');
+      render();
+    }
+    $('#prog').hidden=true;
+  }catch(e){
+    $('#prog').hidden=true;
+    if(ctrl.signal.aborted)note('Busca cancelada.');else note(esc(e.message||e)+'. Tente de novo em instantes.',true);
+    if(RAW)render();
+  }finally{busy=false;go.textContent='Buscar flips';go.classList.remove('busy')}
+}
+$('#go').addEventListener('click',scan);
+
+function compute(){
+  if(!RAW)return;
+  const maxAge=parseFloat(S.age)*36e5,now=Date.now(),tax=S.prem==='sim'?0.04:0.08,rows=[];
+  for(const [k,v] of RAW.bm){
+    if(now-v.d>maxAge)continue;
+    const [id,qs]=k.split('|'),q=+qs,rev=v.p*(1-tax),cands=[];
+    for(const c of RAW.cities)for(let qq=q;qq<=(S.hq?5:q);qq++){
+      const o=RAW.city.get(id+'|'+qq+'|'+c);if(!o)continue;
+      let price,cost,d;
+      if(S.mode==='instant'){if(!(o.s>0))continue;price=o.s;cost=o.s;d=o.sd}
+      else{if(!(o.b>0)||!(o.s>0)||o.b<o.s*0.6)continue;price=o.b+1;cost=price*1.025;d=o.bd}
+      if(now-d>maxAge)continue;
+      cands.push({c,q:qq,price,cost,d,profit:rev-cost,roi:(rev-cost)/cost});
+    }
+    if(!cands.length)continue;
+    cands.sort((a,b)=>b.profit-a.profit);
+    const p=parseId(id),it=BYB[p.b];if(!it)continue;
+    rows.push({id,q,bm:v.p,bmd:v.d,rev,best:cands[0],cands,...p,it});
+  }
+  ROWS=rows;render();
+}
+const nameOf=r=>S.lang==='en'?r.it.en:r.it.pt;
+const fullName=r=>S.lang==='en'?`${TEN[r.t]} ${r.it.en}`:`${r.it.pt} do ${TPT[r.t]}`;
+const vol=r=>VOL.get(r.id+'|'+r.q);
+const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.bm,vol:r=>vol(r)?.v??-1,pot:r=>vol(r)?r.best.profit*vol(r).v:-1,name:r=>nameOf(r),city:r=>r.best.c};
+function filtered(){
+  const q=S.q.trim().toLowerCase(),minP=+S.minProfit||0,minR=(+S.minRoi||0)/100,maxC=+S.maxCost||0;
+  const f=ROWS.filter(r=>r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!q||nameOf(r).toLowerCase().includes(q)||r.it.en.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
+  const g=KEYS[S.sort]||KEYS.profit,txt=S.sort==='name'||S.sort==='city';
+  return f.sort((a,b)=>txt?String(g(a)).localeCompare(String(g(b))):g(b)-g(a));
+}
+function rowHTML(r){
+  const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5;
+  const fresh=t=>Date.now()-t<Math.min(36e5,maxAge/2)?'fresh':'';
+  const spike=v&&r.bm>v.a*1.3?`<small class="spike">acima da média 7d (${fmt(v.a)})</small>`:v?`<small>média 7d ${fmt(v.a)}</small>`:'';
+  let h=`<tr class="row" data-k="${esc(k)}">
+<td data-l="Item"><div class="it"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${esc(r.id)}.png?quality=${r.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${r.t}.${r.e} · ${QN[r.q]}${c.q!==r.q?` · compra ${QN[c.q]}`:''}</small><button type="button" class="cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></td>
+<td data-l="Comprar em"><span class="city"><span class="dot" style="background:${CCOL[c.c]}"></span>${esc(c.c)}</span>${c.c==='Caerleon'?'<span class="tag">sem viagem</span>':''}<div class="px">${fmt(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></td>
+<td data-l="Vender no BM" class="n"><div class="px">${fmt(r.bm)}</div><small class="${fresh(r.bmd)}">${ago(r.bmd)}</small>${spike}</td>
+<td data-l="Lucro" class="n"><span class="gain">${c.profit>=0?'+':''}${fmt(c.profit)}</span></td>
+<td data-l="ROI" class="n"><b>${pct(c.roi)}</b></td>
+<td data-l="Vendas/dia" class="n">${v?(v.v<10?v.v.toLocaleString('pt-BR',{maximumFractionDigits:1}):fmt(v.v)):'—'}</td>
+<td data-l="Potencial/dia" class="n">${v?fmt(c.profit*v.v):'—'}</td></tr>`;
+  if(OPEN.has(k))h+=`<tr class="det"><td colspan="7"><div class="sc"><table><thead><tr><th>Cidade</th><th>Qualidade</th><th class="n">${S.mode==='instant'?'Menor venda':'Sua ordem'}</th><th class="n">Custo total</th><th class="n">Lucro</th><th class="n">ROI</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td><span class="city"><span class="dot" style="background:${CCOL[x.c]}"></span>${esc(x.c)}</span></td><td>${QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td class="n ${x.profit>0?'gain':''}">${fmt(x.profit)}</td><td class="n">${pct(x.roi)}</td><td>${ago(x.d)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Venda no BM: ${fmt(r.bm)} − ${S.prem==='sim'?'4%':'8%'} de imposto = ${fmt(r.rev)} líquido.${v?` Média 7d no BM: ${fmt(v.a)} · ~${v.v.toLocaleString('pt-BR',{maximumFractionDigits:1})} vendidos/dia.`:''} Nome no jogo: <b>${esc(fullName(r))}</b> (encantamento .${r.e}).</p></td></tr>`;
+  return h;
+}
+function render(){
+  document.querySelectorAll('th[data-s]').forEach(th=>th.toggleAttribute('data-on',th.dataset.s===S.sort));
+  if(!RAW){estimate();return}
+  const list=filtered();
+  $('#tb').innerHTML=list.slice(0,LIMIT).map(rowHTML).join('');
+  $('#more').hidden=list.length<=LIMIT;
+  const em=$('#empty');em.hidden=list.length>0;
+  if(!list.length)em.innerHTML=ROWS.length?'<b>Nenhum flip passa nos filtros</b>Diminua o lucro mínimo ou o ROI mínimo, ou aumente a idade máxima dos preços.':'<b>Nenhum flip encontrado</b>Os dados podem estar velhos neste horário. Tente aumentar a idade máxima dos preços, incluir mais cidades ou outro servidor.';
+  const best=list.reduce((a,b)=>!a||b.best.profit>a.best.profit?b:a,null),top=list.reduce((a,b)=>!a||b.best.roi>a.best.roi?b:a,null);
+  $('#bName').textContent=best?`${nameOf(best)} ${best.t}.${best.e} · ${QN[best.q]}`:'Nenhum flip nos filtros';
+  $('#bProfit').textContent=best?'+'+fmt(best.best.profit):'—';
+  $('#bRoute').textContent=best?`${best.best.c} ${fmt(best.best.price)} → Black Market ${fmt(best.bm)} · ROI ${pct(best.best.roi)}`:'';
+  $('#kCount').textContent=fmt(list.length);$('#kCount2').textContent=`de ${fmt(ROWS.length)} com margem calculada`;
+  $('#kRoi').textContent=top?pct(top.best.roi):'—';$('#kRoi2').textContent=top?`${nameOf(top)} ${top.t}.${top.e}`:'';
+  $('#kTime').textContent=new Date(RAW.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  $('#kTime2').textContent=`${fmt(RAW.n)} itens · ${({west:'Américas',europe:'Europa',east:'Ásia'})[RAW.server]}`;
+}
+$('#more').addEventListener('click',()=>{LIMIT+=150;render()});
+document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(!th)return;S.sort=th.dataset.s;save();render()});
+$('#tb').addEventListener('click',async e=>{
+  const cp=e.target.closest('.cp');
+  if(cp){e.stopPropagation();const t=cp.dataset.copy;
+    try{await navigator.clipboard.writeText(t)}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
+    cp.textContent='Copiado!';setTimeout(()=>cp.textContent='Copiar nome',1400);return}
+  const tr=e.target.closest('tr.row');if(!tr)return;const k=tr.dataset.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render();
+});
+render();
+}
+</script>
+</body>
+</html>
