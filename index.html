@@ -485,6 +485,11 @@ const DEFDIR={profit:-1,roi:-1,bm:-1,vol:-1,pot:-1,age:-1,name:1,city:1};
 if(!DEFDIR[S.sort])S.sort='profit';if(S.dir!==1&&S.dir!==-1)S.dir=DEFDIR[S.sort];
 
 let RAW=null,RAWC=null,ROWS=[],VOL=new Map(),OPEN=new Set(),LIMIT=120,busy=false,ctrl=null;
+const VKEY='bmflip.vol.v1',VTTL=3*36e5;
+try{const j=JSON.parse(localStorage.getItem(VKEY)||'null');if(j&&j.srv===S.server&&Array.isArray(j.e)){const cut=Date.now()-VTTL;for(const [k,v,a,t] of j.e)if(t>cut)VOL.set(k,{v,a,t})}}catch(e){}
+let volSaveT=null;
+function saveVol(){clearTimeout(volSaveT);volSaveT=setTimeout(()=>{const cut=Date.now()-VTTL,e=[];for(const [k,x] of VOL)if(x.t>cut)e.push([k,Math.round(x.v*100)/100,Math.round(x.a),x.t]);
+  if(e.length>40000)e.splice(0,e.length-40000);try{localStorage.setItem(VKEY,JSON.stringify({srv:S.server,e}))}catch(err){}},2000)}
 const isCity=()=>S.view==='city';
 
 /* ---------- menus ---------- */
@@ -551,23 +556,32 @@ function batches(ids,pre,suf){
 function estimate(){const n=buildIds().length;$('#est').textContent=`Com os filtros atuais: ${fmt(n)} itens no servidor ${SRV[S.server]}. A busca leva uns 10 a 30 segundos.`}
 
 /* ---------- API ---------- */
-const stamps=[];
+/* limite de consultas compartilhado entre todas as abas do site (o Albion Data conta por IP) */
+const RLK='bmflip.rl',RLW='bmflip.rlwait',JC=new Map();let memStamps=[];
+const rlRead=()=>{try{return JSON.parse(localStorage.getItem(RLK)||'[]')}catch(e){return memStamps}};
+const rlWrite=a=>{memStamps=a;try{localStorage.setItem(RLK,JSON.stringify(a))}catch(e){}};
+const rlWaitUntil=()=>{try{return +(localStorage.getItem(RLW)||0)}catch(e){return 0}};
+function rlCooldown(ms){try{localStorage.setItem(RLW,String(Math.max(rlWaitUntil(),Date.now()+ms)))}catch(e){}}
 async function gate(){
-  for(;;){const now=Date.now();while(stamps.length&&now-stamps[0]>3e5)stamps.shift();
-    const lastMin=stamps.filter(t=>now-t<6e4).length;
-    if(lastMin<165&&stamps.length<285){stamps.push(now);return}
-    setProg(null,'Esperando o limite da API…');await sleep(3000)}
+  for(;;){const now=Date.now(),w=rlWaitUntil();
+    if(w>now){if(busy)setProg(null,`Muitas consultas seguidas: continuando em ${Math.ceil((w-now)/1e3)} s…`);await sleep(Math.min(w-now,2000));continue}
+    const st=rlRead().filter(t=>now-t<3e5),lastMin=st.filter(t=>now-t<6e4).length;
+    if(lastMin<140&&st.length<250){st.push(now);rlWrite(st);return}
+    if(busy)setProg(null,'Respeitando o limite de consultas do Albion Data…');await sleep(1500+Math.random()*1000)}
 }
 async function getJSON(url,tries=0,sig){
+  const c=JC.get(url),ttl=url.includes('/history/')?18e5:9e4;
+  if(c&&Date.now()-c.t<ttl)return c.d;
   await gate();
   const sgl=sig!==undefined?sig:(busy&&ctrl?ctrl.signal:null);
   if(sgl&&sgl.aborted)throw new Error('cancelado');
   let r;
   try{r=await fetch(url,sgl?{signal:sgl}:{})}
   catch(e){if(sgl&&sgl.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1,sig)}throw new Error('Sem conexão com a API do Albion Data')}
-  if(r.status===429){if(tries<6){setProg(null,'A API pediu uma pausa, tentando de novo em 20 s…');await sleep(20000);return getJSON(url,tries+1,sig)}throw new Error('A API está limitando as consultas. Espere alguns minutos.')}
+  if(r.status===429){if(tries<8){rlCooldown(15000+tries*5000);return getJSON(url,tries+1,sig)}throw new Error('O Albion Data está limitando as consultas. Espere um minuto e tente de novo.')}
   if(!r.ok){if(tries<2){await sleep(2000);return getJSON(url,tries+1,sig)}throw new Error('A API respondeu com erro '+r.status)}
-  return r.json();
+  const d=await r.json();JC.set(url,{t:Date.now(),d});if(JC.size>400)JC.delete(JC.keys().next().value);
+  return d;
 }
 async function pool(urls,n,each,label,o){
   let i=0,done=0;const pf=o&&o.prog||setProg,sig=o?o.sig:undefined;
@@ -583,9 +597,12 @@ async function loadVolume(host,rows,label,o){
   if(!ids.length)return;
   for(const r of rows){const k=vkey(r.best.dest,r.id,r.q);if(!VOL.has(k))VOL.set(k,{v:0,a:0})}
   const cut=Date.now()-7*864e5;
+  const now=Date.now();
   await pool(batches(ids,`${host}/api/v2/stats/history/`,`.json?locations=${locs.map(encodeURIComponent).join(',')}&time-scale=24&qualities=${qs.join(',')}`),2,arr=>{
     for(const h of arr){const d=(h.data||[]).filter(x=>ts(x.timestamp)>=cut);const n=d.reduce((s,x)=>s+x.item_count,0);
-      VOL.set(vkey(h.location,h.item_id,h.quality),n?{v:n/7,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n}:{v:0,a:0})}},label,o);
+      VOL.set(vkey(h.location,h.item_id,h.quality),n?{v:n/7,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n,t:now}:{v:0,a:0,t:now})}},label,o);
+  for(const r of rows){const x=VOL.get(vkey(r.best.dest,r.id,r.q));if(x&&!x.t)x.t=now}
+  saveVol();
 }
 async function scan(){
   if(busy){ctrl.abort();return}
@@ -611,8 +628,8 @@ async function scan(){
       RAW={bm,city,cities:[...S.cities],server:S.server,at:Date.now(),n:ids.length};
     }
     overlayAll();OPEN.clear();LIMIT=120;compute();bagCalc();
-    const top=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,view==='city'?400:3000);
-    await loadVolume(host,top,'Vendo quanto cada item vende por dia');
+    const top=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,view==='city'?400:900).filter(r=>!VOL.has(vkey(r.best.dest,r.id,r.q)));
+    if(top.length)await loadVolume(host,top,'Vendo quanto cada item vende por dia');
     compute();bagCalc();
     $('#prog').hidden=true;
   }catch(e){
@@ -669,7 +686,7 @@ function compute(){
 let volBusy=false;
 async function ensureVolume(){
   const R=isCity()?RAWC:RAW;if(busy||volBusy||!R)return;
-  const want=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,isCity()?400:3000).filter(r=>!VOL.has(vkey(r.best.dest,r.id,r.q)));
+  const want=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,isCity()?400:900).filter(r=>!VOL.has(vkey(r.best.dest,r.id,r.q)));
   if(!want.length)return;
   volBusy=true;
   try{await loadVolume(HOSTS[R.server],want,'Vendo quanto cada item vende por dia')}catch(e){}
@@ -1302,7 +1319,7 @@ function showTab(){const t=S.tab;syncTabs();
   document.querySelector('.fbar').hidden=t!=='flip';$('#flipView').hidden=t!=='flip';$('#itemsView').hidden=t!=='items';$('#craftView').hidden=t!=='craft';
   if(t!=='flip'){note('');$('#prog').hidden=true}
   if(t==='craft')craftEnter();else if(t==='items')itemsEnter()}
-srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();if(S.tab!=='flip')showTab()});
+srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();VOL.clear();JC.clear();if(S.tab!=='flip')showTab()});
 
 /* ======================= Preços capturados (banco do site) ======================= */
 const SB_URL='https://fqgkdhyavgzylppmlrbl.supabase.co',SB_KEY='sb_publishable_NKT4AgfaXj58_gxK5Atorg_yG_insVI';
