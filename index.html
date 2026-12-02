@@ -170,7 +170,7 @@ details li{margin:6px 0;max-width:80ch}
   <li><b>Pedido de venda no BM</b>: você cria um pedido a um preço seu e espera o BM chegar nele. Paga 2,5% de taxa ao criar, mais o imposto ao vender. No modo pedido, o site usa como preço-alvo a média de 7 dias do BM quando ela é maior que a ordem atual (só para os 150 melhores, que têm histórico carregado).</li>
   <li><b>Minha bag</b>: clique em <b>Comprei</b> num item, informe a quantidade e o preço médio (ou o total gasto) e veja o retorno estimado se vender tudo para a ordem atual do BM. A bag fica salva neste navegador e os preços do BM são atualizados ao abrir a página. O BM pode não ter ordens suficientes para comprar tudo pelo mesmo preço.</li>
   <li><b>Vendas/dia</b> é a média diária de itens vendidos nos últimos 7 dias no destino (BM ou cidade), e <b>média 7d</b> o preço médio dessas vendas. No BM, isso é carregado para todos os flips com lucro; entre cidades, para os 400 melhores. O filtro <b>Vendas/dia mín.</b> esconde itens que quase não vendem (e os que não têm histórico). Uma média marcada com <span class="spike">▲</span> indica que o preço atual está mais de 30% acima dela: é um pico e pode sumir antes de você chegar.</li>
-  <li><b>Entre cidades</b>: compra numa cidade e vende em outra. Venda direta usa a maior ordem de compra da cidade de destino; pedido de venda usa o menor preço de venda de lá menos 1 prata (e você espera alguém comprar). Inclui recursos brutos e refinados. Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas.</li>
+  <li><b>Entre cidades</b>: compra numa cidade e vende em outra. Venda direta usa a maior ordem de compra da cidade de destino; pedido de venda usa o menor preço de venda de lá menos 1 prata (e você espera alguém comprar), ignorando anúncios com mais do dobro da maior ordem de compra e limitando o preço a 30% acima da média de 7 dias. Cada aba guarda seus próprios filtros; entre cidades o padrão ordena por Potencial/dia, porque o lucro por unidade é pequeno e o volume é o que conta. Inclui recursos brutos e refinados. Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas.</li>
   <li>Os preços vêm do Albion Online Data Project, enviados por jogadores que usam o Albion Data Client. Podem estar defasados: confira o preço no jogo antes de comprar. Se você instalar o client, os mercados que você abrir atualizam aqui na hora.</li>
   <li>Comprar em Caerleon não exige viagem. Das outras cidades, o caminho até Caerleon passa por zona vermelha, então pese o risco de perder a carga.</li>
  </ul></details>
@@ -214,10 +214,15 @@ const KEY='bmflip.v1';
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
 for(const c of ['recurso'])if(!S.cats.includes(c)&&!localStorage.getItem('bmflip.cats2'))S.cats=[...S.cats,c];
 try{localStorage.setItem('bmflip.cats2','1')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const FKEYS=['minProfit','minRoi','maxCost','minVol','sort','dir'];
+const FDEF={bm:{minProfit:5000,minRoi:10,maxCost:'',minVol:3,sort:'profit',dir:-1},city:{minProfit:0,minRoi:5,maxCost:'',minVol:10,sort:'pot',dir:-1}};
+if(!S.fv||typeof S.fv!=='object')S.fv={bm:Object.fromEntries(FKEYS.map(k=>[k,S[k]]))};
+const loadFilters=v=>{const f={...FDEF[v],...(S.fv[v]||{})};for(const k of FKEYS)S[k]=f[k]};
+const save=()=>{S.fv[S.view]=Object.fromEntries(FKEYS.map(k=>[k,S[k]]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const DEFDIR={profit:-1,roi:-1,bm:-1,vol:-1,pot:-1,age:-1,name:1,city:1};
 if(!DEFDIR[S.sort])S.sort='profit';if(S.dir!==1&&S.dir!==-1)S.dir=DEFDIR[S.sort];
 if(S.view!=='city')S.view='bm';
+loadFilters(S.view);
 
 let RAW=null,RAWC=null,ROWS=[],VOL=new Map(),OPEN=new Set(),LIMIT=150,busy=false,ctrl=null;
 const isCity=()=>S.view==='city';
@@ -268,8 +273,8 @@ async function gate(){
 async function getJSON(url,tries=0){
   await gate();
   let r;
-  try{r=await fetch(url,ctrl?{signal:ctrl.signal}:{})}
-  catch(e){if(ctrl?.signal.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1)}throw new Error('Sem conexão com a API do Albion Data')}
+  try{r=await fetch(url,busy&&ctrl?{signal:ctrl.signal}:{})}
+  catch(e){if(busy&&ctrl?.signal.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1)}throw new Error('Sem conexão com a API do Albion Data')}
   if(r.status===429){if(tries<6){setProg(null,'A API pediu uma pausa, tentando de novo em 20 s…');await sleep(20000);return getJSON(url,tries+1)}throw new Error('A API está limitando as consultas. Espere alguns minutos.')}
   if(!r.ok){if(tries<2){await sleep(2000);return getJSON(url,tries+1)}throw new Error('A API respondeu com erro '+r.status)}
   return r.json();
@@ -341,7 +346,7 @@ function compute(){
       for(const [c,o] of list){
         const b=buyOf(o);if(b)buys.push({c,...b});
         if(!so){if(o.b>0&&now-o.bd<=maxAge)sells.push({dest:c,sp:o.b,sd:o.bd,rev:o.b*(1-tax)})}
-        else if(o.s>1&&now-o.sd<=maxAge)sells.push({dest:c,sp:o.s-1,sd:o.sd,rev:(o.s-1)*(1-fee)});
+        else if(o.s>1&&o.b>0&&o.s<=o.b*2&&now-o.sd<=maxAge){const av=VOL.get(vkey(c,id,q));let sp=o.s-1;if(av&&av.a)sp=Math.min(sp,Math.round(av.a*1.3));sells.push({dest:c,sp,sd:o.sd,rev:sp*(1-fee)})}
       }
       const cands=[];
       for(const b of buys)for(const s of sells){if(b.c===s.dest)continue;const profit=s.rev-b.cost;cands.push({...b,q,...s,profit,roi:profit/b.cost})}
@@ -363,6 +368,17 @@ function compute(){
     }
   }
   ROWS=rows;render();
+  if(!busy)setTimeout(ensureVolume);
+}
+let volBusy=false;
+async function ensureVolume(){
+  const R=isCity()?RAWC:RAW;if(busy||volBusy||!R)return;
+  const want=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,isCity()?400:3000).filter(r=>!VOL.has(vkey(r.best.dest,r.id,r.q)));
+  if(!want.length)return;
+  volBusy=true;
+  try{await loadVolume(HOSTS[R.server],want,'Carregando vendas/dia')}catch(e){}
+  finally{volBusy=false;$('#prog').hidden=true}
+  compute();
 }
 const nameOf=r=>r.it.res?r.it.names[r.t-4][S.lang==='en'?1:0]:(S.lang==='en'?r.it.en:r.it.pt);
 const fullName=r=>r.it.res?nameOf(r):S.lang==='en'?`${TEN[r.t]} ${r.it.en}`:`${r.it.pt} do ${TPT[r.t]}`;
@@ -422,7 +438,7 @@ function render(){
   $('#tb').innerHTML=list.slice(0,LIMIT).map(rowHTML).join('');
   $('#more').hidden=list.length<=LIMIT;
   em.hidden=list.length>0;
-  if(!list.length)em.innerHTML=ROWS.length?`<b>Nenhum flip passa nos filtros</b>Diminua o lucro mínimo, o ROI mínimo${+S.minVol?' ou as vendas/dia mínimas':''}, ou aumente a idade máxima dos preços.`:'<b>Nenhum flip encontrado</b>Os dados podem estar velhos neste horário. Tente aumentar a idade máxima dos preços, incluir mais cidades ou outro servidor.';
+  if(!list.length)em.innerHTML=ROWS.length?`<b>Nenhum flip passa nos filtros</b>Diminua o lucro mínimo, o ROI mínimo${+S.minVol?' ou as vendas/dia mínimas':''}, ou aumente a idade máxima dos preços.${isCity()?' Entre cidades o lucro por unidade costuma ser pequeno, mas o volume é alto: ordene por Potencial/dia.':''}`:'<b>Nenhum flip encontrado</b>Os dados podem estar velhos neste horário. Tente aumentar a idade máxima dos preços, incluir mais cidades ou outro servidor.';
   const best=list.reduce((a,b)=>!a||b.best.profit>a.best.profit?b:a,null),top=list.reduce((a,b)=>!a||b.best.roi>a.best.roi?b:a,null);
   $('#bName').textContent=best?`${nameOf(best)} ${tierTxt(best,best.q)}`:'Nenhum flip nos filtros';
   $('#bProfit').textContent=best?'+'+fmt(best.best.profit):'—';
@@ -437,7 +453,8 @@ function setSort(k,flip){if(flip||S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=DE
 document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(th)setSort(th.dataset.s)});
 $('#sortSel').addEventListener('change',e=>{S.sort=e.target.value;S.dir=DEFDIR[S.sort]||-1;save();render()});
 $('#dirBtn').addEventListener('click',()=>setSort(S.sort,true));
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.view===S.view)return;if(busy){note('Espere a busca atual terminar ou cancele antes de trocar de aba.');return}S.view=b.dataset.view;save();OPEN.clear();LIMIT=150;note('');labels();compute()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.view===S.view)return;if(busy){note('Espere a busca atual terminar ou cancele antes de trocar de aba.');return}
+  save();S.view=b.dataset.view;loadFilters(S.view);for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];save();OPEN.clear();LIMIT=150;note('');labels();compute()});
 $('#tb').addEventListener('click',async e=>{
   const ad=e.target.closest('.add');
   if(ad){e.stopPropagation();addToBag(ad.dataset.add);return}
