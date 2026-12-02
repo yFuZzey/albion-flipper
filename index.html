@@ -3,194 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black Market Flipper</title>
+<title>Mercador de Flips · Albion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f3f1ee,#121014);--panel:light-dark(#fff,#1b171c);--line:light-dark(#e3ded8,#2d2731);
---ink:light-dark(#1b1619,#efe8e1);--mute:light-dark(#655c61,#a59ca2);--red:light-dark(#b01f2a,#e0434d);
---gain:light-dark(#0f7a4a,#4fcb91);--warn:light-dark(#9a5200,#f0a640);--soft:light-dark(#f7f5f2,#221d23)}
+:root{color-scheme:light;
+--ink:#3a2616;--ink2:#5e4430;--mute:#86694d;--line:rgba(110,75,40,.28);
+--parch:#ecd9b6;--parchE:#d6b688;--cream:#f0e3c8;
+--green:#2f6a1d;--fee:#a8281d;--gold:#e8b450;
+--pill:linear-gradient(#5a4a3d,#3a2f26);--pillB:#7a6250}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{display:flex;align-items:center;gap:14px;padding:16px max(3vw,16px);background:var(--panel);border-bottom:1px solid var(--line)}
-header svg{width:42px;height:42px;flex:none}
-h1{font:700 clamp(22px,3vw,30px)/1.05 Cinzel,Georgia,serif;margin:0}
-.sub{margin:3px 0 0;color:var(--mute);font-size:14px}
-.wrap{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;max-width:1500px;margin:0 auto;padding:20px max(3vw,16px) 56px}
-aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
-.grp{margin:0 0 14px}
-.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:14px;min-height:40px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
-select,input[type=number],input[type=search]{font:inherit;font-size:16px;width:100%;min-height:42px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
-label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
-label.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);flex:none}
-.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
-#go{width:100%;min-height:50px;border:0;border-radius:11px;background:var(--red);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
-#go.busy{background:var(--ink);color:var(--bg)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.best{background:linear-gradient(135deg,#1f0b0e,#3a1217);color:#f6ece6;border:0}
-.best .lbl{color:#e6a9ad}
-.big{font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.05;color:#6fe0a8;font-variant-numeric:tabular-nums}
-.kv{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.route{font-size:14px;opacity:.9;margin-top:4px}
-.prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--mute)}
-.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
-.note{padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:14px;margin:0 0 12px}
-.note.err{border-color:var(--red)}
-.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}
-.tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto hidden;container-type:inline-size}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
-th.n,td.n{text-align:right}
-th[data-s]:hover,th[data-on]{color:var(--ink)}
-th[data-s]::after{content:'↕';margin-left:5px;opacity:.35;font-size:11px}
-th[aria-sort=descending]::after{content:'▼';opacity:1;color:var(--red)}
-th[aria-sort=ascending]::after{content:'▲';opacity:1;color:var(--red)}
-.sortc{display:flex;gap:6px}
-.dirb{flex:none;width:44px;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--red);font-size:15px;cursor:pointer}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
-.it{display:flex;align-items:center;gap:10px}
-.it img{width:44px;height:44px;flex:none}
-.it>div{flex:1}
-.it b{display:block;font-weight:600;line-height:1.25}
-small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
-.city{display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
-.px{font-weight:600;white-space:nowrap}
-.gain{color:var(--gain);font-weight:700;white-space:nowrap}
-.fresh{color:var(--gain)}.old{color:var(--warn)}
-.spike{color:var(--warn)}
-.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--mute);margin-left:4px}
-.cp{font:inherit;font-size:12.5px;min-height:32px;margin:5px 0 0;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.sc{overflow-x:auto}
-tr.det td{background:var(--soft);padding:12px 16px}
-.det table{background:var(--panel);border-radius:10px;font-size:14px}
-.det th{cursor:default}
-.empty{padding:40px 20px;text-align:center;color:var(--mute)}
-.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
-#more{display:block;margin:14px auto 0;font:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-details{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-summary{font-weight:600;cursor:pointer;min-height:28px}
-details li{margin:6px 0;max-width:80ch}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
-.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.tab{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer}
-.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
-.cp.add{border-color:var(--red);color:var(--red)}.cp.add.in{border-color:var(--gain);color:var(--gain)}
-.bag{margin-bottom:14px;container-type:inline-size}
-.bagh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.bagsum{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:2px;font-variant-numeric:tabular-nums}
-.bagsum div{display:flex;flex-direction:column}.bagsum span{font-size:12.5px;color:var(--mute)}
-.bagsum b{font-size:20px;line-height:1.25;white-space:nowrap}.bagsum b.big2{font-size:clamp(24px,3vw,32px)}
-.ghost{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.bl{display:grid;grid-template-columns:minmax(0,1.6fr) 78px repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:12px 0 10px;border-top:1px solid var(--line);margin-top:10px}
-.bl label,.bl .out{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mute)}
-.bl input{font:inherit;font-size:16px;width:100%;min-height:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums}
-.bl .out b{font-size:16px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:40px}
-.bl .out b.dn,.bagsum b.dn{color:var(--red)}.bl .out b.up,.bagsum b.up{color:var(--gain)}
-.bl .echo{min-height:18px}
-.bl small{white-space:normal;overflow-wrap:anywhere}
-.bl2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
-.bl2 label{flex:1 1 190px;max-width:300px}.bl2 .out{flex:1 1 170px}
-.bl .rm{min-height:40px;margin-left:auto;align-self:flex-end}
-@container (max-width:900px){.bl{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.bl .it{grid-column:1/-1}.bl .out b{line-height:1.4}}
-@media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best{grid-column:1/-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
-@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
-@media(max-width:720px){header .sub{display:none}}
-@container (max-width:940px){.stack,.stack>tbody{display:block}.stack>thead{display:none}
- .stack tr.row{display:grid;grid-template-columns:1fr 1fr;padding:10px 12px;border-bottom:1px solid var(--line)}
- .stack tr.row td{border:0;padding:4px 0;text-align:left}.stack tr.row td:first-child{grid-column:1/-1}
- .stack tr.row td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}
- .stack>tbody>tr.det,.stack>tbody>tr.det>td{display:block}.det table{font-size:13px}}
+html{scroll-padding-top:16px}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 Alegreya,Georgia,'Times New Roman',serif;overflow-x:clip;
+ background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(120,95,140,.35),transparent 70%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='120'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.28' stroke-width='3'%3E%3Cpath d='M2 2h44v34H2zM50 2h40v28H50zM94 2h44v38H94zM2 40h30v36H2zM36 34h52v40H36zM92 44h46v32H92zM2 80h46v38H2zM52 78h34v40H52zM90 80h48v38H90z' fill='%23fff' fill-opacity='.025'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(#2c2433,#19151d) fixed}
+.world{padding:18px max(2vw,8px) 48px}
+.win{max-width:1440px;margin:0 auto;border-radius:16px;padding:8px 10px 12px;background:linear-gradient(#4b3a2e,#2d2219 90px,#2a2018);
+ box-shadow:0 0 0 2px #120c08,0 0 0 4px #6e5442,0 0 0 6px #1b130e,0 26px 50px rgba(0,0,0,.6)}
+.top{display:flex;align-items:center;gap:14px;padding:4px 6px 10px;flex-wrap:wrap}
+.medal{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#6c5a4b,#2b221b 70%);
+ box-shadow:0 0 0 3px #8c6f53,0 0 0 5px #20170f,0 4px 10px rgba(0,0,0,.6)}
+.medal svg{width:40px;height:40px}
+h1{margin:0;font:700 clamp(25px,3.2vw,34px)/1.05 Alegreya,serif;color:#dccbab;text-shadow:0 2px 0 #140d08,0 0 14px rgba(0,0,0,.7);letter-spacing:.01em}
+.top .sub{margin:2px 0 0;color:#a8957a;font-size:15px}
+.topr{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.selp,.dd>summary,.btnd{font:600 15px Alegreya,serif;color:#eee0c4;background:var(--pill);border:2px solid var(--pillB);border-radius:999px;min-height:42px;cursor:pointer;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 4px rgba(0,0,0,.45)}
+.selp{appearance:none;-webkit-appearance:none;padding:8px 34px 8px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23e6d6b8'/%3E%3C/svg%3E"),var(--pill);background-repeat:no-repeat;background-position:right 13px center,0 0}
+.selp option{color:#2a1d12;background:#f1e2c4}
+.btnd{padding:6px 14px;display:inline-flex;align-items:center;gap:6px}
+.btnd.sm{font-size:14px;min-height:34px;padding:4px 12px}
+.bagchip b{color:#bfe08a}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 6px 12px}
+.srch{position:relative;flex:1 1 210px;max-width:300px}
+.srch input{width:100%;font:16px Alegreya,serif;color:#f1e4c9;background:linear-gradient(#211913,#33281f);border:2px solid #6e5747;border-radius:999px;padding:8px 40px 8px 16px;min-height:42px;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.srch input::placeholder{color:#a8957a}
+.srch svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
+.dd{position:relative}
+.dd>summary{list-style:none;padding:8px 34px 8px 15px;position:relative;white-space:nowrap;display:flex;align-items:center}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:'';position:absolute;right:13px;top:50%;margin-top:-2px;border:6px solid transparent;border-top-color:#e6d6b8}
+.dd>summary b{color:#f7d98b;font-weight:700;margin-left:5px}
+.dd[open]>summary{border-color:#c9a25f}
+.menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:240px;max-width:min(360px,92vw);padding:10px;border-radius:8px;color:var(--ink);
+ background:linear-gradient(#f1dfbd,#e2c79b);border:2px solid #8f6f4f;box-shadow:0 0 0 1px #2a1d12,0 12px 26px rgba(0,0,0,.55)}
+.menu.r{left:auto;right:0}
+.menu label{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:16px}
+.menu label:hover{background:rgba(120,80,40,.13)}
+.menu input[type=checkbox],.menu input[type=radio]{width:18px;height:18px;accent-color:#8a1c12;flex:none}
+.menu .mh{font-weight:700;font-size:14px;color:var(--mute);margin:8px 8px 2px}
+.menu .mh:first-child{margin-top:0}
+.menu .mrow{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.menu .lnk{font:600 14px Alegreya,serif;color:#7a1a12;background:none;border:0;cursor:pointer;padding:6px 8px;min-height:32px}
+.menu select{font:600 15px Alegreya,serif;color:var(--ink);background:#f7ecd6;border:1px solid #b08d63;border-radius:6px;padding:4px 6px;min-height:34px}
+.menu small{display:block;color:var(--mute);font-size:13.5px;margin:-2px 8px 4px 35px;line-height:1.3}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block;box-shadow:0 0 0 1.5px rgba(40,22,10,.55)}
+.btn{font:700 16px Alegreya,serif;color:#ffd98a;background:linear-gradient(#c93b2b,#901c11 55%,#6b0f08);border:2px solid #2e0a06;border-radius:999px;padding:8px 26px;min-height:44px;cursor:pointer;
+ box-shadow:inset 0 0 0 1px #e9845a,inset 0 2px 0 rgba(255,255,255,.22),0 3px 6px rgba(0,0,0,.45);text-shadow:0 1px 0 #3a0a05}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn.sm{font-size:14.5px;padding:4px 14px;min-height:34px}
+.btn.busy{background:linear-gradient(#6a594b,#3a2f26);color:#eadcc0;box-shadow:inset 0 0 0 1px #a88a64}
+.go{margin-left:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:5px;padding:0 10px;position:relative;z-index:1}
+.tab{display:flex;align-items:center;gap:8px;font:700 16.5px Alegreya,serif;color:#cdb995;background:linear-gradient(#3e3027,#2a2019);border:2px solid #5e4736;border-bottom:0;border-radius:11px 11px 0 0;padding:8px 18px;min-height:46px;cursor:pointer;margin-bottom:-2px}
+.tab svg{width:24px;height:24px;flex:none}
+.tab[aria-selected=true]{color:var(--ink);background:linear-gradient(#efdcb9,#ead6b3);border-color:#b8946a}
+.parch{position:relative;border-radius:5px 9px 9px 9px;padding:18px clamp(12px,2vw,22px) 22px;border:2px solid #b8946a;
+ background:radial-gradient(ellipse at 50% 40%,#f2e2c3 0%,#ead6b3 55%,#d9bb8e 100%);box-shadow:inset 0 0 50px rgba(130,85,40,.3),inset 0 0 0 1px rgba(255,255,255,.35)}
+.intro{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border-radius:10px;background:rgba(255,250,235,.4);border:1px solid rgba(150,110,70,.4)}
+.intro .medal{width:56px;height:56px}
+.intro h2{margin:0 0 6px;font:700 23px/1.15 Alegreya,serif;color:#3a2616}
+.intro p{margin:0 0 8px;max-width:70ch;font-size:17px;color:var(--ink2)}
+.intro p.est{font-size:14.5px;color:var(--mute);margin:0}
+.bestbar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border-radius:7px;padding:10px 16px;color:#f8f0c8;
+ background:linear-gradient(90deg,#5c6b20,#7d8e31 60%,rgba(125,142,49,.45));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 rgba(60,40,20,.3)}
+.bestbar .k{font-size:14px;color:#e6eaa8;font-weight:700}
+.bestbar .bt{display:flex;align-items:center;gap:12px;flex:1 1 420px}
+.bestbar img{width:54px;height:54px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bestbar .bn{font-size:17px;line-height:1.35}
+.bestbar .bn b{color:#fffbe2}
+.bestbar .p{color:#fffbe2}
+.bestbar .bp{font:800 clamp(26px,3vw,36px)/1 Alegreya,serif;color:#fff8cf;text-shadow:0 2px 0 rgba(0,0,0,.3);white-space:nowrap;font-variant-numeric:lining-nums}
+.bestbar .bp small{display:block;font:600 14px Alegreya,serif;color:#e6eaa8;text-align:right;margin-top:2px}
+.stats{color:var(--ink2);font-size:15.5px;margin:9px 3px 12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:16px;color:var(--ink2);margin-bottom:12px;padding:10px 12px;border-radius:8px;background:rgba(120,85,45,.09);border:1px solid rgba(150,110,70,.25)}
+.tools label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tools input,.tools select{font:700 16px Alegreya,serif;color:var(--ink);background:#f7ecd6;border:1px solid #b08d63;border-radius:6px;padding:4px 8px;min-height:38px;box-shadow:inset 0 1px 3px rgba(80,50,20,.25);font-variant-numeric:lining-nums}
+.tools input{width:7.2em}.tools input.short{width:4.6em}
+.dirb{font:700 15px Alegreya,serif;width:38px;min-height:38px;border-radius:6px;border:1px solid #b08d63;background:#f7ecd6;color:#8a1c12;cursor:pointer}
+.prog{display:flex;align-items:center;gap:12px;margin:2px 0 12px;font-size:15px;color:var(--ink2)}
+.bar{flex:1;height:14px;border-radius:9px;background:linear-gradient(#2b211a,#3d3027);border:2px solid #8c6f53;box-shadow:inset 0 2px 3px rgba(0,0,0,.6);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(#e9564a,#a3241a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .25s}
+.note{padding:10px 14px;border-radius:8px;background:rgba(255,250,235,.55);border:1px solid rgba(150,110,70,.45);font-size:16px;margin:0 0 12px}
+.note.err{border-color:var(--fee);color:var(--fee)}
+.content{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.content.hasbag{grid-template-columns:minmax(0,1fr) 400px}
+.list{container-type:inline-size;--cols:minmax(0,2.4fr) minmax(0,1.35fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.95fr) minmax(0,.8fr)}
+.lhead{display:grid;grid-template-columns:var(--cols);gap:8px;padding:0 6px 8px}
+.lhead button{font:600 14.5px Alegreya,serif;color:#f1e5cd;text-align:left;white-space:nowrap;cursor:pointer;border-radius:999px;padding:5px 12px;min-height:34px;
+ background:linear-gradient(#6a5a4c,#463a30);border:1px solid #2c231c;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.3)}
+.lhead button::after{content:' ↕';opacity:.45;font-size:12px}
+.lhead button[aria-sort=descending]::after{content:' ▼';opacity:1;color:var(--gold)}
+.lhead button[aria-sort=ascending]::after{content:' ▲';opacity:1;color:var(--gold)}
+.row{display:grid;grid-template-columns:var(--cols);gap:8px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:6px}
+.row:hover{background:rgba(255,252,240,.35)}
+.row.open{background:linear-gradient(90deg,rgba(110,125,44,.28),rgba(110,125,44,.06))}
+.it{display:flex;gap:10px;align-items:center}
+.it img{width:58px;height:58px;flex:none;filter:drop-shadow(0 2px 2px rgba(60,30,10,.35))}
+.it b{display:block;font-size:17.5px;line-height:1.2;color:#36220f}
+small{display:block;font-size:14.5px;color:var(--mute);line-height:1.3}
+.lab{display:none;font-size:13.5px;color:var(--mute);font-weight:600}
+.loc{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#4a3320;white-space:nowrap}
+.loc svg{width:16px;height:16px;flex:none}
+.p{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#36220f;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.coin{width:19px;height:19px;flex:none}
+.gain{color:var(--green);font-weight:800;font-size:18.5px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.gain.neg{color:var(--fee)}
+.fresh{color:#3d6b22}
+.spike{color:#a0521a}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:0 7px;border-radius:999px;background:rgba(95,110,32,.18);color:#4c5a14;margin-left:4px}
+.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.btn.in{background:linear-gradient(#6f7f2c,#4f5d1b);border-color:#263008;box-shadow:inset 0 0 0 1px #a8bb5c;color:#f5efbf}
+.det{margin:2px 4px 14px;padding:12px 14px;border-radius:8px;background:rgba(255,250,236,.55);border:1px solid rgba(150,110,70,.4)}
+.det .sc{overflow-x:auto}
+.det table{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:15.5px;font-variant-numeric:lining-nums tabular-nums}
+.det th{font:600 13.5px Alegreya,serif;color:#f1e5cd;background:#56483c;padding:4px 10px;text-align:left;white-space:nowrap}
+.det th:first-child{border-radius:999px 0 0 999px}.det th:last-child{border-radius:0 999px 999px 0}
+.det td{padding:5px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.det .n{text-align:right}
+.det p{margin:10px 2px 0;color:var(--ink2);font-size:15.5px}
+.empty{padding:34px 16px;text-align:center;color:var(--ink2);font-size:17px}
+.empty b{display:block;font-size:21px;color:var(--ink);margin-bottom:4px}
+.more{display:block;margin:14px auto 0}
+@container (max-width:780px){
+ .lhead{display:none}
+ .row{grid-template-columns:1fr 1fr;row-gap:10px;padding:12px 8px}
+ .row>.c-item{grid-column:1/-1}
+ .lab{display:block}
+}
+.bag{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-radius:9px;padding:14px;
+ background:linear-gradient(#e4cca3,#d8ba8b);border:2px solid #a98457;box-shadow:inset 0 0 30px rgba(120,75,30,.25),0 4px 12px rgba(60,35,15,.3)}
+.bag h2{margin:0;font:700 22px/1.1 Alegreya,serif;color:#36220f}
+.bagh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.bagsum{border-radius:7px;padding:9px 12px;margin-bottom:12px;color:#f8f0c8;background:linear-gradient(90deg,#5c6b20,#7d8e31);font-size:15px}
+.bagsum b{color:#fffbe2}
+.bagsum .bs{font:800 24px/1.15 Alegreya,serif;color:#fff8cf;font-variant-numeric:lining-nums}
+.bagsum .bs.neg{color:#ffd0c4}
+.bc{border-radius:8px;padding:12px;margin-bottom:12px;background:radial-gradient(ellipse at 50% 30%,#f3e4c6,#e8d1a8);border:1px solid #a98457;box-shadow:0 2px 0 rgba(90,55,20,.25)}
+.bch{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.bch img{width:54px;height:54px;flex:none}
+.bch b{display:block;font-size:17px;line-height:1.2}
+.x{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font:700 17px/1 Alegreya,serif;color:#7a1a12;background:radial-gradient(#f6d57e,#c8952e);border:2px solid #5a3a10;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.frm{display:grid;grid-template-columns:112px minmax(0,1fr);gap:7px 10px;align-items:center;font-size:15.5px}
+.frm>span{color:var(--ink2);font-weight:600}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:32px;height:32px;flex:none;border-radius:50%;cursor:pointer;font:700 18px/1 Alegreya,serif;color:#f1e4c8;background:radial-gradient(#6c5b4c,#382d24);border:2px solid #1f1812;box-shadow:0 0 0 1px #a88a64}
+.money{display:flex;align-items:center;gap:6px;border-radius:999px;padding:1px 10px;background:#f8eedb;border:1px solid #b08d63;box-shadow:inset 0 1px 3px rgba(80,50,20,.22)}
+.money input,.step input{width:100%;border:0;background:transparent;font:700 16px Alegreya,serif;color:var(--ink);min-height:34px;font-variant-numeric:lining-nums tabular-nums}
+.step input{text-align:center;border-radius:999px;background:#f8eedb;border:1px solid #b08d63;min-height:34px}
+.bc .selp{width:100%;min-height:36px;font-size:14.5px;padding:5px 30px 5px 12px}
+.echo{grid-column:2;margin-top:-4px;font-size:13.5px;color:var(--mute)}
+.echo:empty{display:none}
+.calc{margin-top:12px;padding-top:8px;border-top:1px dashed rgba(110,75,40,.45);font-size:15.5px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.ln>span:last-child{font-weight:700;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;text-align:right}
+.ln.fee{color:var(--fee)}
+.ln.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:5px}
+.ln.big>span:last-child{font:800 21px Alegreya,serif}
+.tip{margin:8px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.35}
+.tip b{color:#36220f}
+details.help{margin-top:22px;padding:12px 16px;border-radius:8px;background:rgba(255,250,235,.4);border:1px solid rgba(150,110,70,.4)}
+details.help summary{font-weight:700;font-size:17px;cursor:pointer;min-height:30px}
+details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
+@media(max-width:1200px){.content.hasbag{grid-template-columns:minmax(0,1fr)}.bag{position:static;max-height:none}}
+@media(max-width:720px){.top .sub{display:none}.go{margin-left:0;flex:1 1 100%}.srch{max-width:none;flex-basis:100%}.tab{flex:1;justify-content:center;padding:8px 10px;font-size:15.5px}.intro{flex-direction:column}.menu{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:8px;max-width:none;max-height:70vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-<header>
- <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="3" height="40" rx="1.5" fill="currentColor" opacity=".7"/><path d="M12 7h27l-6 9 6 9H12z" fill="#16121a" stroke="#e0434d" stroke-width="1.5"/><path d="M22 12c-1-2 5-2 4 0l-1 1c4 1 6 5 6 7 0 3-3 3-7 3s-7 0-7-3c0-2 2-6 6-7z" fill="#e0434d"/><circle cx="24" cy="19" r="1.6" fill="#16121a"/></svg>
- <div><h1>Black Market Flipper</h1><p class="sub">Flips para o Black Market e entre as cidades reais do Albion</p></div>
-</header>
-<div class="wrap">
-<aside>
- <div class="grp"><span class="lbl">Servidor</span><div class="chips" id="c-server"></div></div>
- <div class="grp"><span class="lbl" id="lblCities">Cidades onde comprar</span><div class="chips" id="c-cities"></div></div>
- <div class="grp"><span class="lbl">Tier</span><div class="chips" id="c-tiers"></div></div>
- <div class="grp"><span class="lbl">Encantamento</span><div class="chips" id="c-ench"></div></div>
- <div class="grp"><span class="lbl" id="lblQual">Qualidade da ordem do BM</span><div class="chips" id="c-qual"></div></div>
- <div class="grp"><span class="lbl">Categorias</span><div class="chips" id="c-cats"></div><p class="hint" id="hintCats">Recursos só entram na busca entre cidades, porque o BM não compra recursos.</p></div>
- <div class="grp"><span class="lbl">Como você compra</span><div class="chips" id="c-mode"></div></div>
- <div class="grp"><span class="lbl" id="lblSell">Como você vende no BM</span><div class="chips" id="c-sell"></div><p class="hint" id="hintSell"></p></div>
- <div class="grp"><span class="lbl">Imposto de venda</span><div class="chips" id="c-prem"></div></div>
- <div class="grp"><label class="lbl" for="age">Idade máxima dos preços</label>
-  <select id="age"><option value="0.5">30 minutos</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="24">24 horas</option></select>
-  <p class="hint">Preços mais velhos que isso são ignorados (ordens antigas provavelmente já sumiram).</p></div>
- <div class="grp" id="grpHq"><label class="ck"><input type="checkbox" id="hq"><span>Considerar comprar qualidade superior à da ordem<span class="hint" style="display:block">Às vezes um item "Bom" sai mais barato que o "Normal" pedido. Confira no jogo se a ordem aceita.</span></span></label></div>
- <button id="go" type="button">Buscar flips no BM</button>
- <p class="hint" id="est"></p>
-</aside>
-<main>
- <nav class="tabs" role="tablist" aria-label="Tipo de flip"><button type="button" class="tab" role="tab" data-view="bm" aria-selected="true">Black Market</button><button type="button" class="tab" role="tab" data-view="city" aria-selected="false">Entre cidades</button></nav>
- <section class="hero">
-  <div class="card best"><span class="lbl">Melhor flip agora</span><div id="bName" style="font-weight:600;font-size:17px">Faça uma busca</div><div class="big" id="bProfit">—</div><div class="route" id="bRoute"></div></div>
-  <div class="card"><span class="lbl">Flips lucrativos</span><div class="kv" id="kCount">—</div><small id="kCount2"></small></div>
-  <div class="card"><span class="lbl">Maior ROI</span><div class="kv" id="kRoi">—</div><small id="kRoi2"></small></div>
-  <div class="card"><span class="lbl">Última busca</span><div class="kv" id="kTime">—</div><small id="kTime2"></small></div>
- </section>
- <section class="card bag" id="bag" hidden>
-  <div class="bagh"><div><span class="lbl">Minha bag</span><div class="bagsum" id="bagSum"></div></div><button type="button" class="ghost" id="bagRefresh">Atualizar preços</button></div>
-  <div id="bagBody"></div>
-  <p class="hint" id="bagNote">Escolha em "Vender em" se vai vender no BM ou numa cidade; "Melhor venda direta agora" mostra quem está pagando mais. Venda direta usa a ordem de compra atual do destino menos o imposto. Pedido de venda usa o preço que você colocar, menos o imposto e 2,5% de taxa do pedido. Ordem de compra soma 2,5% ao que você gastou. Você pode digitar valores como <b>4,61kk</b>, <b>770k</b> ou <b>999.963</b>.</p>
- </section>
- <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
- <div id="msg"></div>
- <div class="tools">
-  <div class="q"><label class="lbl" for="q">Filtrar por nome</label><input type="search" id="q" placeholder="ex.: montante, bolsa, cajado"></div>
-  <div><label class="lbl" for="minProfit">Lucro mínimo</label><input type="number" id="minProfit" min="0" step="1000"></div>
-  <div><label class="lbl" for="minRoi">ROI mínimo %</label><input type="number" id="minRoi" min="0" step="1"></div>
-  <div><label class="lbl" for="maxCost">Custo máximo</label><input type="number" id="maxCost" min="0" step="10000" placeholder="sem limite"></div>
-  <div><label class="lbl" for="minVol">Vendas/dia mín.</label><input type="number" id="minVol" min="0" step="1"></div>
-  <div><label class="lbl" for="sortSel">Ordenar por</label><div class="sortc"><select id="sortSel"><option value="profit">Lucro</option><option value="roi">ROI %</option><option value="pot">Potencial/dia</option><option value="vol">Vendas/dia</option><option value="age">Atualizado</option><option value="bm">Preço no BM</option><option value="name">Nome</option><option value="city">Cidade</option></select><button type="button" id="dirBtn" class="dirb">▼</button></div></div>
-  <div><label class="lbl" for="lang">Nomes</label><select id="lang"><option value="pt">Português</option><option value="en">English</option></select></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="coin" viewBox="0 0 20 20"><ellipse cx="10" cy="15.5" rx="7.5" ry="3" fill="#7d858c"/><path d="M2.5 12v3.5h15V12z" fill="#8f979e"/><ellipse cx="10" cy="12" rx="7.5" ry="3" fill="#e4e8eb"/><ellipse cx="10" cy="12" rx="4.6" ry="1.7" fill="#bcc4ca"/><ellipse cx="9" cy="8" rx="6.3" ry="2.6" fill="#8f979e"/><path d="M2.7 5.2V8h12.6V5.2z" fill="#9ca4ab"/><ellipse cx="9" cy="5.2" rx="6.3" ry="2.6" fill="#f1f3f5"/><ellipse cx="9" cy="5.2" rx="3.8" ry="1.4" fill="#c7ced3"/></symbol>
+ <symbol id="flag" viewBox="0 0 48 48"><rect x="9" y="5" width="3.2" height="40" rx="1.5" fill="#8c6f53"/><path d="M12 7h27l-6 9 6 9H12z" fill="#1b1520" stroke="#c9a25f" stroke-width="1.5"/><path d="M22 12c-1-2 5-2 4 0l-1 1c4 1 6 5 6 7 0 3-3 3-7 3s-7 0-7-3c0-2 2-6 6-7z" fill="#d8442f"/><circle cx="24" cy="19" r="1.6" fill="#1b1520"/></symbol>
+ <symbol id="cart" viewBox="0 0 48 48"><path d="M6 30h36l-4 9H10z" fill="#8a5a2b" stroke="#2a1a0c" stroke-width="2"/><path d="M10 30l3-12h22l3 12" fill="#c58b45" stroke="#2a1a0c" stroke-width="2"/><circle cx="15" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><circle cx="33" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><path d="M16 14h16M24 6v16M18 10l6-6 6 6" stroke="#e8b450" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+<div class="world">
+<div class="win">
+ <div class="top">
+  <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
+  <div><h1>Mercador de Flips</h1><p class="sub">Compre barato numa cidade, venda caro no Mercado Negro ou em outra cidade</p></div>
+  <div class="topr">
+   <button type="button" class="btnd bagchip" id="bagChip" hidden></button>
+   <select class="selp" id="server" aria-label="Servidor"></select>
+  </div>
  </div>
- <div class="tbl"><table class="stack"><thead><tr>
-  <th data-s="name">Item</th><th data-s="city">Comprar em</th><th class="n" data-s="bm" id="thSell">Vender no BM</th><th class="n" data-s="profit">Lucro</th><th class="n" data-s="roi">ROI</th><th class="n" data-s="vol" id="thVol" title="Média de itens vendidos por dia no BM (últimos 7 dias)">Vendas/dia</th><th class="n" data-s="pot" title="Lucro × vendas/dia: teto teórico se você pegasse todas as vendas">Potencial/dia</th><th class="n" data-s="age" title="Quando foi visto o preço mais antigo entre a compra e a venda">Atualizado</th>
- </tr></thead><tbody id="tb"></tbody></table><div id="empty" class="empty"><b>Pronto para buscar</b>Escolha os filtros à esquerda e clique em <em>Buscar flips</em>. A busca completa leva uns 20–40 segundos.</div></div>
- <button id="more" type="button" hidden>Mostrar mais</button>
- <details><summary>Como o cálculo funciona (e cuidados)</summary><ul>
-  <li><b>Lucro</b> = ordem de compra do Black Market × (1 − imposto) − custo na cidade. O imposto de venda é 4% com premium e 8% sem.</li>
-  <li><b>Compra instantânea</b> usa a menor ordem de venda da cidade. <b>Ordem de compra</b> usa a maior ordem de compra da cidade + 1 prata, mais 2,5% de taxa de criação: margem maior, mas você espera ser atendido. Ordens de compra abaixo de 60% do menor preço de venda da cidade são ignoradas, porque dificilmente alguém venderia para elas.</li>
-  <li><b>Pedido de venda no BM</b>: você cria um pedido a um preço seu e espera o BM chegar nele. Paga 2,5% de taxa ao criar, mais o imposto ao vender. No modo pedido, o site usa como preço-alvo a média de 7 dias do BM quando ela é maior que a ordem atual (só para os 150 melhores, que têm histórico carregado).</li>
-  <li><b>Minha bag</b>: clique em <b>Comprei</b> num item, informe a quantidade e o preço médio (ou o total gasto) e veja o retorno estimado se vender tudo para a ordem atual do BM. A bag fica salva neste navegador e os preços do BM são atualizados ao abrir a página. O BM pode não ter ordens suficientes para comprar tudo pelo mesmo preço.</li>
-  <li><b>Vendas/dia</b> é a média diária de itens vendidos nos últimos 7 dias no destino (BM ou cidade), e <b>média 7d</b> o preço médio dessas vendas. No BM, isso é carregado para todos os flips com lucro; entre cidades, para os 400 melhores. O filtro <b>Vendas/dia mín.</b> esconde itens que quase não vendem (e os que não têm histórico). Uma média marcada com <span class="spike">▲</span> indica que o preço atual está mais de 30% acima dela: é um pico e pode sumir antes de você chegar.</li>
-  <li><b>Entre cidades</b>: compra numa cidade e vende em outra. Venda direta usa a maior ordem de compra da cidade de destino; pedido de venda usa o menor preço de venda de lá menos 1 prata (e você espera alguém comprar), ignorando anúncios com mais do dobro da maior ordem de compra e limitando o preço a 30% acima da média de 7 dias. Cada aba guarda seus próprios filtros; entre cidades o padrão ordena por Potencial/dia, porque o lucro por unidade é pequeno e o volume é o que conta. Inclui recursos brutos e refinados. Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas.</li>
-  <li>Os preços vêm do Albion Online Data Project, enviados por jogadores que usam o Albion Data Client. Podem estar defasados: confira o preço no jogo antes de comprar. Se você instalar o client, os mercados que você abrir atualizam aqui na hora.</li>
-  <li>Comprar em Caerleon não exige viagem. Das outras cidades, o caminho até Caerleon passa por zona vermelha, então pese o risco de perder a carga.</li>
- </ul></details>
-</main>
+ <div class="fbar">
+  <div class="srch"><input type="search" id="q" placeholder="Procurar item…" aria-label="Procurar item"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#c9b28c" stroke-width="2.5"/><path d="M15 15l6 6" stroke="#c9b28c" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <details class="dd" id="dd-tiers"></details>
+  <details class="dd" id="dd-ench"></details>
+  <details class="dd" id="dd-qual"></details>
+  <details class="dd" id="dd-cats"></details>
+  <details class="dd" id="dd-cities"></details>
+  <details class="dd" id="dd-opts"></details>
+  <button type="button" class="btn go" id="go">Buscar</button>
+ </div>
+ <nav class="tabs" role="tablist" aria-label="Tipo de flip">
+  <button type="button" class="tab" role="tab" data-view="bm"><svg viewBox="0 0 48 48"><use href="#flag"/></svg>Mercado Negro</button>
+  <button type="button" class="tab" role="tab" data-view="city"><svg viewBox="0 0 48 48"><use href="#cart"/></svg>Entre Cidades</button>
+ </nav>
+ <div class="parch">
+  <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
+  <div id="msg"></div>
+  <div class="content" id="content">
+   <div>
+    <section class="intro" id="intro">
+     <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
+     <div><h2 id="introT"></h2><p id="introP"></p><p class="est" id="est"></p></div>
+    </section>
+    <div id="results" hidden>
+     <div class="bestbar" id="bestbar"></div>
+     <div class="stats" id="stats"></div>
+     <div class="tools">
+      <label>Lucro mínimo <input type="number" id="minProfit" min="0" step="1000" inputmode="numeric"></label>
+      <label>e pelo menos <input type="number" class="short" id="minRoi" min="0" step="1" inputmode="numeric"> %</label>
+      <label>Vende ao menos <input type="number" class="short" id="minVol" min="0" step="1" inputmode="numeric"> por dia</label>
+      <label>Custo até <input type="number" id="maxCost" min="0" step="10000" placeholder="qualquer" inputmode="numeric"></label>
+      <label>Ordenar por <select id="sortSel"><option value="profit">Maior lucro</option><option value="roi">Maior %</option><option value="pot">Mais lucro por dia</option><option value="vol">Mais vendido</option><option value="age">Preço mais recente</option><option value="bm">Maior preço de venda</option><option value="name">Nome</option><option value="city">Cidade de compra</option></select><button type="button" class="dirb" id="dirBtn" aria-label="Inverter ordem">▼</button></label>
+     </div>
+     <div class="list">
+      <div class="lhead" id="lhead"><button type="button" data-s="name">Item</button><button type="button" data-s="city">Comprar em</button><button type="button" data-s="bm">Vender em</button><button type="button" data-s="profit">Lucro</button><button type="button" data-s="vol" title="Média de vendas por dia no lugar de venda, nos últimos 7 dias">Vende por dia</button><button type="button" data-s="age">Atualizado</button></div>
+      <div id="list"></div>
+      <div class="empty" id="empty" hidden></div>
+      <button type="button" class="btnd more" id="more" hidden>Mostrar mais</button>
+     </div>
+    </div>
+   </div>
+   <aside class="bag" id="bag" hidden>
+    <div class="bagh"><h2>Minha Bolsa</h2><button type="button" class="btnd sm" id="bagRefresh">Atualizar preços</button></div>
+    <div class="bagsum" id="bagSum"></div>
+    <div id="bagBody"></div>
+    <p class="tip">Dica: escreva valores como <b>4,61kk</b>, <b>770k</b> ou <b>999.963</b>.</p>
+   </aside>
+  </div>
+  <details class="help"><summary>Como funciona e cuidados</summary><ul>
+   <li><b>Lucro</b> = quanto você recebe na venda (já sem as taxas) menos quanto pagou. Com Premium o imposto de venda é 4%; sem Premium, 8%.</li>
+   <li><b>Comprar na hora</b> usa o menor preço à venda na cidade. <b>Fazer ordem de compra</b> usa a maior ordem de compra de lá + 1 prata, mais 2,5% de taxa: sai mais barato, mas você espera alguém vender. Ordens muito abaixo do preço da cidade são ignoradas.</li>
+   <li><b>Vender na hora</b> vende para a maior ordem de compra do destino. <b>Criar pedido de venda</b> paga mais 2,5% de taxa e você espera alguém comprar. No Mercado Negro o preço-alvo é a média de 7 dias quando ela é maior que a ordem atual; entre cidades é o menor preço de lá menos 1 prata, ignorando anúncios absurdos.</li>
+   <li><b>Vende por dia</b> é a média dos últimos 7 dias no lugar onde você vai vender. Itens com pouca venda podem demorar dias para sair: use o filtro "Vende ao menos".</li>
+   <li><b>Minha Bolsa</b>: aperte <b>Comprei</b> num item, diga a quantidade e quanto pagou, e veja o lucro de tudo. Fica salva neste navegador e os preços se atualizam ao abrir a página.</li>
+   <li>Os preços vêm do Albion Online Data Project, enviados por jogadores com o Albion Data Client. Podem estar atrasados: confira no jogo antes de comprar.</li>
+   <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga.</li>
+  </ul></details>
+ </div>
+</div>
 </div>
 <script>
 {
 const ITEMS_RAW="OFF_SHIELD|Shield|Escudo;OFF_TOWERSHIELD_UNDEAD|Sarcophagus|Sarcófago;OFF_SHIELD_HELL|Caitiff Shield|Escudo Vampírico;OFF_SPIKEDSHIELD_MORGANA|Facebreaker|Quebra-rostos;OFF_SHIELD_AVALON|Astral Aegis|Égide Astral;OFF_SHIELD_CRYSTAL|Unbreakable Ward|Barreira Inquebrável;OFF_BOOK|Tome of Spells|Tomo de Feitiços;OFF_ORB_MORGANA|Eye of Secrets|Olho dos Segredos;OFF_DEMONSKULL_HELL|Muisak|Muisec;OFF_TOTEM_KEEPER|Taproot|Raiz Mestra;OFF_CENSER_AVALON|Celestial Censer|Incensário Celeste;OFF_TOME_CRYSTAL|Timelocked Grimoire|Grimório Estagnado;OFF_TORCH|Torch|Tocha;OFF_HORN_KEEPER|Mistcaller|Brumário;OFF_TALISMAN_AVALON|Sacred Scepter|Cetro Sagrado;OFF_LAMP_UNDEAD|Cryptcandle|Lume Críptico;OFF_JESTERCANE_HELL|Leering Cane|Bengala Maligna;OFF_TORCH_CRYSTAL|Blueflame Torch|Tocha Chama Azul;CAPE|Cape|Capa;CAPEITEM_FW_BRIDGEWATCH|Bridgewatch Cape|Capa de Bridgewatch;CAPEITEM_FW_FORTSTERLING|Fort Sterling Cape|Capa de Fort Sterling;CAPEITEM_FW_LYMHURST|Lymhurst Cape|Capa de Lymhurst;CAPEITEM_FW_MARTLOCK|Martlock Cape|Capa de Martlock;CAPEITEM_FW_THETFORD|Thetford Cape|Capa de Thetford;CAPEITEM_FW_CAERLEON|Caerleon Cape|Capa de Caerleon;CAPEITEM_FW_BRECILIEN|Brecilien Cape|Capa de Brecilien;CAPEITEM_AVALON|Avalonian Cape|Capa Avaloniana;CAPEITEM_SMUGGLER|Smuggler Cape|Capa de Contrabandista;CAPEITEM_HERETIC|Heretic Cape|Capa Herege;CAPEITEM_UNDEAD|Undead Cape|Capa Morta-Viva;CAPEITEM_KEEPER|Keeper Cape|Capa Protetora;CAPEITEM_MORGANA|Morgana Cape|Capa de Morgana;CAPEITEM_DEMON|Demon Cape|Capa Demoníaca;BAG|Bag|Bolsa;BAG_INSIGHT|Satchel of Insight|Sacola da Visão;HEAD_PLATE_SET1|Soldier Helmet|Elmo de Soldado;ARMOR_PLATE_SET1|Soldier Armor|Armadura de Soldado;SHOES_PLATE_SET1|Soldier Boots|Botas de Soldado;HEAD_PLATE_SET2|Knight Helmet|Elmo de Cavaleiro;ARMOR_PLATE_SET2|Knight Armor|Armadura de Cavaleiro;SHOES_PLATE_SET2|Knight Boots|Botas de Cavaleiro;HEAD_PLATE_SET3|Guardian Helmet|Elmo de Guardião;ARMOR_PLATE_SET3|Guardian Armor|Armadura de Guardião;SHOES_PLATE_SET3|Guardian Boots|Botas de Guardião;HEAD_PLATE_UNDEAD|Graveguard Helmet|Elmo de Guarda-tumbas;ARMOR_PLATE_UNDEAD|Graveguard Armor|Armadura de Guarda-tumbas;SHOES_PLATE_UNDEAD|Graveguard Boots|Botas de Guarda-tumbas;HEAD_PLATE_HELL|Demon Helmet|Elmo Demônio;ARMOR_PLATE_HELL|Demon Armor|Armadura Demônia;SHOES_PLATE_HELL|Demon Boots|Botas Demônias;HEAD_PLATE_KEEPER|Judicator Helmet|Elmo Judicante;ARMOR_PLATE_KEEPER|Judicator Armor|Armadura Judicante;SHOES_PLATE_KEEPER|Judicator Boots|Botas Judicantes;HEAD_PLATE_FEY|Duskweaver Helmet|Elmo de Tecelão do Crepúsculo;ARMOR_PLATE_FEY|Duskweaver Armor|Armadura de Tecelão do Crepúsculo;SHOES_PLATE_FEY|Duskweaver Boots|Botas de Tecelão do Crepúsculo;HEAD_PLATE_AVALON|Helmet of Valor|Elmo da Bravura;ARMOR_PLATE_AVALON|Armor of Valor|Armadura da Bravura;SHOES_PLATE_AVALON|Boots of Valor|Botas da Bravura;HEAD_LEATHER_SET1|Mercenary Hood|Capuz de Mercenário;ARMOR_LEATHER_SET1|Mercenary Jacket|Casaco de Mercenário;SHOES_LEATHER_SET1|Mercenary Shoes|Sapatos de Mercenário;HEAD_LEATHER_SET2|Hunter Hood|Capuz de Caçador;ARMOR_LEATHER_SET2|Hunter Jacket|Casaco de Caçador;SHOES_LEATHER_SET2|Hunter Shoes|Sapatos de Caçador;HEAD_LEATHER_SET3|Assassin Hood|Capuz de Assassino;ARMOR_LEATHER_SET3|Assassin Jacket|Casaco de Assassino;SHOES_LEATHER_SET3|Assassin Shoes|Sapatos de Assassino;HEAD_LEATHER_MORGANA|Stalker Hood|Capuz de Espreitador;ARMOR_LEATHER_MORGANA|Stalker Jacket|Casaco de Espreitador;SHOES_LEATHER_MORGANA|Stalker Shoes|Sapatos de Espreitador;HEAD_LEATHER_HELL|Hellion Hood|Capuz Inferial;ARMOR_LEATHER_HELL|Hellion Jacket|Casaco Inferial;SHOES_LEATHER_HELL|Hellion Shoes|Sapatos Inferiais;HEAD_LEATHER_UNDEAD|Specter Hood|Capuz Espectral;ARMOR_LEATHER_UNDEAD|Specter Jacket|Casaco Espectral;SHOES_LEATHER_UNDEAD|Specter Shoes|Sapatos Espectrais;HEAD_LEATHER_FEY|Mistwalker Hood|Capuz de Andarilho da Névoa;ARMOR_LEATHER_FEY|Mistwalker Jacket|Casaco de Andarilho da Névoa;SHOES_LEATHER_FEY|Mistwalker Shoes|Sapatos de Andarilho da Névoa;HEAD_LEATHER_AVALON|Hood of Tenacity|Capuz da Tenacidade;ARMOR_LEATHER_AVALON|Jacket of Tenacity|Casaco da Tenacidade;SHOES_LEATHER_AVALON|Shoes of Tenacity|Sapatos da Tenacidade;HEAD_LEATHER_DRAGON|Dragonslayer Hood|Capuz Mata-dragões;ARMOR_LEATHER_DRAGON|Dragonslayer Jacket|Casaco Mata-dragões;SHOES_LEATHER_DRAGON|Dragonslayer Shoes|Sapatos Mata-dragões;HEAD_CLOTH_SET1|Scholar Cowl|Capote de Erudito;ARMOR_CLOTH_SET1|Scholar Robe|Robe de Erudito;SHOES_CLOTH_SET1|Scholar Sandals|Sandálias de Erudito;HEAD_CLOTH_SET2|Cleric Cowl|Capote de Clérigo;ARMOR_CLOTH_SET2|Cleric Robe|Robe de Clérigo;SHOES_CLOTH_SET2|Cleric Sandals|Sandálias de Clérigo;HEAD_CLOTH_SET3|Mage Cowl|Capote de Mago;ARMOR_CLOTH_SET3|Mage Robe|Robe de Mago;SHOES_CLOTH_SET3|Mage Sandals|Sandálias de Mago;HEAD_CLOTH_KEEPER|Druid Cowl|Capote de Druida;ARMOR_CLOTH_KEEPER|Druid Robe|Robe de Druida;SHOES_CLOTH_KEEPER|Druid Sandals|Sandálias de Druida;HEAD_CLOTH_HELL|Fiend Cowl|Capote Malévolo;ARMOR_CLOTH_HELL|Fiend Robe|Robe Malévolo;SHOES_CLOTH_HELL|Fiend Sandals|Sandálias Malévolas;HEAD_CLOTH_MORGANA|Cultist Cowl|Capote Sectário;ARMOR_CLOTH_MORGANA|Cultist Robe|Robe Sectário;SHOES_CLOTH_MORGANA|Cultist Sandals|Sandálias Sectárias;HEAD_CLOTH_FEY|Feyscale Hat|Capote Feérico;ARMOR_CLOTH_FEY|Feyscale Robe|Robe Feérico;SHOES_CLOTH_FEY|Feyscale Sandals|Sandálias Feéricas;HEAD_CLOTH_AVALON|Cowl of Purity|Capote da Pureza;ARMOR_CLOTH_AVALON|Robe of Purity|Robe da Pureza;SHOES_CLOTH_AVALON|Sandals of Purity|Sandálias da Pureza;HEAD_CLOTH_ROYAL|Royal Cowl|Capote Real;ARMOR_CLOTH_ROYAL|Royal Robe|Robe Real;SHOES_CLOTH_ROYAL|Royal Sandals|Sandálias Reais;HEAD_LEATHER_ROYAL|Royal Hood|Capuz Real;ARMOR_LEATHER_ROYAL|Royal Jacket|Casaco Real;SHOES_LEATHER_ROYAL|Royal Shoes|Sapatos Reais;HEAD_PLATE_ROYAL|Royal Helmet|Elmo Real;ARMOR_PLATE_ROYAL|Royal Armor|Armadura Real;SHOES_PLATE_ROYAL|Royal Boots|Botas Reais;2H_BOW|Bow|Arco;2H_WARBOW|Warbow|Arco de Guerra;2H_LONGBOW|Longbow|Arco Longo;2H_LONGBOW_UNDEAD|Whispering Bow|Arco Sussurrante;2H_BOW_HELL|Wailing Bow|Arco Plangente;2H_BOW_KEEPER|Bow of Badon|Arco Badônico;2H_BOW_AVALON|Mistpiercer|Fura-bruma;2H_BOW_CRYSTAL|Skystrider Bow|Arco do Andarilho Celeste;2H_CROSSBOW|Crossbow|Besta;2H_CROSSBOWLARGE|Heavy Crossbow|Besta Pesada;MAIN_1HCROSSBOW|Light Crossbow|Besta Leve;2H_REPEATINGCROSSBOW_UNDEAD|Weeping Repeater|Repetidor Lamentoso;2H_DUALCROSSBOW_HELL|Boltcasters|Lança-virotes;2H_CROSSBOWLARGE_MORGANA|Siegebow|Arco de Cerco;2H_CROSSBOW_CANNON_AVALON|Energy Shaper|Modelador de Energia;2H_DUALCROSSBOW_CRYSTAL|Arclight Blasters|Detonadores Reluzentes;MAIN_CURSEDSTAFF|Cursed Staff|Cajado Amaldiçoado;2H_CURSEDSTAFF|Great Cursed Staff|Cajado Amaldiçoado Elevado;2H_DEMONICSTAFF|Demonic Staff|Cajado Demoníaco;MAIN_CURSEDSTAFF_UNDEAD|Lifecurse Staff|Cajado Execrado;2H_SKULLORB_HELL|Cursed Skull|Caveira Amaldiçoada;2H_CURSEDSTAFF_MORGANA|Damnation Staff|Cajado da Danação;MAIN_CURSEDSTAFF_AVALON|Shadowcaller|Chama-sombra;MAIN_CURSEDSTAFF_CRYSTAL|Rotcaller Staff|Cajado Pútrido;MAIN_FIRESTAFF|Fire Staff|Cajado de Fogo;2H_FIRESTAFF|Great Fire Staff|Cajado de Fogo Elevado;2H_INFERNOSTAFF|Infernal Staff|Cajado Infernal;MAIN_FIRESTAFF_KEEPER|Wildfire Staff|Cajado Incendiário;2H_FIRESTAFF_HELL|Brimstone Staff|Cajado Sulfuroso;2H_INFERNOSTAFF_MORGANA|Blazing Staff|Cajado Fulgurante;2H_FIRE_RINGPAIR_AVALON|Dawnsong|Canção da Alvorada;MAIN_FIRESTAFF_CRYSTAL|Flamewalker Staff|Cajado do Andarilho Flamejante;MAIN_FROSTSTAFF|Frost Staff|Cajado de Gelo;2H_FROSTSTAFF|Great Frost Staff|Cajado de Gelo Elevado;2H_GLACIALSTAFF|Glacial Staff|Cajado Glacial;MAIN_FROSTSTAFF_KEEPER|Hoarfrost Staff|Cajado Enregelante;2H_ICEGAUNTLETS_HELL|Icicle Staff|Cajado de Sincelo;2H_ICECRYSTAL_UNDEAD|Permafrost Prism|Prisma Geleterno;MAIN_FROSTSTAFF_AVALON|Chillhowl|Uivo Frio;2H_FROSTSTAFF_CRYSTAL|Arctic Staff|Cajado Ártico;MAIN_ARCANESTAFF|Arcane Staff|Cajado Arcano;2H_ARCANESTAFF|Great Arcane Staff|Cajado Arcano Elevado;2H_ENIGMATICSTAFF|Enigmatic Staff|Cajado Enigmático;MAIN_ARCANESTAFF_UNDEAD|Witchwork Staff|Cajado Feiticeiro;2H_ARCANESTAFF_HELL|Occult Staff|Cajado Oculto;2H_ENIGMATICORB_MORGANA|Malevolent Locus|Local Malévolo;2H_ARCANE_RINGPAIR_AVALON|Evensong|Som Equilibrado;2H_ARCANESTAFF_CRYSTAL|Astral Staff|Cajado Astral;MAIN_HOLYSTAFF|Holy Staff|Cajado Sagrado;2H_HOLYSTAFF|Great Holy Staff|Cajado Sagrado Elevado;2H_DIVINESTAFF|Divine Staff|Cajado Divino;MAIN_HOLYSTAFF_MORGANA|Lifetouch Staff|Cajado Avivador;2H_HOLYSTAFF_HELL|Fallen Staff|Cajado Corrompido;2H_HOLYSTAFF_UNDEAD|Redemption Staff|Cajado da Redenção;MAIN_HOLYSTAFF_AVALON|Hallowfall|Queda Santa;2H_HOLYSTAFF_CRYSTAL|Exalted Staff|Cajado Exaltado;MAIN_NATURESTAFF|Nature Staff|Cajado da Natureza;2H_NATURESTAFF|Great Nature Staff|Cajado da Natureza Elevado;2H_WILDSTAFF|Wild Staff|Cajado Selvagem;MAIN_NATURESTAFF_KEEPER|Druidic Staff|Cajado Druídico;2H_NATURESTAFF_HELL|Blight Staff|Cajado Pustulento;2H_NATURESTAFF_KEEPER|Rampant Staff|Cajado Rampante;MAIN_NATURESTAFF_AVALON|Ironroot Staff|Raiz Férrea;MAIN_NATURESTAFF_CRYSTAL|Forgebark Staff|Cajado de Crosta Forjada;MAIN_DAGGER|Dagger|Adaga;2H_DAGGERPAIR|Dagger Pair|Par de Adagas;2H_CLAWPAIR|Claws|Garras;MAIN_RAPIER_MORGANA|Bloodletter|Dessangrador;MAIN_DAGGER_HELL|Demonfang|Presa Demoníaca;2H_IRONGAUNTLETS_HELL|Black Hands|Mãos Pretas;2H_DUALSICKLE_UNDEAD|Deathgivers|Mortíficos;2H_DAGGER_KATAR_AVALON|Bridled Fury|Fúria Contida;2H_DAGGERPAIR_CRYSTAL|Twin Slayers|Gêmeas Aniquiladoras;MAIN_SPEAR|Spear|Lança;2H_SPEAR|Pike|Pique;2H_GLAIVE|Glaive|Archa;MAIN_SPEAR_KEEPER|Heron Spear|Lança Garceira;2H_HARPOON_HELL|Spirithunter|Caça-espíritos;2H_TRIDENT_UNDEAD|Trinity Spear|Lança Trina;MAIN_SPEAR_LANCE_AVALON|Daybreaker|Alvorada;2H_GLAIVE_CRYSTAL|Rift Glaive|Archa Fraturada;MAIN_AXE|Battleaxe|Machado de Guerra;2H_AXE|Greataxe|Machadão;2H_HALBERD|Halberd|Alabarda;2H_HALBERD_MORGANA|Carrioncaller|Chama-corpos;2H_SCYTHE_HELL|Infernal Scythe|Segadeira Infernal;2H_DUALAXE_KEEPER|Bear Paws|Patas de Urso;2H_AXE_AVALON|Realmbreaker|Quebra-reino;2H_SCYTHE_CRYSTAL|Crystal Reaper|Foice de Cristal;MAIN_SWORD|Broadsword|Espada Larga;2H_CLAYMORE|Claymore|Montante;2H_DUALSWORD|Dual Swords|Espadas Duplas;MAIN_SCIMITAR_MORGANA|Clarent Blade|Lâmina Aclarada;2H_CLEAVER_HELL|Carving Sword|Espada Entalhada;2H_DUALSCIMITAR_UNDEAD|Galatine Pair|Par de Galatinas;2H_CLAYMORE_AVALON|Kingmaker|Cria-reis;MAIN_SWORD_CRYSTAL|Infinity Blade|Lâmina da Infinidade;2H_QUARTERSTAFF|Quarterstaff|Bordão;2H_IRONCLADEDSTAFF|Iron-clad Staff|Cajado Férreo;2H_DOUBLEBLADEDSTAFF|Double Bladed Staff|Cajado Bilaminado;2H_COMBATSTAFF_MORGANA|Black Monk Staff|Cajado de Monge Negro;2H_TWINSCYTHE_HELL|Soulscythe|Seganímica;2H_ROCKSTAFF_KEEPER|Staff of Balance|Cajado do Equilíbrio;2H_QUARTERSTAFF_AVALON|Grailseeker|Buscador do Graal;2H_DOUBLEBLADEDSTAFF_CRYSTAL|Phantom Twinblade|Lâminas Gêmeas Fantasmagóricas;MAIN_HAMMER|Hammer|Martelo;2H_POLEHAMMER|Polehammer|Martelo de Batalha;2H_HAMMER|Great Hammer|Martelo Elevado;2H_HAMMER_UNDEAD|Tombhammer|Martelo Fúnebre;2H_DUALHAMMER_HELL|Forge Hammers|Martelos de Forja;2H_RAM_KEEPER|Grovekeeper|Guarda-bosques;2H_HAMMER_AVALON|Hand of Justice|Mão da Justiça;2H_HAMMER_CRYSTAL|Truebolt Hammer|Martelo Estrondoso;MAIN_MACE|Mace|Maça;2H_MACE|Heavy Mace|Maça Pesada;2H_FLAIL|Morning Star|Mangual;MAIN_ROCKMACE_KEEPER|Bedrock Mace|Maça Pétrea;MAIN_MACE_HELL|Incubus Mace|Maça de Íncubo;2H_MACE_MORGANA|Camlann Mace|Maça Cambriana;2H_DUALMACE_AVALON|Oathkeepers|Jurador;MAIN_MACE_CRYSTAL|Dreadstorm Monarch|Monarca Tempestuoso;2H_KNUCKLES_SET1|Brawler Gloves|Luvas de Lutador;2H_KNUCKLES_SET2|Battle Bracers|Braçadeiras de Batalha;2H_KNUCKLES_SET3|Spiked Gauntlets|Manoplas Cravadas;2H_KNUCKLES_KEEPER|Ursine Maulers|Luvas Ursinas;2H_KNUCKLES_HELL|Hellfire Hands|Mãos Infernais;2H_KNUCKLES_MORGANA|Ravenstrike Cestus|Cestus Golpeadores;2H_KNUCKLES_AVALON|Fists of Avalon|Punhos de Avalon;2H_KNUCKLES_CRYSTAL|Forcepulse Bracers|Braçadeiras Pulsantes;2H_SHAPESHIFTER_SET1|Prowling Staff|Cajado de Predador;2H_SHAPESHIFTER_SET2|Rootbound Staff|Cajado Enraizado;2H_SHAPESHIFTER_SET3|Primal Staff|Cajado Primitivo;2H_SHAPESHIFTER_MORGANA|Bloodmoon Staff|Cajado da Lua de Sangue;2H_SHAPESHIFTER_HELL|Hellspawn Staff|Cajado Endemoniado;2H_SHAPESHIFTER_KEEPER|Earthrune Staff|Cajado Rúnico da Terra;2H_SHAPESHIFTER_AVALON|Lightcaller|Cajado Invocador da Luz;2H_SHAPESHIFTER_CRYSTAL|Stillgaze Staff|Cajado Petrificante";
-
 const RES_RAW="WOOD=Troncos de Pinho|Pine Logs,Troncos de Cedro|Cedar Logs,Troncos de Carvalho-sangue|Bloodoak Logs,Troncos de Freixo|Ashenbark Logs,Troncos de Pau-branco|Whitewood Logs#ORE=Minério de Ferro|Iron Ore,Minério de Titânio|Titanium Ore,Minério de Runita|Runite Ore,Minério de Meteorito|Meteorite Ore,Minério de Adamante|Adamantium Ore#FIBER=Cânhamo|Hemp,Verbena|Skyflower,Algodão-dourado|Amberleaf Cotton,Linhossol|Sunflax,Cânhamo-fantasma|Ghost Hemp#HIDE=Pelego Médio|Medium Hide,Pelego Pesado|Heavy Hide,Pelego Robusto|Robust Hide,Pelego Grosso|Thick Hide,Pelego Resistente|Resilient Hide#ROCK=Travertino|Travertine,Granito|Granite,Ardósia|Slate,Basalto|Basalt,Mármore|Marble#PLANKS=Tábuas de Pinho|Pine Planks,Tábuas de Cedro|Cedar Planks,Tábuas de Carvalho-sangue|Bloodoak Planks,Tábuas de Freixo|Ashenbark Planks,Tábuas de Pau-branco|Whitewood Planks#METALBAR=Barra de Aço|Steel Bar,Barra de Aço Titânio|Titanium Steel Bar,Barra de Aço Runita|Runite Steel Bar,Barra de Aço Meteorito|Meteorite Steel Bar,Barra de Aço de Adamante|Adamantium Steel Bar#CLOTH=Tecido Fino|Fine Cloth,Tecido Ornado|Ornate Cloth,Tecido Rico|Lavish Cloth,Tecido Opulento|Opulent Cloth,Tecido Barroco|Baroque Cloth#LEATHER=Couro Trabalhado|Worked Leather,Couro Curtido|Cured Leather,Couro Endurecido|Hardened Leather,Couro Reforçado|Reinforced Leather,Couro Fortificado|Fortified Leather#STONEBLOCK=Bloco de Travertino|Travertine Block,Bloco de Granito|Granite Block,Bloco de Ardósia|Slate Block,Bloco de Basalto|Basalt Block,Bloco de Mármore|Marble Block";
 
 const HOSTS={west:'https://west.albion-online-data.com',europe:'https://europe.albion-online-data.com',east:'https://east.albion-online-data.com'};
 const SRV={west:'Américas',europe:'Europa',east:'Ásia'};
-const CITIES=[['Bridgewatch','#e08a3c'],['Fort Sterling','#b9c8d4'],['Lymhurst','#5fae4e'],['Martlock','#4f86d9'],['Thetford','#9a62c9'],['Caerleon','#e0434d'],['Brecilien','#3fb3a4']];
+const CITIES=[['Bridgewatch','#e08a3c'],['Fort Sterling','#eef2f5'],['Lymhurst','#5fae4e'],['Martlock','#4f86d9'],['Thetford','#9a62c9'],['Caerleon','#d8442f'],['Brecilien','#3fb3a4']];
 const BM='Black Market',LOCS=[BM,...CITIES.map(c=>c[0])];
-const CCOL={...Object.fromEntries(CITIES),[BM]:'#16121a'};
+const CCOL=Object.fromEntries(CITIES);
 const QN=['','Normal','Bom','Excepcional','Excelente','Obra-prima'];
 const TPT=['','','','','Adepto','Perito','Mestre','Grão-mestre','Ancião'];
 const TEN=['','','','',"Adept's","Expert's","Master's","Grandmaster's","Elder's"];
-const CATS=[['arma','Armas'],['off','Off-hand'],['cabeca','Capacetes'],['armadura','Armaduras'],['botas','Botas'],['bolsa','Bolsas'],['capa','Capas'],['recurso','Recursos']];
+const ENC=['sem encantamento','verde','azul','roxo','dourado'];
+const CATS=[['arma','Armas'],['off','Mão secundária'],['cabeca','Capacetes'],['armadura','Armaduras'],['botas','Botas'],['bolsa','Bolsas'],['capa','Capas'],['recurso','Recursos']];
 const catOf=b=>/^(MAIN|2H)_/.test(b)?'arma':/^OFF_/.test(b)?'off':/^HEAD_/.test(b)?'cabeca':/^ARMOR_/.test(b)?'armadura':/^SHOES_/.test(b)?'botas':/^BAG/.test(b)?'bolsa':'capa';
 const ITEMS=ITEMS_RAW.split(';').map(s=>{const [b,en,pt]=s.split('|');return {b,en,pt,c:catOf(b)}});
 const BYB=Object.fromEntries(ITEMS.map(i=>[i.b,i]));
@@ -200,55 +284,84 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=new Intl.NumberFormat('pt-BR');
 const fmt=n=>nf.format(Math.round(n));
+const short=n=>{const a=Math.abs(n);return a>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':a>=1e4?(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':fmt(n)};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ts=s=>{const t=Date.parse(String(s)+'Z');return t>0?t:0};
 const ago=t=>{if(!t)return'sem data';const m=(Date.now()-t)/6e4;return m<1?'agora':m<60?`há ${Math.round(m)} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} d`};
 const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const num1=x=>x<10?x.toLocaleString('pt-BR',{maximumFractionDigits:1}):fmt(x);
+const coin='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><use href="#coin"/></svg>';
+const money=n=>`<span class="p">${coin}${fmt(n)}</span>`;
 const parseId=id=>{const m=id.match(/^T(\d)_(.+?)(?:_LEVEL\d)?(?:@(\d))?$/);return {t:+m[1],b:m[2],e:+(m[3]||0)}};
 const mkId=(t,b,e)=>BYB[b]&&BYB[b].res?`T${t}_${b}${e?`_LEVEL${e}@${e}`:''}`:`T${t}_${b}${e?'@'+e:''}`;
-const locName=l=>l===BM?'Black Market':l;
+const locName=l=>l===BM?'Mercado Negro':l;
+const locTag=l=>l===BM?`<span class="loc"><svg viewBox="0 0 48 48"><use href="#flag"/></svg>Mercado Negro</span>`:`<span class="loc"><span class="dot" style="background:${CCOL[l]||'#888'}"></span>${esc(l)}</span>`;
+const icon=(id,q,sz)=>`<img loading="lazy" alt="" width="${sz}" height="${sz}" src="https://render.albiononline.com/v1/item/${esc(id)}.png?quality=${q}&size=96">`;
 
-const DEF={view:'bm',server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',sell:'direct',prem:'sim',age:'4',hq:false,q:'',minProfit:5000,minRoi:10,maxCost:'',minVol:3,lang:'pt',sort:'profit',dir:-1};
-const KEY='bmflip.v1';
-let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
-for(const c of ['recurso'])if(!S.cats.includes(c)&&!localStorage.getItem('bmflip.cats2'))S.cats=[...S.cats,c];
-try{localStorage.setItem('bmflip.cats2','1')}catch(e){}
 const FKEYS=['minProfit','minRoi','maxCost','minVol','sort','dir'];
 const FDEF={bm:{minProfit:5000,minRoi:10,maxCost:'',minVol:3,sort:'profit',dir:-1},city:{minProfit:0,minRoi:5,maxCost:'',minVol:10,sort:'pot',dir:-1}};
+const DEF={view:'bm',server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',sell:'direct',prem:'sim',age:'4',hq:false,q:'',lang:'pt',...FDEF.bm};
+const KEY='bmflip.v1';
+let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
+if(S.view!=='city')S.view='bm';
 if(!S.fv||typeof S.fv!=='object')S.fv={bm:Object.fromEntries(FKEYS.map(k=>[k,S[k]]))};
 const loadFilters=v=>{const f={...FDEF[v],...(S.fv[v]||{})};for(const k of FKEYS)S[k]=f[k]};
+loadFilters(S.view);
 const save=()=>{S.fv[S.view]=Object.fromEntries(FKEYS.map(k=>[k,S[k]]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const DEFDIR={profit:-1,roi:-1,bm:-1,vol:-1,pot:-1,age:-1,name:1,city:1};
 if(!DEFDIR[S.sort])S.sort='profit';if(S.dir!==1&&S.dir!==-1)S.dir=DEFDIR[S.sort];
-if(S.view!=='city')S.view='bm';
-loadFilters(S.view);
 
-let RAW=null,RAWC=null,ROWS=[],VOL=new Map(),OPEN=new Set(),LIMIT=150,busy=false,ctrl=null;
+let RAW=null,RAWC=null,ROWS=[],VOL=new Map(),OPEN=new Set(),LIMIT=120,busy=false,ctrl=null;
 const isCity=()=>S.view==='city';
 
-function chipGroup(id,key,opts,multi,after){
-  const el=$('#'+id);
-  const draw=()=>{el.innerHTML=opts.map(([v,l,c])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${multi?S[key].includes(v):S[key]===v}">${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</button>`).join('')};
-  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=opts.find(o=>String(o[0])===b.dataset.v)[0];
-    if(multi){S[key]=S[key].includes(v)?S[key].filter(x=>x!==v):[...S[key],v];if(!S[key].length)S[key]=[v]}else S[key]=v;
-    save();draw();after&&after()});
-  draw();
+/* ---------- menus ---------- */
+const rangeTxt=(v,pre='')=>{const a=[...v].sort((x,y)=>x-y);if(!a.length)return'nenhum';const cont=a.every((x,i)=>!i||x===a[i-1]+1);return a.length===1?pre+a[0]:cont?`${pre}${a[0]}–${pre}${a[a.length-1]}`:a.map(x=>pre+x).join(', ')};
+const MENUS=[
+ {id:'tiers',key:'tiers',title:()=>'Grau',opts:[4,5,6,7,8].map(t=>[t,`${t} · ${TPT[t]}`]),sum:v=>rangeTxt(v)},
+ {id:'ench',key:'ench',title:()=>'Encantamento',opts:[0,1,2,3,4].map(e=>[e,`.${e} · ${ENC[e]}`]),sum:v=>rangeTxt(v,'.')},
+ {id:'qual',key:'qual',title:()=>'Qualidade',opts:[1,2,3,4,5].map(q=>[q,QN[q]]),sum:v=>v.length===5?'todas':v.length===1?QN[v[0]]:v.length+' de 5'},
+ {id:'cats',key:'cats',title:()=>'Categoria',opts:CATS,sum:v=>v.length===CATS.length?'todas':v.length===1?CATS.find(c=>c[0]===v[0])[1]:v.length+' de '+CATS.length},
+ {id:'cities',key:'cities',title:()=>isCity()?'Cidades':'Comprar em',opts:CITIES.map(([c,col])=>[c,c,col]),sum:v=>v.length===CITIES.length?'todas':v.length===1?v[0]:v.length+' cidades'},
+];
+function drawMenu(m){
+  const el=$('#dd-'+m.id),open=el.open;
+  el.innerHTML=`<summary>${m.title()}:<b>${esc(m.sum(S[m.key]))}</b></summary><div class="menu">${m.id==='cats'&&!isCity()?'<small style="margin:0 8px 6px">Recursos só contam na aba Entre Cidades (o Mercado Negro não compra recursos).</small>':''}${m.opts.map(([v,l,c])=>`<label><input type="checkbox" value="${esc(v)}"${S[m.key].includes(v)?' checked':''}>${c?`<span class="dot" style="background:${c}"></span>`:''}${esc(l)}</label>`).join('')}<div class="mrow"><button type="button" class="lnk" data-all="1">Marcar todos</button><button type="button" class="lnk" data-close="1">Fechar</button></div></div>`;
+  el.open=open;
 }
-const stale=()=>{estimate();if(isCity()?RAWC:RAW)note('Você mudou filtros que exigem nova consulta. Clique em <b>Buscar</b> para atualizar.')};
-chipGroup('c-server','server',Object.entries(SRV),false,stale);
-chipGroup('c-cities','cities',CITIES.map(([c,col])=>[c,c,col]),true,stale);
-chipGroup('c-tiers','tiers',[4,5,6,7,8].map(t=>[t,'T'+t]),true,stale);
-chipGroup('c-ench','ench',[0,1,2,3,4].map(e=>[e,'.'+e]),true,stale);
-chipGroup('c-qual','qual',[1,2,3,4,5].map(q=>[q,QN[q]]),true,stale);
-chipGroup('c-cats','cats',CATS,true,stale);
-chipGroup('c-mode','mode',[['instant','Compra instantânea'],['order','Ordem de compra (+2,5%)']],false,()=>{compute();bagCalc()});
-chipGroup('c-sell','sell',[['direct','Venda direta'],['order','Pedido de venda (+2,5%)']],false,()=>{compute();bagCalc()});
-chipGroup('c-prem','prem',[['sim','Com premium (4%)'],['nao','Sem premium (8%)']],false,()=>{compute();bagCalc()});
+for(const m of MENUS){
+  const el=$('#dd-'+m.id);drawMenu(m);
+  el.addEventListener('change',e=>{const vals=[...el.querySelectorAll('input:checked')].map(i=>m.opts.find(o=>String(o[0])===i.value)[0]);
+    if(!vals.length){e.target.checked=true;return}S[m.key]=vals;save();el.querySelector('summary b').textContent=m.sum(vals);stale()});
+  el.addEventListener('click',e=>{if(e.target.closest('[data-all]')){S[m.key]=m.opts.map(o=>o[0]);save();drawMenu(m);stale()}else if(e.target.closest('[data-close]'))el.open=false});
+}
+function drawOpts(){
+  const el=$('#dd-opts'),open=el.open,city=isCity();
+  const r=(k,v,l,h)=>`<label><input type="radio" name="o-${k}" data-k="${k}" value="${v}"${S[k]===v?' checked':''}>${l}</label>${h?`<small>${h}</small>`:''}`;
+  el.innerHTML=`<summary>Opções</summary><div class="menu r">
+<div class="mh">Como eu compro</div>${r('mode','instant','Comprar na hora','Pelo menor preço à venda na cidade.')}${r('mode','order','Fazer ordem de compra (+2,5%)','Mais barato, mas você espera alguém vender.')}
+<div class="mh">Como eu vendo</div>${r('sell','direct',city?'Vender na hora':'Vender na hora para o Mercado Negro')}${r('sell','order','Criar pedido de venda (+2,5%)',city?'Pelo menor preço da cidade de destino menos 1 prata.':'Mira a média de 7 dias quando ela paga mais.')}
+<div class="mh">Taxas</div><label><input type="checkbox" data-k="prem"${S.prem==='sim'?' checked':''}>Tenho Premium (imposto de 4% em vez de 8%)</label>
+<div class="mh">Preços</div><label>Ignorar com mais de <select data-k="age"><option value="0.5">30 min</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="24">24 horas</option></select></label>
+${city?'':`<label><input type="checkbox" data-k="hq"${S.hq?' checked':''}>Aceitar qualidade melhor que a pedida</label><small>Às vezes o "Bom" sai mais barato que o "Normal". Confira no jogo.</small>`}
+<div class="mh">Nomes dos itens</div>${r('lang','pt','Português')}${r('lang','en','English')}
+<div class="mrow"><span></span><button type="button" class="lnk" data-close="1">Fechar</button></div></div>`;
+  el.querySelector('select[data-k=age]').value=S.age;el.open=open;
+}
+drawOpts();
+$('#dd-opts').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
+  if(k==='prem')S.prem=e.target.checked?'sim':'nao';else if(k==='hq')S.hq=e.target.checked;else S[k]=e.target.value;
+  save();if(k==='lang'){render();renderBag()}else{compute();bagCalc()}});
+$('#dd-opts').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#dd-opts').open=false});
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('details.dd[open]'))if(!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('details.dd[open]'))d.open=false});
+for(const d of document.querySelectorAll('details.dd'))d.addEventListener('toggle',()=>{if(d.open)for(const o of document.querySelectorAll('details.dd[open]'))if(o!==d)o.open=false});
 
-for(const k of ['age','q','minProfit','minRoi','maxCost','minVol','lang']){const el=$('#'+k);el.value=S[k];
-  el.addEventListener('input',()=>{S[k]=el.value;save();if(k==='age')compute();else{LIMIT=150;render();if(k==='lang')renderBag()}})}
-$('#hq').checked=S.hq;$('#hq').addEventListener('change',e=>{S.hq=e.target.checked;save();compute()});
+const srv=$('#server');srv.innerHTML=Object.entries(SRV).map(([k,v])=>`<option value="${k}">Servidor: ${v}</option>`).join('');srv.value=S.server;
+srv.addEventListener('change',()=>{S.server=srv.value;save();stale()});
+const stale=()=>{estimate();if(isCity()?RAWC:RAW)note('Você mudou um filtro. Aperte <b>Buscar</b> para atualizar a lista.')};
+
+for(const k of ['q','minProfit','minRoi','maxCost','minVol']){const el=$('#'+k);el.value=S[k];
+  el.addEventListener('input',()=>{S[k]=el.value;save();LIMIT=120;render()})}
 
 function buildIds(){
   const ids=[],city=isCity();
@@ -261,14 +374,15 @@ function batches(ids,pre,suf){
   for(const id of ids){if(cur.length&&len+id.length+1>3900){out.push(pre+cur.join(',')+suf);cur=[];len=pre.length+suf.length}cur.push(id);len+=id.length+1}
   if(cur.length)out.push(pre+cur.join(',')+suf);return out;
 }
-function estimate(){const n=buildIds().length;const r=Math.ceil(n*23/3800);$('#est').textContent=`${fmt(n)} itens · cerca de ${isCity()?r+5:r*2+8} consultas à API`}
+function estimate(){const n=buildIds().length;$('#est').textContent=`Com os filtros atuais: ${fmt(n)} itens no servidor ${SRV[S.server]}. A busca leva uns 10 a 30 segundos.`}
 
+/* ---------- API ---------- */
 const stamps=[];
 async function gate(){
   for(;;){const now=Date.now();while(stamps.length&&now-stamps[0]>3e5)stamps.shift();
     const lastMin=stamps.filter(t=>now-t<6e4).length;
     if(lastMin<165&&stamps.length<285){stamps.push(now);return}
-    setProg(null,'Respeitando o limite da API, aguardando…');await sleep(3000)}
+    setProg(null,'Esperando o limite da API…');await sleep(3000)}
 }
 async function getJSON(url,tries=0){
   await gate();
@@ -287,7 +401,6 @@ async function pool(urls,n,each,label){
 function setProg(f,txt){$('#prog').hidden=false;if(f!=null)$('#bar').style.width=(f*100).toFixed(1)+'%';$('#progTxt').textContent=txt}
 function note(html,err){$('#msg').innerHTML=html?`<div class="note${err?' err':''}">${html}</div>`:''}
 const vkey=(loc,id,q)=>loc+'|'+id+'|'+q;
-
 async function loadVolume(host,rows,label){
   const ids=[...new Set(rows.map(r=>r.id))],qs=[...new Set(rows.map(r=>r.q))].sort(),locs=[...new Set(rows.map(r=>r.best.dest))];
   if(!ids.length)return;
@@ -297,9 +410,9 @@ async function loadVolume(host,rows,label){
     for(const h of arr){const d=(h.data||[]).filter(x=>ts(x.timestamp)>=cut);const n=d.reduce((s,x)=>s+x.item_count,0);
       VOL.set(vkey(h.location,h.item_id,h.quality),n?{v:n/7,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n}:{v:0,a:0})}},label);
 }
-
 async function scan(){
   if(busy){ctrl.abort();return}
+  for(const d of document.querySelectorAll('details.dd[open]'))d.open=false;
   busy=true;ctrl=new AbortController();const go=$('#go');go.textContent='Cancelar';go.classList.add('busy');note('');
   const host=HOSTS[S.server],pre=`${host}/api/v2/stats/prices/`,view=S.view;
   try{
@@ -308,21 +421,21 @@ async function scan(){
       const g=new Map(),locs=S.cities.map(encodeURIComponent).join(',');
       await pool(batches(ids,pre,`.json?locations=${locs}&qualities=${[...S.qual].sort().join(',')}`),3,arr=>{
         for(const r of arr){if(!(r.sell_price_min>0||r.buy_price_max>0))continue;const k=r.item_id+'|'+r.quality;let l=g.get(k);if(!l)g.set(k,l=[]);
-          l.push([r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)}])}},'1/2 Preços nas cidades');
+          l.push([r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)}])}},'Lendo os preços das cidades');
       RAWC={g,cities:[...S.cities],server:S.server,at:Date.now(),n:ids.length};
     }else{
       const bm=new Map();
       await pool(batches(ids,pre,`.json?locations=Black%20Market&qualities=${[...S.qual].sort().join(',')}`),3,arr=>{
-        for(const r of arr)if(r.buy_price_max>0)bm.set(r.item_id+'|'+r.quality,{p:r.buy_price_max,d:ts(r.buy_price_max_date)})},'1/3 Ordens do Black Market');
+        for(const r of arr)if(r.buy_price_max>0)bm.set(r.item_id+'|'+r.quality,{p:r.buy_price_max,d:ts(r.buy_price_max_date)})},'Lendo o que o Mercado Negro está comprando');
       const now=Date.now(),ids2=[...new Set([...bm].filter(([,v])=>now-v.d<=24*36e5).map(([k])=>k.split('|')[0]))];
       const qmin=Math.min(...S.qual),qs=[1,2,3,4,5].filter(q=>q>=qmin),city=new Map(),locs=S.cities.map(encodeURIComponent).join(',');
       await pool(batches(ids2,pre,`.json?locations=${locs}&qualities=${qs.join(',')}`),3,arr=>{
-        for(const r of arr)city.set(r.item_id+'|'+r.quality+'|'+r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})},'2/3 Preços nas cidades');
+        for(const r of arr)city.set(r.item_id+'|'+r.quality+'|'+r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})},'Lendo os preços das cidades');
       RAW={bm,city,cities:[...S.cities],server:S.server,at:Date.now(),n:ids.length};
     }
-    OPEN.clear();LIMIT=150;compute();bagCalc();
+    OPEN.clear();LIMIT=120;compute();bagCalc();
     const top=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,view==='city'?400:3000);
-    await loadVolume(host,top,view==='city'?'2/2 Vendas nas cidades de destino':'3/3 Volume de vendas no BM');
+    await loadVolume(host,top,'Vendo quanto cada item vende por dia');
     compute();bagCalc();
     $('#prog').hidden=true;
   }catch(e){
@@ -333,6 +446,7 @@ async function scan(){
 }
 $('#go').addEventListener('click',scan);
 
+/* ---------- cálculo ---------- */
 function compute(){
   const R=isCity()?RAWC:RAW;
   if(!R){ROWS=[];render();return}
@@ -376,13 +490,13 @@ async function ensureVolume(){
   const want=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,isCity()?400:3000).filter(r=>!VOL.has(vkey(r.best.dest,r.id,r.q)));
   if(!want.length)return;
   volBusy=true;
-  try{await loadVolume(HOSTS[R.server],want,'Carregando vendas/dia')}catch(e){}
+  try{await loadVolume(HOSTS[R.server],want,'Vendo quanto cada item vende por dia')}catch(e){}
   finally{volBusy=false;$('#prog').hidden=true}
   compute();
 }
 const nameOf=r=>r.it.res?r.it.names[r.t-4][S.lang==='en'?1:0]:(S.lang==='en'?r.it.en:r.it.pt);
 const fullName=r=>r.it.res?nameOf(r):S.lang==='en'?`${TEN[r.t]} ${r.it.en}`:`${r.it.pt} do ${TPT[r.t]}`;
-const tierTxt=(r,q)=>`${r.t}.${r.e}${r.it.res?'':' · '+QN[q]}`;
+const tierLine=(r,q)=>r.it.res?`Grau ${r.t}.${r.e}`:`${TPT[r.t]} · ${r.t}.${r.e} · ${QN[q]}`;
 const vol=r=>VOL.get(vkey(r.best.dest,r.id,r.q));
 const oldest=r=>Math.min(r.best.d,r.best.sd);
 const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.best.sp,vol:r=>vol(r)?.v??null,pot:r=>vol(r)?r.best.profit*vol(r).v:null,age:oldest,name:r=>nameOf(r),city:r=>r.best.c};
@@ -392,80 +506,74 @@ function filtered(){
   const g=KEYS[S.sort]||KEYS.profit,d=S.dir||-1;
   return f.sort((a,b)=>{const x=g(a),y=g(b);if(x==null||y==null)return (x==null)-(y==null);return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*d});
 }
-const cityTag=c=>`<span class="city"><span class="dot" style="background:${CCOL[c]||'#888'}"></span>${esc(locName(c))}</span>`;
+
+/* ---------- lista ---------- */
 function rowHTML(r){
-  const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5,city=isCity(),so=S.sell==='order';
+  const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5,city=isCity(),so=S.sell==='order',open=OPEN.has(k);
   const fresh=t=>Date.now()-t<Math.min(36e5,maxAge/2)?'fresh':'';
-  const avgLine=v&&v.a?(c.sp>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média de 7 dias: pode sumir antes de você chegar">▲ média 7d ${fmt(v.a)}</small>`:`<small>média 7d ${fmt(v.a)}</small>`):'';
-  const sellNote=city?(so?'<small>pedido de venda</small>':'<small>ordem de compra</small>'):(so?`<small>pedido de venda${c.sp>r.bm?` · BM paga ${fmt(r.bm)} agora`:''}</small>`:'');
-  let h=`<tr class="row" data-k="${esc(k)}">
-<td data-l="Item"><div class="it"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${esc(r.id)}.png?quality=${r.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${tierTxt(r,r.q)}${c.q!==r.q?` · compra ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="cp add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bag ✓':'Comprei'}</button><button type="button" class="cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></div></td>
-<td data-l="Comprar em">${cityTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div class="px">${fmt(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></td>
-<td data-l="${city?'Vender em':'Vender no BM'}" class="n">${city?cityTag(c.dest):''}<div class="px">${fmt(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}</small>${sellNote}${avgLine}</td>
-<td data-l="Lucro" class="n"><span class="gain">${c.profit>=0?'+':''}${fmt(c.profit)}</span></td>
-<td data-l="ROI" class="n"><b>${pct(c.roi)}</b></td>
-<td data-l="Vendas/dia" class="n">${v?num1(v.v):'—'}</td>
-<td data-l="Potencial/dia" class="n">${v?fmt(c.profit*v.v):'—'}</td>
-<td data-l="Atualizado" class="n"><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></td></tr>`;
-  if(OPEN.has(k)){
+  const avgLine=v&&v.a?(c.sp>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média: pode sumir antes de você chegar">⚠ média da semana ${fmt(v.a)}</small>`:`<small>média da semana ${fmt(v.a)}</small>`):'';
+  const sellNote=so?`<small>com pedido de venda${!city&&c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''}</small>`:'';
+  let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
+<div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></div></div>
+<div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></div>
+<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}</small>${sellNote}${avgLine}</div>
+<div><span class="lab">Lucro (cada)</span><span class="gain${c.profit<0?' neg':''}">${c.profit>=0?'+':''}${fmt(c.profit)}</span><small>${pct(c.roi)} sobre o custo</small></div>
+<div><span class="lab">Vende por dia</span><b style="font-size:17px">${v?num1(v.v):'…'}</b>${v&&v.v>0&&c.profit>0?`<small>até +${short(c.profit*v.v)}/dia</small>`:''}</div>
+<div><span class="lab">Atualizado</span><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></div></div>`;
+  if(open){
     const tx=S.prem==='sim'?'4%':'8%';
-    const how=city?`Venda em ${esc(locName(c.dest))} ${so?`por pedido de venda a ${fmt(c.sp)} (1 prata abaixo do menor preço de lá)`:`para a ordem de compra de ${fmt(c.sp)}`}`:(so?`Pedido de venda a ${fmt(c.sp)}${c.sp>r.bm?` (média de 7 dias; o BM paga ${fmt(r.bm)} agora)`:''}`:`Venda direta no BM: ${fmt(r.bm)}`);
-    h+=`<tr class="det"><td colspan="8"><div class="sc"><table><thead><tr><th>Comprar em</th><th>Qualidade</th><th class="n">${S.mode==='instant'?'Menor venda':'Sua ordem'}</th><th class="n">Custo total</th><th>Vender em</th><th class="n">Você recebe</th><th class="n">Lucro</th><th class="n">ROI</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td>${cityTag(x.c)}</td><td>${r.it.res?'—':QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td>${cityTag(x.dest)}</td><td class="n">${fmt(x.rev)}</td><td class="n ${x.profit>0?'gain':''}">${fmt(x.profit)}</td><td class="n">${pct(x.roi)}</td><td>${ago(Math.min(x.d,x.sd))}</td></tr>`).join('')}</tbody></table></div><p class="hint">${how} − ${tx} de imposto${so?' − 2,5% de taxa do pedido':''} = ${fmt(c.rev)} líquido.${v&&v.a?` Média 7d em ${esc(locName(c.dest))}: ${fmt(v.a)} · ~${num1(v.v)} vendidos/dia.`:v?` Sem vendas registradas em ${esc(locName(c.dest))} nos últimos 7 dias.`:''} Nome no jogo: <b>${esc(fullName(r))}</b> (encantamento .${r.e}).${city&&(c.c==='Caerleon'||c.dest==='Caerleon'||c.c==='Brecilien'||c.dest==='Brecilien')?' Atenção: a rota passa por zona vermelha ou pelas Brumas.':''}</p></td></tr>`;
+    const how=city?`Vender em ${esc(locName(c.dest))} ${so?`com pedido de venda a ${fmt(c.sp)}`:`para a ordem de compra de ${fmt(c.sp)}`}`:(so?`Pedido de venda no Mercado Negro a ${fmt(c.sp)}${c.sp>r.bm?` (média da semana; agora ele paga ${fmt(r.bm)})`:''}`:`Vender na hora para o Mercado Negro por ${fmt(r.bm)}`);
+    h+=`<div class="det"><div class="sc"><table><thead><tr><th>Comprar em</th><th>Qualidade</th><th class="n">Preço</th><th class="n">Custo total</th><th>Vender em</th><th class="n">Você recebe</th><th class="n">Lucro</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td>${locTag(x.c)}</td><td>${r.it.res?'—':QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td>${locTag(x.dest)}</td><td class="n">${fmt(x.rev)}</td><td class="n"><b style="color:${x.profit>0?'var(--green)':'var(--fee)'}">${fmt(x.profit)}</b> (${pct(x.roi)})</td><td>${ago(Math.min(x.d,x.sd))}</td></tr>`).join('')}</tbody></table></div>
+<p>${how}, menos ${tx} de imposto${so?' e 2,5% de taxa do pedido':''}: você recebe <b>${fmt(c.rev)}</b> por item.${v&&v.a?` Na última semana, ${esc(locName(c.dest))} vendeu ~${num1(v.v)} por dia, a ${fmt(v.a)} em média.`:v?` Nenhuma venda registrada em ${esc(locName(c.dest))} na última semana.`:''} No jogo, procure por <b>${esc(fullName(r))}</b>${r.e?` com encantamento .${r.e}`:''}.${city&&[c.c,c.dest].some(x=>x==='Caerleon'||x==='Brecilien')?' Atenção: a rota passa por zona vermelha ou pelas Brumas.':''}</p></div>`;
   }
   return h;
 }
 function labels(){
   const city=isCity();
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===S.view)));
-  $('#go').textContent=busy?'Cancelar':city?'Buscar flips entre cidades':'Buscar flips no BM';
-  $('#lblCities').textContent=city?'Cidades (compra e venda)':'Cidades onde comprar';
-  $('#lblQual').textContent=city?'Qualidade':'Qualidade da ordem do BM';
-  $('#lblSell').textContent=city?'Como você vende na outra cidade':'Como você vende no BM';
-  $('#hintSell').textContent=city?'Venda direta usa a maior ordem de compra da cidade de destino. Pedido de venda usa o menor preço de venda de lá menos 1 prata, e você espera alguém comprar.':'Pedido de venda mira a média de 7 dias quando ela é maior que a ordem atual, e você espera o BM chegar no seu preço.';
-  $('#grpHq').hidden=city;
-  $('#thSell').textContent=city?'Vender em':'Vender no BM';
-  $('#thVol').title=city?'Média de itens vendidos por dia na cidade de destino (últimos 7 dias)':'Média de itens vendidos por dia no BM (últimos 7 dias)';
-  $('#hintCats').hidden=city;
+  $('#go').textContent=busy?'Cancelar':'Buscar';
+  for(const m of MENUS)drawMenu(m);drawOpts();
+  $('#introT').textContent=city?'Flips entre cidades':'Flips para o Mercado Negro';
+  $('#introP').textContent=city?'Aqui você acha itens e recursos que valem mais numa cidade do que em outra. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. O lucro por unidade costuma ser pequeno, mas alguns vendem milhares por dia.':'O Mercado Negro de Caerleon compra equipamentos para os monstros dropparem. Aqui você acha itens que custam menos numa cidade do que ele está pagando. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. Quando comprar um item, aperte Comprei para acompanhar o lucro na sua bolsa.';
   estimate();
 }
 function render(){
-  document.querySelectorAll('th[data-s]').forEach(th=>{const on=th.dataset.s===S.sort;th.toggleAttribute('data-on',on);th.setAttribute('aria-sort',on?(S.dir<0?'descending':'ascending'):'none')});
-  $('#sortSel').value=S.sort;const db=$('#dirBtn');db.textContent=S.dir<0?'▼':'▲';db.title=db.ariaLabel=S.dir<0?'Ordem decrescente (clique para inverter)':'Ordem crescente (clique para inverter)';
-  const R=isCity()?RAWC:RAW,em=$('#empty');
-  if(!R){$('#tb').innerHTML='';$('#more').hidden=true;em.hidden=false;em.innerHTML=`<b>Pronto para buscar</b>${isCity()?'Escolha as cidades e clique em <em>Buscar flips entre cidades</em> para achar itens que valem mais numa cidade do que em outra.':'Escolha os filtros à esquerda e clique em <em>Buscar flips no BM</em>.'} A busca leva uns 20–40 segundos.`;
-    for(const id of ['bName','bProfit','bRoute','kCount','kCount2','kRoi','kRoi2','kTime','kTime2'])$('#'+id).textContent=id==='bName'?'Faça uma busca':/2$|Route/.test(id)?'':'—';return}
-  const list=filtered();
-  $('#tb').innerHTML=list.slice(0,LIMIT).map(rowHTML).join('');
+  document.querySelectorAll('#lhead [data-s]').forEach(b=>b.setAttribute('aria-sort',b.dataset.s===S.sort?(S.dir<0?'descending':'ascending'):'none'));
+  $('#sortSel').value=S.sort;$('#dirBtn').textContent=S.dir<0?'▼':'▲';$('#dirBtn').title=S.dir<0?'Do maior para o menor':'Do menor para o maior';
+  const R=isCity()?RAWC:RAW;
+  $('#intro').hidden=!!R;$('#results').hidden=!R;
+  if(!R)return;
+  const list=filtered(),em=$('#empty');
+  $('#list').innerHTML=list.slice(0,LIMIT).map(rowHTML).join('');
   $('#more').hidden=list.length<=LIMIT;
   em.hidden=list.length>0;
-  if(!list.length)em.innerHTML=ROWS.length?`<b>Nenhum flip passa nos filtros</b>Diminua o lucro mínimo, o ROI mínimo${+S.minVol?' ou as vendas/dia mínimas':''}, ou aumente a idade máxima dos preços.${isCity()?' Entre cidades o lucro por unidade costuma ser pequeno, mas o volume é alto: ordene por Potencial/dia.':''}`:'<b>Nenhum flip encontrado</b>Os dados podem estar velhos neste horário. Tente aumentar a idade máxima dos preços, incluir mais cidades ou outro servidor.';
-  const best=list.reduce((a,b)=>!a||b.best.profit>a.best.profit?b:a,null),top=list.reduce((a,b)=>!a||b.best.roi>a.best.roi?b:a,null);
-  $('#bName').textContent=best?`${nameOf(best)} ${tierTxt(best,best.q)}`:'Nenhum flip nos filtros';
-  $('#bProfit').textContent=best?'+'+fmt(best.best.profit):'—';
-  $('#bRoute').textContent=best?`${best.best.c} ${fmt(best.best.price)} → ${locName(best.best.dest)} ${fmt(best.best.sp)} · ROI ${pct(best.best.roi)}`:'';
-  $('#kCount').textContent=fmt(list.length);$('#kCount2').textContent=`de ${fmt(ROWS.length)} com margem calculada`;
-  $('#kRoi').textContent=top?pct(top.best.roi):'—';$('#kRoi2').textContent=top?`${nameOf(top)} ${top.t}.${top.e}`:'';
-  $('#kTime').textContent=new Date(R.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  $('#kTime2').textContent=`${fmt(R.n)} itens · ${SRV[R.server]}`;
+  if(!list.length)em.innerHTML=ROWS.length?`<b>Nenhum flip com esses filtros</b>Diminua o lucro mínimo${+S.minVol?' ou as vendas por dia':''}, ou em Opções aceite preços mais antigos.`:'<b>Nenhum flip encontrado</b>Os preços podem estar velhos neste horário. Em Opções, aceite preços mais antigos, ou inclua mais cidades.';
+  const b=list.reduce((a,x)=>!a||x.best.profit>a.best.profit?x:a,null);
+  $('#bestbar').hidden=!b;
+  if(b){const c=b.best;$('#bestbar').innerHTML=`<div class="bt">${icon(b.id,b.q,54)}<div><div class="k">Melhor oportunidade agora</div><div class="bn">Compre <b>${esc(nameOf(b))}</b> (${tierLine(b,c.q)}) em <b>${esc(locName(c.c))}</b> por ${money(c.price)} e venda ${c.dest===BM?'no <b>Mercado Negro</b>':`em <b>${esc(c.dest)}</b>`} por ${money(c.sp)}</div></div></div><div class="bp">+${fmt(c.profit)}<small>de lucro por item (${pct(c.roi)})</small></div>`}
+  $('#stats').textContent=`${fmt(list.length)} oportunidades com os seus filtros · preços do servidor ${SRV[R.server]} · busca feita às ${new Date(R.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
 }
-$('#more').addEventListener('click',()=>{LIMIT+=150;render()});
+$('#more').addEventListener('click',()=>{LIMIT+=120;render()});
 function setSort(k,flip){if(flip||S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=DEFDIR[k]||-1}save();render()}
-document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(th)setSort(th.dataset.s)});
+$('#lhead').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSort(b.dataset.s)});
 $('#sortSel').addEventListener('change',e=>{S.sort=e.target.value;S.dir=DEFDIR[S.sort]||-1;save();render()});
 $('#dirBtn').addEventListener('click',()=>setSort(S.sort,true));
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.view===S.view)return;if(busy){note('Espere a busca atual terminar ou cancele antes de trocar de aba.');return}
-  save();S.view=b.dataset.view;loadFilters(S.view);for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];save();OPEN.clear();LIMIT=150;note('');labels();compute()});
-$('#tb').addEventListener('click',async e=>{
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.view===S.view)return;if(busy){note('Espere a busca terminar ou cancele antes de trocar de aba.');return}
+  save();S.view=b.dataset.view;loadFilters(S.view);for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];save();OPEN.clear();LIMIT=120;note('');labels();compute()});
+async function listClick(e){
   const ad=e.target.closest('.add');
   if(ad){e.stopPropagation();addToBag(ad.dataset.add);return}
   const cp=e.target.closest('.cp');
   if(cp){e.stopPropagation();const t=cp.dataset.copy;
     try{await navigator.clipboard.writeText(t)}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
     cp.textContent='Copiado!';setTimeout(()=>cp.textContent='Copiar nome',1400);return}
-  const tr=e.target.closest('tr.row');if(!tr)return;const k=tr.dataset.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render();
-});
+  if(e.target.closest('.det'))return;
+  const row=e.target.closest('.row');if(!row)return;const k=row.dataset.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render();
+}
+$('#list').addEventListener('click',listClick);
+$('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('row')){e.preventDefault();e.target.click()}});
 
-/* ---------- Minha bag ---------- */
+/* ---------- Minha Bolsa ---------- */
 const BKEY='bmflip.bag.v1';
 let BAG=[];try{BAG=JSON.parse(localStorage.getItem(BKEY)||'[]').filter(b=>b&&b.id&&BYB[parseId(b.id).b])}catch(e){BAG=[]}
 const saveBag=()=>{try{localStorage.setItem(BKEY,JSON.stringify(BAG))}catch(e){}};
@@ -496,76 +604,86 @@ function addToBag(k){
     BAG.push({id,q,qty:1,total:Math.round(c?c.price:0),city:c?c.c:'',dest:c?c.dest:BM,buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'&&c?c.sp:null});
     i=BAG.length-1;saveBag();render()}
   renderBag();
-  const inp=document.querySelector(`.bl[data-i="${i}"] .qty`);
+  const inp=document.querySelector(`.bc[data-i="${i}"] .qty`);
   if(inp){inp.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});inp.focus({preventScroll:true});inp.select()}
 }
 function renderBag(){
-  $('#bag').hidden=!BAG.length;
+  $('#bag').hidden=!BAG.length;$('#content').classList.toggle('hasbag',BAG.length>0);
   $('#bagBody').innerHTML=BAG.map((b,i)=>{const p=parseId(b.id),it=BYB[p.b],r={...p,it};const avg=b.qty?b.total/b.qty:0,dest=b.dest||BM;
-    return `<div class="bl" data-i="${i}">
-<div class="it"><img alt="" src="https://render.albiononline.com/v1/item/${esc(b.id)}.png?quality=${b.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${tierTxt(r,b.q)}${b.city?' · de '+esc(b.city):''}</small></div></div>
-<label>Qtd.<input class="qty" type="number" min="1" step="1" inputmode="numeric" value="${b.qty}"><small class="echo"></small></label>
-<label>Preço médio<input class="avg" inputmode="decimal" value="${fmt(avg)}"><small class="echo"></small></label>
-<label>Total gasto<input class="tot" inputmode="decimal" value="${fmt(b.total)}"><small class="echo"></small></label>
-<div class="out">Você recebe (cada)<b class="o-bm">—</b><small class="o-age"></small></div>
-<div class="out">Retorno<b class="o-ret">—</b><small class="o-unit"></small></div>
-<div class="out">Lucro<b class="o-pro">—</b><small class="o-roi"></small></div>
-<div class="bl2">
-<label>Comprei por<select class="bbuy"><option value="direct"${b.buy!=='order'?' selected':''}>Compra direta</option><option value="order"${b.buy==='order'?' selected':''}>Ordem de compra (+2,5%)</option></select></label>
-<label>Vender em<select class="bdest">${LOCS.map(l=>`<option value="${esc(l)}"${l===dest?' selected':''}>${esc(locName(l))}</option>`).join('')}</select></label>
-<label>Vou vender por<select class="bsell"><option value="direct"${b.sell!=='order'?' selected':''}>Venda direta</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select></label>
-<label class="sp"${b.sell==='order'?'':' hidden'}>Preço do seu pedido<input class="sprice" inputmode="decimal" value="${b.sellPrice?fmt(b.sellPrice):''}" placeholder="ex.: 1.293.993"><small class="echo"></small></label>
-<div class="out">Para não ter prejuízo<b class="o-min">—</b><small class="o-min2"></small></div>
-<div class="out">Melhor venda direta agora<b class="o-best">—</b><small class="o-best2"></small></div>
-<button type="button" class="ghost rm">Remover</button>
-</div></div>`}).join('');
+    return `<div class="bc" data-i="${i}">
+<div class="bch">${icon(b.id,b.q,54)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,b.q)}${b.city?' · comprado em '+esc(b.city):''}</small></div><button type="button" class="x rm" title="Tirar da bolsa" aria-label="Tirar da bolsa">✕</button></div>
+<div class="frm">
+<span>Quantia</span><div class="step"><button type="button" data-st="-1" aria-label="Menos um">−</button><input class="qty" type="number" min="1" step="1" inputmode="numeric" value="${b.qty}" aria-label="Quantia"><button type="button" data-st="1" aria-label="Mais um">+</button></div>
+<span>Paguei cada</span><div class="money">${coin}<input class="avg" inputmode="decimal" value="${fmt(avg)}" aria-label="Preço pago por item"></div><small class="echo e-avg"></small>
+<span>Paguei no total</span><div class="money">${coin}<input class="tot" inputmode="decimal" value="${fmt(b.total)}" aria-label="Total pago"></div><small class="echo e-tot"></small>
+<span>Comprei com</span><select class="selp bbuy"><option value="direct"${b.buy!=='order'?' selected':''}>Compra na hora</option><option value="order"${b.buy==='order'?' selected':''}>Ordem de compra (+2,5%)</option></select>
+<span>Vender em</span><select class="selp bdest">${LOCS.map(l=>`<option value="${esc(l)}"${l===dest?' selected':''}>${esc(locName(l))}</option>`).join('')}</select>
+<span>Vender como</span><select class="selp bsell"><option value="direct"${b.sell!=='order'?' selected':''}>Venda na hora</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select>
+<span class="spl"${b.sell==='order'?'':' hidden'}>Preço do pedido</span><div class="money spw"${b.sell==='order'?'':' hidden'}>${coin}<input class="sprice" inputmode="decimal" value="${b.sellPrice?fmt(b.sellPrice):''}" placeholder="ex.: 1.293.993" aria-label="Preço do pedido de venda"></div><small class="echo e-sp"></small>
+</div>
+<div class="calc">
+<div class="ln"><span class="v-gl">Venda</span><span class="v-gross">—</span></div>
+<div class="ln fee"><span class="v-tl">Imposto</span><span class="v-tax">—</span></div>
+<div class="ln fee v-ofr"><span>Taxa do pedido (2,5%)</span><span class="v-of">—</span></div>
+<div class="ln tot"><span>Você recebe</span><span class="v-ret">—</span></div>
+<div class="ln"><span class="v-cl">Você pagou</span><span class="v-cost">—</span></div>
+<div class="ln big"><span>Lucro</span><span class="v-pro">—</span></div>
+</div>
+<p class="tip v-min"></p><p class="tip v-best"></p></div>`}).join('');
   bagCalc();
 }
 function bagCalc(){
-  if(typeof BAG==='undefined')return;
-  const tax=S.prem==='sim'?0.04:0.08;let inv=0,ret=0,n=0,miss=0;
-  BAG.forEach((b,i)=>{const el=document.querySelector(`.bl[data-i="${i}"]`);if(!el)return;
-    const set=(c,t,cls)=>{const x=el.querySelector(c);x.textContent=t;if(cls!==undefined)x.className=c.slice(1)+' '+cls};
-    const dest=b.dest||BM,m=priceAt(dest,b.id,b.q),so=b.sell==='order',fee=tax+(so?0.025:0),cost=b.total*(b.buy==='order'?1.025:1),unitC=b.qty?cost/b.qty:0;
-    set('.o-min',unitC?fmt(Math.ceil(unitC/(1-fee))):'—');set('.o-min2',so?'preço mínimo do seu pedido':`ordem mínima em ${locName(dest)}`);
-    const maxAge=parseFloat(S.age)*36e5,pick=fr=>{let o=null;for(const l of LOCS){const x=priceAt(l,b.id,b.q);if(x&&x.p>0&&(!fr||Date.now()-x.d<=maxAge)&&(!o||x.p>o.p))o={l,p:x.p,d:x.d}}return o};
-    const bestL=pick(true)||pick(false);
-    if(bestL){const P1=bestL.p*(1-tax)*b.qty-cost;set('.o-best',`${locName(bestL.l)} ${fmt(bestL.p)}`);set('.o-best2',`${ago(bestL.d)} · lucro ${P1>=0?'+':''}${fmt(P1)} no total`)}
-    else{set('.o-best','nenhuma ordem');set('.o-best2','clique em Atualizar preços')}
+  const tax=S.prem==='sim'?0.04:0.08,maxAge=parseFloat(S.age)*36e5;let inv=0,ret=0,n=0,miss=0;
+  BAG.forEach((b,i)=>{const el=document.querySelector(`.bc[data-i="${i}"]`);if(!el)return;
+    const H=(c,h)=>{el.querySelector(c).innerHTML=h};
+    const dest=b.dest||BM,m=priceAt(dest,b.id,b.q),so=b.sell==='order',fee=tax+(so?0.025:0),bo=b.buy==='order',cost=b.total*(bo?1.025:1),unitC=b.qty?cost/b.qty:0;
+    el.querySelector('.v-ofr').hidden=!so;
+    H('.v-tl',`Imposto ${S.prem==='sim'?'Premium (4%)':'sem Premium (8%)'}`);
+    H('.v-cl',bo?'Você pagou (+2,5% da ordem)':'Você pagou');H('.v-cost',money(cost));
+    H('.v-min',unitC?`Para não perder dinheiro, ${so?'seu pedido precisa ser de':'só venda se pagarem'} pelo menos <b>${fmt(Math.ceil(unitC/(1-fee)))}</b> por item.`:'');
+    const pick=fr=>{let o=null;for(const l of LOCS){const x=priceAt(l,b.id,b.q);if(x&&x.p>0&&(!fr||Date.now()-x.d<=maxAge)&&(!o||x.p>o.p))o={l,p:x.p,d:x.d}}return o};
+    const bl=pick(true)||pick(false);
+    H('.v-best',bl?`Quem paga mais agora: <b>${esc(locName(bl.l))}</b>, ${fmt(bl.p)} cada (${ago(bl.d)}).`:'Ninguém está comprando esse item agora. Aperte "Atualizar preços" ou crie um pedido de venda.');
     const price=so?(b.sellPrice||0):(m&&m.p>0?m.p:0);
-    if(!price){set('.o-bm',so?'informe o preço':'sem ordem');set('.o-age',so?'do pedido de venda, abaixo':`ninguém comprando em ${locName(dest)} agora`);set('.o-ret','—');set('.o-pro','—','');set('.o-roi','');set('.o-unit','');miss++;return}
-    const net=price*(1-fee),R=net*b.qty,P=R-cost;inv+=cost;ret+=R;n+=b.qty;
-    set('.o-bm',fmt(net));
-    set('.o-age',so?`pedido ${fmt(price)} − ${pct(fee)}${m&&m.p>0?` · ordem em ${locName(dest)}: ${fmt(m.p)}`:''}`:`ordem ${fmt(m.p)} − ${pct(fee)} · ${ago(m.d)}`);
-    set('.o-ret',fmt(R));set('.o-unit',`${fmt(net-unitC)} por item`);
-    set('.o-pro',(P>=0?'+':'')+fmt(P),P>=0?'up':'dn');set('.o-roi',cost?pct(P/cost):'');
+    if(!price){H('.v-gl','Venda');H('.v-gross',so?'informe o preço do pedido':`ninguém comprando em ${esc(locName(dest))}`);for(const c of ['.v-tax','.v-of','.v-ret'])H(c,'—');H('.v-pro','—');miss++;return}
+    const gross=price*b.qty,tv=gross*tax,ov=so?gross*0.025:0,R=gross-tv-ov,P=R-cost;inv+=cost;ret+=R;n+=b.qty;
+    H('.v-gl',`Venda: ${fmt(b.qty)} × ${fmt(price)}${!so&&m?` <small style="display:inline">(${ago(m.d)})</small>`:''}`);H('.v-gross',money(gross));
+    H('.v-tax','− '+fmt(tv));H('.v-of','− '+fmt(ov));H('.v-ret',money(R));
+    H('.v-pro',`<span style="color:${P>=0?'var(--green)':'var(--fee)'}">${P>=0?'+':''}${fmt(P)}</span> <small style="display:inline">(${cost?pct(P/cost):'—'})</small>`);
   });
   const P=ret-inv;
-  $('#bagSum').innerHTML=BAG.length?`<div><span>Itens</span><b>${fmt(n)}</b></div><div><span>Investido</span><b>${fmt(inv)}</b></div><div><span>Retorno estimado</span><b>${fmt(ret)}</b></div><div><span>Lucro estimado</span><b class="big2 ${P>=0?'up':'dn'}">${P>=0?'+':''}${fmt(P)}</b></div><div><span>ROI</span><b>${inv?pct(P/inv):'—'}</b></div>`+(miss?`<div><span>Sem preço</span><b>${miss}</b></div>`:''):'';
+  $('#bagSum').innerHTML=BAG.length?`${fmt(n)} ${n===1?'item':'itens'} · investido <b>${fmt(inv)}</b> · recebe <b>${fmt(ret)}</b><div class="bs${P<0?' neg':''}">Lucro ${P>=0?'+':''}${fmt(P)}${inv?` (${pct(P/inv)})`:''}</div>${miss?`<div>${miss} sem preço de venda</div>`:''}`:'';
+  const chip=$('#bagChip');chip.hidden=!BAG.length;chip.innerHTML=`Bolsa: ${fmt(n)} ${n===1?'item':'itens'} · <b>${P>=0?'+':''}${short(P)}</b>`;
 }
-$('#bagBody').addEventListener('input',e=>{
-  const el=e.target.closest('.bl');if(!el)return;const i=+el.dataset.i,b=BAG[i];if(!b)return;
+$('#bagChip').addEventListener('click',()=>$('#bag').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+function bagEdit(el,target){
+  const i=+el.dataset.i,b=BAG[i];if(!b)return false;
   const qI=el.querySelector('.qty'),aI=el.querySelector('.avg'),tI=el.querySelector('.tot');
-  const echo=(inp,n)=>{inp.nextElementSibling.textContent=!inp.value.trim()?'':isFinite(n)?(inp.value.trim()===fmt(n)?'':'= '+fmt(n)+' prata'):'valor inválido'};
-  if(e.target===qI){const q=Math.max(1,Math.floor(+qI.value||0));const avg=b.qty?b.total/b.qty:0;b.qty=q;b.total=Math.round(avg*q);tI.value=fmt(b.total);echo(tI,b.total);qI.nextElementSibling.textContent=''}
-  else if(e.target===aI){const a=parseSilver(aI.value);echo(aI,a);if(isFinite(a)){b.total=Math.round(a*b.qty);tI.value=fmt(b.total);tI.nextElementSibling.textContent=''}}
-  else if(e.target===tI){const t=parseSilver(tI.value);echo(tI,t);if(isFinite(t)){b.total=t;aI.value=fmt(b.qty?t/b.qty:0);aI.nextElementSibling.textContent=''}}
-  else if(e.target.matches('.sprice')){const v=parseSilver(e.target.value);echo(e.target,v);b.sellPrice=isFinite(v)&&v>0?v:null}
-  else return;
-  saveBag();bagCalc();
-});
+  const echo=(c,inp,n)=>{el.querySelector(c).textContent=!inp.value.trim()?'':isFinite(n)?(inp.value.trim()===fmt(n)?'':'= '+fmt(n)+' de prata'):'não entendi esse valor'};
+  if(target===qI){const q=Math.max(1,Math.floor(+qI.value||0));const avg=b.qty?b.total/b.qty:0;b.qty=q;b.total=Math.round(avg*q);tI.value=fmt(b.total);el.querySelector('.e-tot').textContent=''}
+  else if(target===aI){const a=parseSilver(aI.value);echo('.e-avg',aI,a);if(isFinite(a)){b.total=Math.round(a*b.qty);tI.value=fmt(b.total);el.querySelector('.e-tot').textContent=''}}
+  else if(target===tI){const t=parseSilver(tI.value);echo('.e-tot',tI,t);if(isFinite(t)){b.total=t;aI.value=fmt(b.qty?t/b.qty:0);el.querySelector('.e-avg').textContent=''}}
+  else if(target.matches('.sprice')){const v=parseSilver(target.value);echo('.e-sp',target,v);b.sellPrice=isFinite(v)&&v>0?v:null}
+  else return false;
+  return true;
+}
+$('#bagBody').addEventListener('input',e=>{const el=e.target.closest('.bc');if(el&&bagEdit(el,e.target)){saveBag();bagCalc()}});
 $('#bagBody').addEventListener('change',e=>{
-  const el=e.target.closest('.bl');if(!el)return;const b=BAG[+el.dataset.i];if(!b)return;
+  const el=e.target.closest('.bc');if(!el)return;const b=BAG[+el.dataset.i];if(!b)return;
   const defPrice=()=>{const d=b.dest||BM,m=priceAt(d,b.id,b.q),v=VOL.get(vkey(d,b.id,b.q));return Math.round(d!==BM&&m&&m.s>1?m.s-1:Math.max(m&&m.p||0,v&&v.a||0))||null};
   if(e.target.matches('.bbuy'))b.buy=e.target.value;
   else if(e.target.matches('.bdest')){b.dest=e.target.value;if(b.sell==='order'){b.sellPrice=defPrice();el.querySelector('.sprice').value=b.sellPrice?fmt(b.sellPrice):''}}
   else if(e.target.matches('.bsell')){b.sell=e.target.value;
     if(b.sell==='order'&&!b.sellPrice){b.sellPrice=defPrice();el.querySelector('.sprice').value=b.sellPrice?fmt(b.sellPrice):''}
-    el.querySelector('label.sp').hidden=b.sell!=='order'}
+    el.querySelector('.spl').hidden=el.querySelector('.spw').hidden=b.sell!=='order'}
   else return;
   saveBag();bagCalc();
 });
-$('#bagBody').addEventListener('click',e=>{const rm=e.target.closest('.rm');if(!rm)return;const i=+rm.closest('.bl').dataset.i;BAG.splice(i,1);saveBag();renderBag();render()});
+$('#bagBody').addEventListener('click',e=>{
+  const st=e.target.closest('[data-st]');
+  if(st){const el=st.closest('.bc'),qI=el.querySelector('.qty');qI.value=Math.max(1,(+qI.value||1)+(+st.dataset.st));bagEdit(el,qI);saveBag();bagCalc();return}
+  const rm=e.target.closest('.rm');if(!rm)return;const i=+rm.closest('.bc').dataset.i;BAG.splice(i,1);saveBag();renderBag();render();
+});
 async function refreshBag(){
   if(!BAG.length)return;const btn=$('#bagRefresh');btn.disabled=true;btn.textContent='Atualizando…';
   try{
@@ -576,7 +694,6 @@ async function refreshBag(){
   }catch(e){btn.textContent='Falhou, tentar de novo'}finally{btn.disabled=false}
 }
 $('#bagRefresh').addEventListener('click',refreshBag);
-$('#c-prem').addEventListener('click',()=>setTimeout(bagCalc));
 labels();compute();renderBag();refreshBag();
 }
 </script>
