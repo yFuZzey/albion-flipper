@@ -548,9 +548,10 @@ function render(){
   $('#more').hidden=list.length<=LIMIT;
   em.hidden=list.length>0;
   if(!list.length)em.innerHTML=ROWS.length?`<b>Nenhum flip com esses filtros</b>Diminua o lucro mínimo${+S.minVol?' ou as vendas por dia':''}, ou em Opções aceite preços mais antigos.`:'<b>Nenhum flip encontrado</b>Os preços podem estar velhos neste horário. Em Opções, aceite preços mais antigos, ou inclua mais cidades.';
-  const b=list.reduce((a,x)=>!a||x.best.profit>a.best.profit?x:a,null);
+  const b=list[0]||null;
   $('#bestbar').hidden=!b;
-  if(b){const c=b.best;$('#bestbar').innerHTML=`<div class="bt">${icon(b.id,b.q,54)}<div><div class="k">Melhor oportunidade agora</div><div class="bn">Compre <b>${esc(nameOf(b))}</b> (${tierLine(b,c.q)}) em <b>${esc(locName(c.c))}</b> por ${money(c.price)} e venda ${c.dest===BM?'no <b>Mercado Negro</b>':`em <b>${esc(c.dest)}</b>`} por ${money(c.sp)}</div></div></div><div class="bp">+${fmt(c.profit)}<small>de lucro por item (${pct(c.roi)})</small></div>`}
+  if(b){const c=b.best,bv=vol(b),perDay=S.sort==='pot'&&bv&&bv.v>0;
+    $('#bestbar').innerHTML=`<div class="bt">${icon(b.id,b.q,54)}<div><div class="k">Melhor oportunidade agora</div><div class="bn">Compre <b>${esc(nameOf(b))}</b> (${tierLine(b,c.q)}) em <b>${esc(locName(c.c))}</b> por ${money(c.price)} e venda ${c.dest===BM?'no <b>Mercado Negro</b>':`em <b>${esc(c.dest)}</b>`} por ${money(c.sp)}</div></div></div><div class="bp">${perDay?`+${short(c.profit*bv.v)}<small>por dia, se vender ~${num1(bv.v)} (+${fmt(c.profit)} cada)</small>`:`+${fmt(c.profit)}<small>de lucro por item (${pct(c.roi)})</small>`}</div>`}
   $('#stats').textContent=`${fmt(list.length)} oportunidades com os seus filtros · preços do servidor ${SRV[R.server]} · busca feita às ${new Date(R.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
 }
 $('#more').addEventListener('click',()=>{LIMIT+=120;render()});
