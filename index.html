@@ -246,6 +246,22 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
 @media(max-width:860px){.iwrap{grid-template-columns:minmax(0,1fr)}.icats{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.icats button{white-space:nowrap;flex:none}}
 @media(max-width:720px){.tl{display:none}.ts{display:inline}.tab{gap:5px;padding:8px 6px}.cset .go{margin-left:0;flex:1 1 100%}.cgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
 @media(max-width:440px){.tab svg{display:none}}
+.capchip{gap:8px}
+.capchip b{color:#bfe08a}
+.cdot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block;background:#8a7a68;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.on .cdot{background:#7fd34e;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 8px #7fd34e}
+.try .cdot{background:#e8b450}.err .cdot{background:#d8442f}
+.dlg{max-width:min(760px,96vw);width:100%;max-height:92vh;overflow:auto;padding:16px 18px;border-radius:12px;color:var(--ink);border:2px solid #b8946a;
+ background:radial-gradient(ellipse at 50% 30%,#f2e2c3 0%,#ead6b3 60%,#dcc093 100%);box-shadow:0 0 0 2px #120c08,0 20px 50px rgba(0,0,0,.6)}
+.dlg::backdrop{background:rgba(15,10,8,.65)}
+.dlgh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dlgh h2{margin:0;font:700 24px Alegreya,serif;color:#36220f}
+.dlgh .x{margin-left:auto}
+.capst{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;background:rgba(255,250,236,.6);border:1px solid rgba(150,110,70,.4);font-size:16px;margin-bottom:10px}
+.mine{color:#2f5fa8;font-weight:800}
+.steps{padding-left:22px;margin:6px 0}.steps li{margin:8px 0;color:var(--ink2);line-height:1.45}
+.steps pre{margin:6px 0;padding:8px 10px;border-radius:6px;background:#2a2018;color:#f1e4c9;font-size:14px;white-space:pre-wrap;word-break:break-all}
+code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:4px}
 @media(max-width:1200px){.content.hasbag{grid-template-columns:minmax(0,1fr)}.bag{position:static;max-height:none}}
 @media(max-width:720px){.top .sub{display:none}.go{margin-left:0;flex:1 1 100%}.srch{max-width:none;flex-basis:100%}.tab{flex:1;justify-content:center;padding:8px 10px;font-size:15.5px}.intro{flex-direction:column}.menu{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:8px;max-width:none;max-height:70vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -259,12 +275,15 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
  <symbol id="fish" viewBox="0 0 48 48"><path d="M4 24c7-10 20-12 30-5l9-7v24l-9-7C24 36 11 34 4 24z" fill="#4f86d9" stroke="#14202f" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.2" fill="#14202f"/><path d="M21 17c3 4 3 10 0 14M27 18c2 3 2 9 0 12" stroke="#b7d1f5" stroke-width="2" fill="none"/></symbol>
  <symbol id="cart" viewBox="0 0 48 48"><path d="M6 30h36l-4 9H10z" fill="#8a5a2b" stroke="#2a1a0c" stroke-width="2"/><path d="M10 30l3-12h22l3 12" fill="#c58b45" stroke="#2a1a0c" stroke-width="2"/><circle cx="15" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><circle cx="33" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><path d="M16 14h16M24 6v16M18 10l6-6 6 6" stroke="#e8b450" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
 </svg>
+<dialog class="dlg" id="capDlg" aria-label="Meus preços"><div class="dlgh"><h2>Meus preços</h2><button type="button" class="x" data-cclose aria-label="Fechar">✕</button></div>
+<p class="tip" style="margin:0 0 10px">Capture os preços dos mercados que você abre no jogo, sem enviar nada para ninguém. O site junta com os dados do Albion Data Project e usa sempre o preço mais novo.</p><div id="capBody"></div></dialog>
 <div class="world">
 <div class="win">
  <div class="top">
   <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
   <div><h1>Mercador de Flips</h1><p class="sub">Flips, refino e fabricação com os preços do mercado do Albion</p></div>
   <div class="topr">
+   <button type="button" class="btnd capchip off" id="capChip" title="Capturar os seus próprios preços com o Albion Data Client"><span class="cdot"></span>Meus preços</button>
    <button type="button" class="btnd bagchip" id="bagChip" hidden></button>
    <select class="selp" id="server" aria-label="Servidor"></select>
   </div>
@@ -327,6 +346,7 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
    <li><b>Vende por dia</b> é a média dos últimos 7 dias no lugar onde você vai vender. Itens com pouca venda podem demorar dias para sair: use o filtro "Vende ao menos".</li>
    <li><b>Minha Bolsa</b>: aperte <b>Comprei</b> num item, diga a quantidade e quanto pagou, e veja o lucro de tudo. Fica salva neste navegador e os preços se atualizam ao abrir a página.</li>
    <li>Os preços vêm do Albion Online Data Project, enviados por jogadores com o Albion Data Client. Podem estar atrasados: confira no jogo antes de comprar.</li>
+   <li><b>Meus preços</b> (botão lá em cima): capture os mercados que você abre no jogo, só para você. O site junta com o Albion Data Project e usa o preço mais novo; os seus aparecem marcados como <b class="mine">seu</b>.</li>
    <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga.</li>
   </ul></details>
   </div>
@@ -469,13 +489,14 @@ function drawOpts(){
 <div class="mh">Taxas</div><label><input type="checkbox" data-k="prem"${S.prem==='sim'?' checked':''}>Tenho Premium (imposto de 4% em vez de 8%)</label>
 <div class="mh">Preços</div><label>Ignorar com mais de <select data-k="age"><option value="0.5">30 min</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="4">4 horas</option><option value="8">8 horas</option><option value="24">24 horas</option></select></label>
 ${city?'':`<label><input type="checkbox" data-k="hq"${S.hq?' checked':''}>Aceitar qualidade melhor que a pedida</label><small>Às vezes o "Bom" sai mais barato que o "Normal". Confira no jogo.</small>`}
+<label><input type="checkbox" data-k="onlyMine"${S.onlyMine?' checked':''}>Só itens com preço capturado por mim</label><small>Mostra só o que você abriu no mercado com Meus preços.</small>
 <div class="mh">Nomes dos itens</div>${r('lang','pt','Português')}${r('lang','en','English')}
 <div class="mrow"><span></span><button type="button" class="lnk" data-close="1">Fechar</button></div></div>`;
   el.querySelector('select[data-k=age]').value=S.age;el.open=open;
 }
 drawOpts();
 $('#dd-opts').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
-  if(k==='prem')S.prem=e.target.checked?'sim':'nao';else if(k==='hq')S.hq=e.target.checked;else S[k]=e.target.value;
+  if(k==='prem')S.prem=e.target.checked?'sim':'nao';else if(k==='hq')S.hq=e.target.checked;else if(k==='onlyMine')S.onlyMine=e.target.checked;else S[k]=e.target.value;
   save();if(k==='lang'){render();renderBag()}else{compute();bagCalc()}});
 $('#dd-opts').addEventListener('click',e=>{if(e.target.closest('[data-close]'))$('#dd-opts').open=false});
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('details.dd[open]'))if(!d.contains(e.target))d.open=false});
@@ -562,7 +583,7 @@ async function scan(){
         for(const r of arr)city.set(r.item_id+'|'+r.quality+'|'+r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})},'Lendo os preços das cidades');
       RAW={bm,city,cities:[...S.cities],server:S.server,at:Date.now(),n:ids.length};
     }
-    OPEN.clear();LIMIT=120;compute();bagCalc();
+    overlayAll();OPEN.clear();LIMIT=120;compute();bagCalc();
     const top=ROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,view==='city'?400:3000);
     await loadVolume(host,top,'Vendo quanto cada item vende por dia');
     compute();bagCalc();
@@ -632,7 +653,7 @@ const oldest=r=>Math.min(r.best.d,r.best.sd);
 const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.best.sp,vol:r=>vol(r)?.v??null,pot:r=>vol(r)?r.best.profit*vol(r).v:null,age:oldest,name:r=>nameOf(r),city:r=>r.best.c};
 function filtered(){
   const q=S.q.trim().toLowerCase(),minP=+S.minProfit||0,minR=(+S.minRoi||0)/100,maxC=+S.maxCost||0,mv=+S.minVol||0;
-  const f=ROWS.filter(r=>r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!mv||(vol(r)?.v??-1)>=mv)&&(!q||nameOf(r).toLowerCase().includes(q)||(r.it.en||'').toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
+  const f=ROWS.filter(r=>(!S.onlyMine||mineAt(r.best.c,r.id,r.best.q,r.best.d)||mineAt(r.best.dest,r.id,r.q,r.best.sd))&&r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!mv||(vol(r)?.v??-1)>=mv)&&(!q||nameOf(r).toLowerCase().includes(q)||(r.it.en||'').toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
   const g=KEYS[S.sort]||KEYS.profit,d=S.dir||-1;
   return f.sort((a,b)=>{const x=g(a),y=g(b);if(x==null||y==null)return (x==null)-(y==null);return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*d});
 }
@@ -645,8 +666,8 @@ function rowHTML(r){
   const sellNote=so?`<small>com pedido de venda${!city&&c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''}</small>`:'';
   let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
 <div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}" title="Copiar o nome do item para colar na busca do jogo">Copiar</button></div></div></div></div>
-<div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></div>
-<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}</small>${sellNote}${avgLine}</div>
+<div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${mineTag(c.c,r.id,c.q,c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></div>
+<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}${mineTag(c.dest,r.id,r.q,c.sd)}</small>${sellNote}${avgLine}</div>
 <div><span class="lab">Lucro (cada)</span><span class="gain${c.profit<0?' neg':''}">${c.profit>=0?'+':''}${fmt(c.profit)}</span><small>${pct(c.roi)} sobre o custo</small></div>
 <div><span class="lab">Vende por dia</span><b style="font-size:17px">${v?num1(v.v):'…'}</b>${v&&v.v>0&&c.profit>0?`<small>até +${short(c.profit*v.v)}/dia</small>`:''}</div>
 <div><span class="lab">Atualizado</span><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></div></div>`;
@@ -826,7 +847,7 @@ async function refreshBag(){
     const host=HOSTS[S.server],ids=[...new Set(BAG.map(b=>b.id))],qs=[...new Set(BAG.map(b=>b.q))].sort();
     for(const u of batches(ids,`${host}/api/v2/stats/prices/`,`.json?locations=${LOCS.map(encodeURIComponent).join(',')}&qualities=${qs.join(',')}`)){
       for(const r of await getJSON(u))if(r.buy_price_max>0||r.sell_price_min>0)BPX.set(vkey(r.city,r.item_id,r.quality),{p:r.buy_price_max,d:ts(r.buy_price_max_date),s:r.sell_price_min,sd:ts(r.sell_price_min_date)})}
-    bagCalc();btn.textContent='Atualizar preços';
+    overlayAll();bagCalc();btn.textContent='Atualizar preços';
   }catch(e){btn.textContent='Falhou, tentar de novo'}finally{btn.disabled=false}
 }
 $('#bagRefresh').addEventListener('click',refreshBag);
@@ -905,6 +926,7 @@ async function fetchPX(ids,locs,label,o){
   if(PXSRV!==S.server){PX.clear();PXSRV=S.server}
   await pool(batches([...new Set(ids)],`${HOSTS[S.server]}/api/v2/stats/prices/`,`.json?locations=${locs.map(encodeURIComponent).join(',')}&qualities=1`),3,arr=>{
     for(const r of arr){if(r.sell_price_min>0||r.buy_price_max>0)PX.set(pxk(r.city,r.item_id),{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})}},label,o);
+  overlayAll();
 }
 
 /* motor de cálculo */
@@ -1056,14 +1078,14 @@ function cRowHTML(r){
 <div class="c-item"><div class="it">${icon(rc.id,1,58)}<div><b>${esc(idName(rc.id))}</b><small>${teTxt(rc.id)}${rc.amt>1?` · sai ${rc.amt} por vez`:''}</small><div class="acts"><button type="button" class="btnd sm cp" data-copy="${esc(idName(rc.id))}" title="Copiar o nome para colar no jogo">Copiar</button></div></div></div></div>
 <div><span class="lab">Fabricar em</span>${locTag(b.c)}${b.c===rc.home?'<span class="tag">bônus</span>':''}<small>volta ${pct(b.rr)} do material</small></div>
 <div><span class="lab">Custo cada</span>${money(b.cost)}<small>material + taxa</small></div>
-<div><span class="lab">Vender em</span>${locTag(s.loc)}<div>${money(s.p)}</div><small>${ago(s.d)}${s.ord?' · pedido de venda':''}</small></div>
+<div><span class="lab">Vender em</span>${locTag(s.loc)}<div>${money(s.p)}</div><small>${ago(s.d)}${mineTag(s.loc,rc.id,1,s.d)}${s.ord?' · pedido de venda':''}</small></div>
 <div><span class="lab">Lucro cada</span><span class="gain${b.profit<0?' neg':''}">${sg(b.profit)}</span><small>${b.roi!=null?pct(b.roi):''}${CS.focus&&r.spf!=null?` · ${num1(r.spf)} prata/foco`:''}</small></div>
 <div><span class="lab">Vende por dia</span><b style="font-size:17px">${v?num1(v.v):'…'}</b>${v&&v.v>0&&b.profit>0?`<small>até +${short(b.profit*v.v)}/dia</small>`:''}</div></div>`;
   return open?h+cDetHTML(r):h}
 function cDetHTML(r){
   const rc=r.rc,b=r.best,s=b.sell,v=cvol(r),tx=S.prem==='sim'?4:8,x=ctx(false);
   const parts=['18% da cidade'];if(b.c===rc.home)parts.push(`${rc.spec}% de especialidade`);if(+CS.daily)parts.push(`${CS.daily}% do bônus do dia`);if(CS.focus)parts.push('59% do foco');
-  const lines=b.lines.map(l=>`<tr><td><span class="mi">${icon(l.id,1,32)}${esc(idName(l.id))}</span></td><td class="n">${fmt(l.n)}</td><td>${!l.b?'—':l.b.own?'<i>seu refino</i>':locTag(l.b.loc)}</td><td class="n">${l.b?fmt(l.b.p)+(l.b.ord?' <small style="display:inline">ordem</small>':''):'sem preço'}</td><td>${l.ret?'volta '+pct(b.rr):'<span style="color:var(--fee)">não volta</span>'}</td><td class="n">${l.b?fmt(l.eff):'—'}</td><td>${l.b&&!l.b.own?ago(l.b.d):''}</td></tr>`).join('');
+  const lines=b.lines.map(l=>`<tr><td><span class="mi">${icon(l.id,1,32)}${esc(idName(l.id))}</span></td><td class="n">${fmt(l.n)}</td><td>${!l.b?'—':l.b.own?'<i>seu refino</i>':locTag(l.b.loc)}</td><td class="n">${l.b?fmt(l.b.p)+(l.b.ord?' <small style="display:inline">ordem</small>':''):'sem preço'}</td><td>${l.ret?'volta '+pct(b.rr):'<span style="color:var(--fee)">não volta</span>'}</td><td class="n">${l.b?fmt(l.eff):'—'}</td><td>${l.b&&!l.b.own?ago(l.b.d)+mineTag(l.b.loc,l.id,1,l.b.d):''}</td></tr>`).join('');
   const own=b.lines.find(l=>l.b&&l.b.own),mk=own?(CS.buyAt==='here'?buyAtLoc(own.id,b.c,x):buyMin(own.id,x)):null;
   const risky=[b.c,s.loc,...b.lines.map(l=>l.b&&!l.b.own?l.b.loc:'')].filter(c=>RISKY.includes(c));
   const fp=r.fc>0&&r.alt.profit!=null?(CS.focus?`<p><b>Foco:</b> custa ~${fmt(r.fc)} por fabricação${+CS.fred?' (com o seu desconto)':' (sem desconto de especialização; no jogo costuma ser menos)'}. Sem foco o lucro seria ${sg(r.alt.profit)} cada, então cada ponto de foco rende <b>${num1(r.spf)} de prata</b>.</p>`:`<p><b>Com foco</b> (~${fmt(r.fc)} por fabricação, sem desconto de especialização) o retorno iria para ${pct(r.alt.rr)} e o lucro para ${sg(r.alt.profit)} cada: <b>${num1(r.spf)} de prata por ponto de foco</b>.</p>`):'';
@@ -1197,7 +1219,7 @@ function itemDetHTML(id){
   const R=CN.map(c=>({c,o:PX.get(pxk(c,id)),v:VOL.get(vkey(c,id,1))}));
   const sells=R.filter(r=>r.o&&r.o.s>0&&fr(r.o.sd)),buys=R.filter(r=>r.o&&r.o.b>0&&fr(r.o.bd));
   const lo=sells.reduce((a,r)=>!a||r.o.s<a.o.s?r:a,null),hi=buys.reduce((a,r)=>!a||r.o.b>a.o.b?r:a,null);
-  const tb=R.map(r=>`<tr><td>${locTag(r.c)}</td><td class="n${lo&&r===lo?' lo':''}">${r.o&&r.o.s>0?fmt(r.o.s):'—'}</td><td>${r.o&&r.o.s>0?ago(r.o.sd):''}</td><td class="n${hi&&r===hi?' hi':''}">${r.o&&r.o.b>0?fmt(r.o.b):'—'}</td><td>${r.o&&r.o.b>0?ago(r.o.bd):''}</td><td class="n">${r.v?num1(r.v.v):'…'}</td><td class="n">${r.v&&r.v.a?fmt(r.v.a):'—'}</td></tr>`).join('');
+  const tb=R.map(r=>`<tr><td>${locTag(r.c)}</td><td class="n${lo&&r===lo?' lo':''}">${r.o&&r.o.s>0?fmt(r.o.s):'—'}</td><td>${r.o&&r.o.s>0?ago(r.o.sd)+mineTag(r.c,id,1,r.o.sd):''}</td><td class="n${hi&&r===hi?' hi':''}">${r.o&&r.o.b>0?fmt(r.o.b):'—'}</td><td>${r.o&&r.o.b>0?ago(r.o.bd)+mineTag(r.c,id,1,r.o.bd):''}</td><td class="n">${r.v?num1(r.v.v):'…'}</td><td class="n">${r.v&&r.v.a?fmt(r.v.a):'—'}</td></tr>`).join('');
   const box=[];
   let fb=null;for(const a of sells)for(const b of buys){if(a.c===b.c)continue;const p=b.o.b*(1-tax)-a.o.s;if(!fb||p>fb.p)fb={a,b,p}}
   box.push(fb&&fb.p>0?`<b>Flip:</b> compre em ${locTag(fb.a.c)} por ${fmt(fb.a.o.s)} e venda na hora em ${locTag(fb.b.c)} por ${fmt(fb.b.o.b)}: <b class="g">${sg(fb.p)}</b> cada (${pct(fb.p/fb.a.o.s)}), já sem o imposto.`:'<b>Flip:</b> nenhuma diferença entre cidades dando lucro agora, vendendo na hora.');
@@ -1242,7 +1264,110 @@ function showTab(){const t=S.tab;syncTabs();
   if(t==='craft')craftEnter();else if(t==='items')itemsEnter()}
 srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();if(S.tab!=='flip')showTab()});
 
-labels();compute();renderBag();refreshBag();showTab();
+/* ======================= Meus preços (captura própria) ======================= */
+const MLOC={'0007':'Thetford','0000':'Thetford','1002':'Lymhurst','1000':'Lymhurst','2004':'Bridgewatch','2000':'Bridgewatch','3008':'Martlock','3004':'Martlock',
+  '4002':'Fort Sterling','4000':'Fort Sterling','3005':'Caerleon','5003':'Brecilien','5000':'Brecilien','5001':'Brecilien','3003':BM,'3013-Auction2':BM};
+const MKEY='bmflip.mine.v1';
+const MINE=new Map();let CAPLOG=[],capUnk=new Set(),capLast=0;
+try{const j=JSON.parse(localStorage.getItem(MKEY)||'null');if(j&&Array.isArray(j.e)){const cut=Date.now()-7*864e5;
+  for(const [k,s,sd,b,bd,srv] of j.e)if(Math.max(sd,bd)>cut)MINE.set(k,{s,sd,b,bd,srv});capLast=j.last||0}}catch(e){}
+let mSaveT=null;
+function saveMine(){clearTimeout(mSaveT);mSaveT=setTimeout(()=>{
+  let e=[...MINE].map(([k,m])=>[k,m.s,m.sd,m.b,m.bd,m.srv]);
+  if(e.length>20000){e.sort((a,b)=>Math.max(b[2],b[4])-Math.max(a[2],a[4]));e=e.slice(0,20000)}
+  try{localStorage.setItem(MKEY,JSON.stringify({last:capLast,e}))}catch(x){}},1200)}
+const upd=(o,m)=>{o=o?{...o}:{s:0,sd:0,b:0,bd:0};if(m.sd&&m.s>0&&m.sd>=(o.sd||0)){o.s=m.s;o.sd=m.sd}if(m.bd&&m.b>0&&m.bd>=(o.bd||0)){o.b=m.b;o.bd=m.bd}return o};
+function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.lastIndexOf('|'),loc=k.slice(0,i),id=k.slice(i+1,j),q=+k.slice(j+1);
+  if(q===1&&PXSRV===S.server)PX.set(pxk(loc,id),upd(PX.get(pxk(loc,id)),m));
+  {const v=vkey(loc,id,q),o=BPX.get(v),n=upd(o&&{s:o.s,sd:o.sd,b:o.p,bd:o.d},m);BPX.set(v,{p:n.b,d:n.bd,s:n.s,sd:n.sd})}
+  if(RAW&&RAW.server===S.server){
+    if(loc===BM){const o=RAW.bm.get(id+'|'+q);if(m.bd&&m.b>0&&(!o||m.bd>=o.d))RAW.bm.set(id+'|'+q,{p:m.b,d:m.bd})}
+    else{const kk=id+'|'+q+'|'+loc;RAW.city.set(kk,upd(RAW.city.get(kk),m))}}
+  if(RAWC&&RAWC.server===S.server&&loc!==BM&&RAWC.cities.includes(loc)){const kk=id+'|'+q;let l=RAWC.g.get(kk);if(!l)RAWC.g.set(kk,l=[]);
+    const x=l.findIndex(z=>z[0]===loc),n=upd(x>=0?l[x][1]:null,m);if(x>=0)l[x]=[loc,n];else l.push([loc,n])}}
+function overlayAll(){for(const [k,m] of MINE)applyMine(k,m)}
+const mineAt=(loc,id,q,t)=>{if(!t)return false;const m=MINE.get(loc+'|'+id+'|'+q);return !!m&&m.srv===S.server&&(m.sd===t||m.bd===t)};
+const mineTag=(loc,id,q,t)=>mineAt(loc,id,q,t)?' · <b class="mine">seu</b>':'';
+const normId=o=>{let id=String(o.ItemTypeId||'');const e=+o.EnchantmentLevel||0;if(e&&!/@\d$/.test(id))id+='@'+e;return id};
+
+let capQ=new Set(),capT=null,capRT=null;
+function onCapture(data){const orders=data&&data.Orders;if(!Array.isArray(orders)||!orders.length)return;
+  const now=Date.now(),grp=new Map();
+  for(const o of orders){const lid=String(o.LocationId??''),loc=MLOC[lid];if(!loc){if(lid)capUnk.add(lid);continue}
+    const id=normId(o),q=+o.QualityLevel||1,p=Math.round((+o.UnitPriceSilver||0)/10000);if(!id||!(p>0))continue;
+    const k=loc+'|'+id+'|'+q;let g=grp.get(k);if(!g)grp.set(k,g={s:0,b:0,n:0});g.n++;
+    if(o.AuctionType==='offer'){if(!g.s||p<g.s)g.s=p}else if(o.AuctionType==='request'){if(p>g.b)g.b=p}}
+  if(!grp.size){drawCap();return}
+  for(const [k,g] of grp){const m=MINE.get(k)||{s:0,sd:0,b:0,bd:0};if(g.s){m.s=g.s;m.sd=now}if(g.b){m.b=g.b;m.bd=now}m.srv=S.server;MINE.set(k,m);applyMine(k,m);
+    const [loc,id,q]=k.split('|');CAPLOG.unshift({t:now,loc,id,q:+q,s:g.s,b:g.b});capQ.add(id)}
+  CAPLOG=CAPLOG.slice(0,40);capLast=now;saveMine();
+  clearTimeout(capT);capT=setTimeout(capFetch,2500);
+  clearTimeout(capRT);capRT=setTimeout(capRefresh,700);drawCap()}
+function capRefresh(){if(S.tab==='flip'){if(!busy)compute()}else if(S.tab==='craft'){if(!cBusy)craftCompute()}else if(S.tab==='items'){renderGrid();if(IS.sel&&$('#iDet .idet'))$('#iDet').innerHTML=itemDetHTML(IS.sel)}bagCalc()}
+async function capFetch(){if(busy){capT=setTimeout(capFetch,3000);return}const ids=[...capQ];capQ.clear();if(!ids.length)return;
+  const srvNow=S.server;
+  try{
+    if(!RAW||RAW.server!==srvNow)RAW={bm:new Map(),city:new Map(),cities:[...S.cities],server:srvNow,at:Date.now(),n:0};
+    if(!RAWC||RAWC.server!==srvNow)RAWC={g:new Map(),cities:[...S.cities],server:srvNow,at:Date.now(),n:0};
+    for(const u of batches(ids,`${HOSTS[srvNow]}/api/v2/stats/prices/`,`.json?locations=${LOCS.map(encodeURIComponent).join(',')}&qualities=1,2,3,4,5`)){
+      for(const r of await getJSON(u,0,null)){if(!(r.sell_price_min>0||r.buy_price_max>0))continue;
+        const rec={s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)};
+        if(r.city===BM){const o=RAW.bm.get(r.item_id+'|'+r.quality);if(r.buy_price_max>0&&(!o||rec.bd>o.d))RAW.bm.set(r.item_id+'|'+r.quality,{p:rec.b,d:rec.bd})}
+        else{const k3=r.item_id+'|'+r.quality+'|'+r.city;RAW.city.set(k3,upd(RAW.city.get(k3),rec));
+          if(RAWC.cities.includes(r.city)){const kk=r.item_id+'|'+r.quality;let l=RAWC.g.get(kk);if(!l)RAWC.g.set(kk,l=[]);const x=l.findIndex(z=>z[0]===r.city),n=upd(x>=0?l[x][1]:null,rec);if(x>=0)l[x]=[r.city,n];else l.push([r.city,n])}}
+        if(r.quality===1&&PXSRV===srvNow){const pk=pxk(r.city,r.item_id);PX.set(pk,upd(PX.get(pk),rec))}}}
+    overlayAll();capRefresh();
+  }catch(e){}}
+
+/* conexão com o Albion Data Client deste PC */
+let WS=null,wsState='off',wsTimer=null,wsTry=0;
+function capConnect(){S.capOn=true;save();if(WS)return;clearTimeout(wsTimer);wsState='try';drawCap();
+  let ws;try{ws=new WebSocket('ws://localhost:8099/ws')}catch(e){wsState='err';capRetry();drawCap();return}
+  WS=ws;
+  ws.onopen=()=>{wsState='on';wsTry=0;drawCap()};
+  ws.onmessage=e=>{for(const line of String(e.data).split('\n')){if(!line.trim())continue;let msg;try{msg=JSON.parse(line)}catch(x){continue}
+    if(msg&&msg.topic==='marketorders.ingest')onCapture(msg.data)}};
+  ws.onclose=()=>{WS=null;if(S.capOn){wsState='err';capRetry()}else wsState='off';drawCap()};
+  ws.onerror=()=>{}}
+function capRetry(){clearTimeout(wsTimer);if(!S.capOn)return;wsTimer=setTimeout(capConnect,Math.min(20000,2500*(++wsTry)))}
+function capOff(){S.capOn=false;save();wsState='off';clearTimeout(wsTimer);if(WS){const w=WS;WS=null;w.close()}drawCap()}
+function capItem(e){const id=e.id,q=e.q;const it=BYB[parseId(id).b];return esc(idName(id))+` <small style="display:inline">${teTxt(id)}${it&&!it.res?' · '+QN[q]:''}</small>`}
+function drawCap(){
+  const chip=$('#capChip'),n=[...MINE.values()].filter(m=>m.srv===S.server).length;
+  const st=wsState==='on'?['on','Conectado ao Albion Data Client deste PC. Abra o mercado no jogo e os preços chegam aqui.']:wsState==='try'?['try','Procurando o Albion Data Client neste PC…']:wsState==='err'?['err','Não achei o Albion Data Client neste PC. Confira os passos abaixo; o site tenta de novo sozinho.']:['off','Desligado.'];
+  chip.className='btnd capchip '+st[0];chip.innerHTML=`<span class="cdot"></span>Meus preços${n?` <b>${fmt(n)}</b>`:''}`;
+  const body=$('#capBody');if(!body||!$('#capDlg').open)return;
+  const host=location.hostname||'albion-flipper-t338.onrender.com';
+  const cfg=`EnableWebsockets: true\nAllowedWebsocketHosts:\n  - ${host}`;
+  const tgt=`"C:\\Program Files\\Albion Data Client\\albiondata-client.exe" -d`;
+  body.innerHTML=`<div class="capst ${st[0]}"><span class="cdot"></span><span>${st[1]}</span></div>
+<div class="acts">${wsState==='off'?'<button type="button" class="btn sm" data-cap="on">Conectar</button>':'<button type="button" class="btnd sm" data-cap="off">Desligar</button>'}
+<button type="button" class="btnd sm" data-cap="clear"${n?'':' disabled'}>Apagar meus preços</button></div>
+<p class="tip">${n?`<b>${fmt(n)}</b> preços seus guardados neste navegador${capLast?`, o último ${ago(capLast)}`:''}. Eles valem por 7 dias e entram em todas as abas: quando o seu preço é mais novo que o do Albion Data Project, o site usa o seu e marca com <b class="mine">seu</b>.`:'Nenhum preço seu ainda.'}${capUnk.size?` <br>Locais que o site não reconheceu: ${[...capUnk].map(esc).join(', ')}.`:''}</p>
+${CAPLOG.length?`<div class="det"><div class="sc"><table><thead><tr><th>Quando</th><th>Mercado</th><th>Item</th><th class="n">Vendendo por</th><th class="n">Comprando por</th></tr></thead><tbody>${CAPLOG.slice(0,15).map(e=>`<tr><td>${ago(e.t)}</td><td>${locTag(e.loc)}</td><td>${capItem(e)}</td><td class="n">${e.s?fmt(e.s):'—'}</td><td class="n">${e.b?fmt(e.b):'—'}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+<h3 class="h3">Como ligar (Windows, uma vez só)</h3>
+<ol class="steps">
+<li>Feche o Albion Data Client se ele estiver aberto. Se ele abre sozinho com o Windows, desative em <b>Agendador de Tarefas → Albion Data Client</b>, para ele não tentar mandar nada pra fora.</li>
+<li>Crie a pasta <code>C:\\AlbionPrivado</code>. Dentro dela, crie no Bloco de Notas um arquivo chamado <code>config.yaml</code> com isto (em "Salvar como", escolha <b>Todos os arquivos</b> para não virar .txt):
+<pre id="capCfg">${esc(cfg)}</pre><button type="button" class="btnd sm cp" data-copy="${esc(cfg)}">Copiar</button></li>
+<li>Crie um atalho na área de trabalho (botão direito → Novo → Atalho) com este destino:
+<pre>${esc(tgt)}</pre><button type="button" class="btnd sm cp" data-copy="${esc(tgt)}">Copiar</button>
+Depois, nas propriedades do atalho, ponha <b>Iniciar em:</b> <code>C:\\AlbionPrivado</code>. O <b>-d</b> desliga todo envio: nada sai do seu PC.</li>
+<li>Abra o atalho e depois o jogo. Se o Windows perguntar sobre o firewall, pode bloquear: a conversa com o site é só dentro do seu PC.</li>
+<li>Abra este site <b>no mesmo PC</b> e aperte <b>Conectar</b>. Se o navegador pedir para acessar dispositivos da rede local, aceite.</li>
+<li>No jogo, abra o mercado e procure os itens. Cada página que você abre aparece aqui na hora, e as abas já recalculam o lucro juntando com o Albion Data Project.</li>
+</ol>
+<p class="tip">Os preços ficam só neste navegador, neste PC. No celular eles não aparecem.</p>`}
+$('#capChip').addEventListener('click',()=>{const d=$('#capDlg');if(d.open)return;d.showModal();drawCap()});
+$('#capDlg').addEventListener('click',e=>{const d=$('#capDlg');
+  if(e.target===d||e.target.closest('[data-cclose]')){d.close();return}
+  const cp=e.target.closest('.cp');if(cp)return copyBtn(cp);
+  const b=e.target.closest('[data-cap]');if(!b)return;const a=b.dataset.cap;
+  if(a==='on'){wsTry=0;capConnect()}else if(a==='off')capOff();
+  else if(a==='clear'){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Apagar mesmo? Clique de novo';return}MINE.clear();CAPLOG=[];capLast=0;try{localStorage.removeItem(MKEY)}catch(x){}drawCap()}});
+setInterval(()=>{if($('#capDlg').open)drawCap()},30000);
+
+overlayAll();labels();compute();renderBag();refreshBag();showTab();drawCap();if(S.capOn)capConnect();
 }
 </script>
 </body>
