@@ -97,8 +97,8 @@ details li{margin:6px 0;max-width:80ch}
 .bl small{white-space:normal;overflow-wrap:anywhere}
 .bl2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start}
 .bl2 label{flex:1 1 190px;max-width:300px}.bl2 .out{flex:1 1 170px}
-.bl .rm{min-height:40px}
-@container (max-width:900px){.bl{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.bl .it{grid-column:1/-1}.bl .rm{grid-column:1/-1;justify-self:start}.bl .out b{line-height:1.4}}
+.bl .rm{min-height:40px;margin-left:auto;align-self:flex-end}
+@container (max-width:900px){.bl{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.bl .it{grid-column:1/-1}.bl .out b{line-height:1.4}}
 @media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best{grid-column:1/-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
 @media(max-width:720px){header .sub{display:none}}
@@ -419,12 +419,12 @@ function renderBag(){
 <div class="out">Você recebe (cada)<b class="o-bm">—</b><small class="o-age"></small></div>
 <div class="out">Retorno<b class="o-ret">—</b><small class="o-unit"></small></div>
 <div class="out">Lucro<b class="o-pro">—</b><small class="o-roi"></small></div>
-<button type="button" class="ghost rm">Remover</button>
 <div class="bl2">
 <label>Comprei por<select class="bbuy"><option value="direct"${b.buy!=='order'?' selected':''}>Compra direta</option><option value="order"${b.buy==='order'?' selected':''}>Ordem de compra (+2,5%)</option></select></label>
 <label>Vou vender por<select class="bsell"><option value="direct"${b.sell!=='order'?' selected':''}>Venda direta para a ordem do BM</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select></label>
 <label class="sp"${b.sell==='order'?'':' hidden'}>Preço do seu pedido<input class="sprice" inputmode="decimal" value="${b.sellPrice?fmt(b.sellPrice):''}" placeholder="ex.: 1.293.993"><small class="echo"></small></label>
 <div class="out">Para não ter prejuízo<b class="o-min">—</b><small class="o-min2"></small></div>
+<button type="button" class="ghost rm">Remover</button>
 </div></div>`}).join('');
   bagCalc();
 }
