@@ -179,6 +179,73 @@ small{display:block;font-size:14.5px;color:var(--mute);line-height:1.3}
 details.help{margin-top:22px;padding:12px 16px;border-radius:8px;background:rgba(255,250,235,.4);border:1px solid rgba(150,110,70,.4)}
 details.help summary{font-weight:700;font-size:17px;cursor:pointer;min-height:30px}
 details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
+.ts{display:none}
+.fbar[hidden]{display:none!important}
+.tools input[type=checkbox]{width:20px;height:20px;min-height:20px;padding:0;accent-color:#8a1c12;box-shadow:none}
+.tools input[type=search]{width:13em}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.seg button{font:700 16px Alegreya,serif;color:#f1e5cd;background:linear-gradient(#6a5a4c,#463a30);border:1px solid #2c231c;border-radius:999px;padding:6px 18px;min-height:40px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.3)}
+.seg button[aria-selected=true]{color:#fff8cf;background:linear-gradient(#7d8e31,#5c6b20);border-color:#2f3a0c}
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.chips .cl{font-weight:600;margin-right:4px}
+.chips button{font:700 15px Alegreya,serif;min-width:38px;min-height:36px;padding:2px 9px;border-radius:6px;border:1px solid #b08d63;background:#f7ecd6;color:var(--ink2);cursor:pointer;font-variant-numeric:lining-nums}
+.chips button[aria-pressed=true]{background:linear-gradient(#a33626,#7a1a12);border-color:#4a0e08;color:#ffe9b8}
+.cset{flex-direction:column;align-items:stretch;gap:10px}
+.cs-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.cset label{white-space:normal;flex-wrap:wrap}
+.cset .go{margin-left:auto}
+.copt>summary{cursor:pointer;font-size:16px;color:var(--ink2);min-height:30px;line-height:1.4}
+.copt>summary b{color:var(--ink)}
+.copt[open]>summary{margin-bottom:10px}
+.copti{display:flex;flex-direction:column;gap:10px}
+.rr{margin:-2px 2px 12px;font-size:15.5px;color:var(--ink2)}
+.clist{--cols:minmax(0,2.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.05fr) minmax(0,.9fr)}
+.mi{display:inline-flex;align-items:center;gap:6px;white-space:normal}
+.mi img{width:32px;height:32px;flex:none}
+.det tr.hl td{background:rgba(110,125,44,.2)}
+.det td.lo{color:var(--green);font-weight:800}
+.det td.hi{color:#8a5a00;font-weight:800;background:rgba(232,180,80,.22)}
+.bl{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed rgba(110,75,40,.35)}
+.bl b{display:block}
+.bpct{flex:none;min-width:56px;text-align:center;font:800 15.5px/1.6 Alegreya,serif;color:#fff8cf;background:linear-gradient(#7d8e31,#5c6b20);border-radius:999px;padding:0 8px}
+.bpct.off{background:#8a7a68}
+.cards3{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cards3 .bc{margin:0}
+.h3{font:700 21px Alegreya,serif;margin:20px 0 8px;color:#36220f}
+.bul{margin:12px 0 0;padding-left:22px}.bul li{margin:6px 0;max-width:85ch;color:var(--ink2)}
+.iwrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
+.icats{display:flex;flex-direction:column;gap:5px;position:sticky;top:12px}
+.icats button{font:700 16px Alegreya,serif;text-align:left;color:#f1e5cd;background:linear-gradient(#6a5a4c,#463a30);border:1px solid #2c231c;border-radius:8px;padding:8px 14px;min-height:42px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.icats button[aria-selected=true]{color:var(--ink);background:linear-gradient(#f6e7c8,#e4cb9f);border-color:#a98457}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cgrid .empty{grid-column:1/-1}
+.icard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 8px;border-radius:8px;font:inherit;color:inherit;cursor:pointer;
+ background:radial-gradient(ellipse at 50% 30%,#f3e4c6,#e8d1a8);border:1px solid #a98457;box-shadow:0 2px 0 rgba(90,55,20,.25)}
+.icard:hover{background:radial-gradient(ellipse at 50% 30%,#f8ecd4,#eed9b4)}
+.icard.on{box-shadow:0 0 0 3px #7d8e31,0 2px 0 rgba(90,55,20,.25)}
+.icard img{width:64px;height:64px;filter:drop-shadow(0 2px 2px rgba(60,30,10,.35))}
+.icard .in{font-weight:700;font-size:15.5px;line-height:1.2;color:#36220f}
+.icard small{font-size:13.5px}
+.icard .ip{margin-top:3px}
+.idet{margin:0 0 16px;padding:14px 16px;border-radius:9px;background:rgba(255,250,236,.6);border:1px solid rgba(150,110,70,.45)}
+.idh{display:flex;gap:14px;align-items:center}
+.idh img{width:84px;height:84px;flex:none}
+.idh h2{margin:0;font:700 23px/1.15 Alegreya,serif;color:#36220f}
+.idh .x{align-self:flex-start}
+.ins{margin:12px 0;display:grid;gap:8px}
+.ins .box{padding:9px 13px;border-radius:7px;background:rgba(95,110,32,.11);border:1px solid rgba(95,110,32,.35);font-size:16px}
+.ins .box .sc{overflow-x:auto;margin-top:6px}
+.ins .box table{border-collapse:separate;border-spacing:0 2px;font-size:15px;font-variant-numeric:lining-nums tabular-nums}
+.ins .box th{font:600 13.5px Alegreya,serif;color:#f1e5cd;background:#56483c;padding:4px 10px;text-align:left;white-space:nowrap}
+.ins .box td{padding:4px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.ins .box .n{text-align:right}.ins .box td.hi{color:var(--green);font-weight:800}
+.ins small{display:inline}
+.g{color:var(--green)}.r{color:var(--fee)}
+.uses{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle}
+.idet .det{margin:0}
+@media(max-width:860px){.iwrap{grid-template-columns:minmax(0,1fr)}.icats{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.icats button{white-space:nowrap;flex:none}}
+@media(max-width:720px){.tl{display:none}.ts{display:inline}.tab{gap:5px;padding:8px 6px}.cset .go{margin-left:0;flex:1 1 100%}.cgrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+@media(max-width:440px){.tab svg{display:none}}
 @media(max-width:1200px){.content.hasbag{grid-template-columns:minmax(0,1fr)}.bag{position:static;max-height:none}}
 @media(max-width:720px){.top .sub{display:none}.go{margin-left:0;flex:1 1 100%}.srch{max-width:none;flex-basis:100%}.tab{flex:1;justify-content:center;padding:8px 10px;font-size:15.5px}.intro{flex-direction:column}.menu{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:8px;max-width:none;max-height:70vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -188,13 +255,15 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="coin" viewBox="0 0 20 20"><ellipse cx="10" cy="15.5" rx="7.5" ry="3" fill="#7d858c"/><path d="M2.5 12v3.5h15V12z" fill="#8f979e"/><ellipse cx="10" cy="12" rx="7.5" ry="3" fill="#e4e8eb"/><ellipse cx="10" cy="12" rx="4.6" ry="1.7" fill="#bcc4ca"/><ellipse cx="9" cy="8" rx="6.3" ry="2.6" fill="#8f979e"/><path d="M2.7 5.2V8h12.6V5.2z" fill="#9ca4ab"/><ellipse cx="9" cy="5.2" rx="6.3" ry="2.6" fill="#f1f3f5"/><ellipse cx="9" cy="5.2" rx="3.8" ry="1.4" fill="#c7ced3"/></symbol>
  <symbol id="flag" viewBox="0 0 48 48"><rect x="9" y="5" width="3.2" height="40" rx="1.5" fill="#8c6f53"/><path d="M12 7h27l-6 9 6 9H12z" fill="#1b1520" stroke="#c9a25f" stroke-width="1.5"/><path d="M22 12c-1-2 5-2 4 0l-1 1c4 1 6 5 6 7 0 3-3 3-7 3s-7 0-7-3c0-2 2-6 6-7z" fill="#d8442f"/><circle cx="24" cy="19" r="1.6" fill="#1b1520"/></symbol>
+ <symbol id="anvil" viewBox="0 0 48 48"><path d="M5 15h31c0 5 5 7 9 7v4H34c-2 0-3 2-3 4v3h4v5H13v-5h4v-3c0-3-3-6-8-6H5z" fill="#8f979e" stroke="#20170f" stroke-width="2" stroke-linejoin="round"/><path d="M7 17h28" stroke="#e4e8eb" stroke-width="2"/><path d="M31 3l5 5M37 3l-6 6M39 9h-3M28 6h3" stroke="#e8b450" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="fish" viewBox="0 0 48 48"><path d="M4 24c7-10 20-12 30-5l9-7v24l-9-7C24 36 11 34 4 24z" fill="#4f86d9" stroke="#14202f" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.2" fill="#14202f"/><path d="M21 17c3 4 3 10 0 14M27 18c2 3 2 9 0 12" stroke="#b7d1f5" stroke-width="2" fill="none"/></symbol>
  <symbol id="cart" viewBox="0 0 48 48"><path d="M6 30h36l-4 9H10z" fill="#8a5a2b" stroke="#2a1a0c" stroke-width="2"/><path d="M10 30l3-12h22l3 12" fill="#c58b45" stroke="#2a1a0c" stroke-width="2"/><circle cx="15" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><circle cx="33" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><path d="M16 14h16M24 6v16M18 10l6-6 6 6" stroke="#e8b450" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 <div class="world">
 <div class="win">
  <div class="top">
   <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
-  <div><h1>Mercador de Flips</h1><p class="sub">Compre barato numa cidade, venda caro no Mercado Negro ou em outra cidade</p></div>
+  <div><h1>Mercador de Flips</h1><p class="sub">Flips, refino e fabricação com os preços do mercado do Albion</p></div>
   <div class="topr">
    <button type="button" class="btnd bagchip" id="bagChip" hidden></button>
    <select class="selp" id="server" aria-label="Servidor"></select>
@@ -210,13 +279,16 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
   <details class="dd" id="dd-opts"></details>
   <button type="button" class="btn go" id="go">Buscar</button>
  </div>
- <nav class="tabs" role="tablist" aria-label="Tipo de flip">
-  <button type="button" class="tab" role="tab" data-view="bm"><svg viewBox="0 0 48 48"><use href="#flag"/></svg>Mercado Negro</button>
-  <button type="button" class="tab" role="tab" data-view="city"><svg viewBox="0 0 48 48"><use href="#cart"/></svg>Entre Cidades</button>
+ <nav class="tabs" role="tablist" aria-label="Seções">
+  <button type="button" class="tab" role="tab" data-view="bm"><svg viewBox="0 0 48 48"><use href="#flag"/></svg><span class="tl">Mercado Negro</span><span class="ts">M. Negro</span></button>
+  <button type="button" class="tab" role="tab" data-view="city"><svg viewBox="0 0 48 48"><use href="#cart"/></svg><span class="tl">Entre Cidades</span><span class="ts">Cidades</span></button>
+  <button type="button" class="tab" role="tab" data-view="craft"><svg viewBox="0 0 48 48"><use href="#anvil"/></svg><span class="tl">Refino e Craft</span><span class="ts">Refino</span></button>
+  <button type="button" class="tab" role="tab" data-view="items"><svg viewBox="0 0 48 48"><use href="#fish"/></svg><span class="tl">Itens</span><span class="ts">Itens</span></button>
  </nav>
  <div class="parch">
   <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
   <div id="msg"></div>
+  <div id="flipView">
   <div class="content" id="content">
    <div>
     <section class="intro" id="intro">
@@ -257,6 +329,57 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
    <li>Os preços vêm do Albion Online Data Project, enviados por jogadores com o Albion Data Client. Podem estar atrasados: confira no jogo antes de comprar.</li>
    <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga.</li>
   </ul></details>
+  </div>
+  <section id="craftView" hidden>
+   <div class="seg" id="cModes" role="tablist" aria-label="O que fabricar"></div>
+   <div id="cBonus" hidden></div>
+   <div id="cMain">
+    <div class="tools cset" id="cSet"></div>
+    <div class="prog" id="cProg" hidden><div class="bar"><i></i></div><span></span></div>
+    <div id="cMsg"></div>
+    <section class="intro" id="cIntro"><div class="medal"><svg viewBox="0 0 48 48"><use href="#anvil"/></svg></div><div><h2 id="cIntroT"></h2><p id="cIntroP"></p></div></section>
+    <div id="cRes" hidden>
+     <div class="bestbar" id="cBest"></div>
+     <div class="stats" id="cStats"></div>
+     <div class="tools">
+      <label>Lucro mínimo <input type="number" id="cMinProfit" step="100" placeholder="qualquer" inputmode="numeric"></label>
+      <label>Vende ao menos <input type="number" class="short" id="cMinVol" min="0" step="1" inputmode="numeric"> por dia</label>
+      <label>Procurar <input type="search" id="cQ" placeholder="nome do item"></label>
+      <label>Ordenar por <select id="cSort"><option value="profit">Maior lucro</option><option value="roi">Maior %</option><option value="pot">Mais lucro por dia</option><option value="spf">Mais prata por foco</option><option value="vol">Mais vendido</option><option value="cost">Mais barato de fazer</option><option value="sellp">Maior preço de venda</option><option value="name">Nome</option><option value="city">Cidade</option></select><button type="button" class="dirb" id="cDir" aria-label="Inverter ordem">▼</button></label>
+     </div>
+     <div class="list clist">
+      <div class="lhead" id="cHead"><button type="button" data-s="name">Item</button><button type="button" data-s="city">Fabricar em</button><button type="button" data-s="cost">Custo cada</button><button type="button" data-s="sellp">Vender em</button><button type="button" data-s="profit">Lucro</button><button type="button" data-s="vol">Vende por dia</button></div>
+      <div id="cList"></div>
+      <div class="empty" id="cEmpty" hidden></div>
+      <button type="button" class="btnd more" id="cMore" hidden>Mostrar mais</button>
+     </div>
+    </div>
+    <details class="help"><summary>Como a conta funciona</summary><ul>
+     <li><b>Custo cada</b> = material × (1 − retorno) + taxa da estação, dividido pelo que sai por fabricação. Material que não volta (artefatos, pedaços raros de alquimia, Energia Avaloniana) entra inteiro.</li>
+     <li><b>Retorno</b> = bônus ÷ (100 + bônus). Bônus = 18% da cidade + especialidade (+40% refino, +15% fabricação) + bônus do dia + 59% com foco. Veja tudo em <b>Bônus das cidades</b>.</li>
+     <li><b>Prata por foco</b> = quanto o foco aumenta o lucro, dividido pelo foco gasto. O custo de foco mostrado é o do jogo sem especialização: coloque o seu desconto para chegar no número real.</li>
+     <li><b>Tier anterior</b>: o refino de grau 4 pede 1 refinado de grau 3, e assim por diante. Marcando a opção, a conta usa o seu próprio refino quando ele sai mais barato que comprar.</li>
+     <li><b>Onde der mais lucro</b> testa as 7 cidades e escolhe a melhor; quase sempre é a cidade com bônus. Abra um item para ver a conta em cada cidade.</li>
+     <li>Os preços vêm do Albion Online Data Project e podem estar atrasados. Confira no jogo antes de comprar muito material.</li>
+    </ul></details>
+   </div>
+  </section>
+  <section id="itemsView" hidden>
+   <div class="iwrap">
+    <nav class="icats" id="icats" role="tablist" aria-label="Categorias"></nav>
+    <div>
+     <div class="tools">
+      <label>Procurar <input type="search" id="iq" placeholder="nome do item"></label>
+      <span class="chips" id="iTiers"></span>
+      <span class="chips" id="iEnch"></span>
+     </div>
+     <div class="prog" id="iProg" hidden><div class="bar"><i></i></div><span></span></div>
+     <div id="iMsg"></div>
+     <div id="iDet"></div>
+     <div class="cgrid" id="igrid"></div>
+    </div>
+   </div>
+  </section>
  </div>
 </div>
 </div>
@@ -279,6 +402,8 @@ const catOf=b=>/^(MAIN|2H)_/.test(b)?'arma':/^OFF_/.test(b)?'off':/^HEAD_/.test(
 const ITEMS=ITEMS_RAW.split(';').map(s=>{const [b,en,pt]=s.split('|');return {b,en,pt,c:catOf(b)}});
 const BYB=Object.fromEntries(ITEMS.map(i=>[i.b,i]));
 for(const l of RES_RAW.split('#')){const [b,n]=l.split('=');BYB[b]={b,res:true,c:'recurso',maxE:b==='ROCK'?3:b==='STONEBLOCK'?0:4,names:n.split(',').map(x=>x.split('|'))}}
+const LOW={WOOD:[['Troncos de Bétula','Birch Logs'],['Troncos de Castanheira','Chestnut Logs']],ORE:[['Minério de Cobre','Copper Ore'],['Minério de Estanho','Tin Ore']],FIBER:[['Algodão','Cotton'],['Linho','Flax']],HIDE:[['Pelego Rústico','Rugged Hide'],['Pelego Fino','Thin Hide']],ROCK:[['Calcário','Limestone'],['Arenito','Sandstone']],PLANKS:[['Tábuas de Bétula','Birch Planks'],['Tábuas de Castanheira','Chestnut Planks']],METALBAR:[['Barra de Cobre','Copper Bar'],['Barra de Bronze','Bronze Bar']],CLOTH:[['Tecido Simples','Simple Cloth'],['Tecido Limpo','Neat Cloth']],LEATHER:[['Couro Esticado','Stiff Leather'],['Couro Grosso','Thick Leather']],STONEBLOCK:[['Bloco de Calcário','Limestone Block'],['Bloco de Arenito','Sandstone Block']]};
+for(const b in LOW)if(BYB[b])BYB[b].low=LOW[b];
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -304,6 +429,7 @@ const DEF={view:'bm',server:'west',cities:['Bridgewatch','Fort Sterling','Lymhur
 const KEY='bmflip.v1';
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
 if(S.view!=='city')S.view='bm';
+if(!['flip','items','craft'].includes(S.tab))S.tab='flip';
 if(!S.fv||typeof S.fv!=='object')S.fv={bm:Object.fromEntries(FKEYS.map(k=>[k,S[k]]))};
 const loadFilters=v=>{const f={...FDEF[v],...(S.fv[v]||{})};for(const k of FKEYS)S[k]=f[k]};
 loadFilters(S.view);
@@ -358,7 +484,7 @@ for(const d of document.querySelectorAll('details.dd'))d.addEventListener('toggl
 
 const srv=$('#server');srv.innerHTML=Object.entries(SRV).map(([k,v])=>`<option value="${k}">Servidor: ${v}</option>`).join('');srv.value=S.server;
 srv.addEventListener('change',()=>{S.server=srv.value;save();stale()});
-const stale=()=>{estimate();if(isCity()?RAWC:RAW)note('Você mudou um filtro. Aperte <b>Buscar</b> para atualizar a lista.')};
+const stale=()=>{estimate();if(S.tab==='flip'&&(isCity()?RAWC:RAW))note('Você mudou um filtro. Aperte <b>Buscar</b> para atualizar a lista.')};
 
 for(const k of ['q','minProfit','minRoi','maxCost','minVol']){const el=$('#'+k);el.value=S[k];
   el.addEventListener('input',()=>{S[k]=el.value;save();LIMIT=120;render()})}
@@ -384,31 +510,34 @@ async function gate(){
     if(lastMin<165&&stamps.length<285){stamps.push(now);return}
     setProg(null,'Esperando o limite da API…');await sleep(3000)}
 }
-async function getJSON(url,tries=0){
+async function getJSON(url,tries=0,sig){
   await gate();
+  const sgl=sig!==undefined?sig:(busy&&ctrl?ctrl.signal:null);
+  if(sgl&&sgl.aborted)throw new Error('cancelado');
   let r;
-  try{r=await fetch(url,busy&&ctrl?{signal:ctrl.signal}:{})}
-  catch(e){if(busy&&ctrl?.signal.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1)}throw new Error('Sem conexão com a API do Albion Data')}
-  if(r.status===429){if(tries<6){setProg(null,'A API pediu uma pausa, tentando de novo em 20 s…');await sleep(20000);return getJSON(url,tries+1)}throw new Error('A API está limitando as consultas. Espere alguns minutos.')}
-  if(!r.ok){if(tries<2){await sleep(2000);return getJSON(url,tries+1)}throw new Error('A API respondeu com erro '+r.status)}
+  try{r=await fetch(url,sgl?{signal:sgl}:{})}
+  catch(e){if(sgl&&sgl.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1,sig)}throw new Error('Sem conexão com a API do Albion Data')}
+  if(r.status===429){if(tries<6){setProg(null,'A API pediu uma pausa, tentando de novo em 20 s…');await sleep(20000);return getJSON(url,tries+1,sig)}throw new Error('A API está limitando as consultas. Espere alguns minutos.')}
+  if(!r.ok){if(tries<2){await sleep(2000);return getJSON(url,tries+1,sig)}throw new Error('A API respondeu com erro '+r.status)}
   return r.json();
 }
-async function pool(urls,n,each,label){
-  let i=0,done=0;
-  const w=async()=>{while(i<urls.length){const k=i++;each(await getJSON(urls[k]));done++;setProg(done/urls.length,`${label} · ${done}/${urls.length}`)}};
+async function pool(urls,n,each,label,o){
+  let i=0,done=0;const pf=o&&o.prog||setProg,sig=o?o.sig:undefined;
+  pf(0,`${label} · 0/${urls.length}`);
+  const w=async()=>{while(i<urls.length){const k=i++;each(await getJSON(urls[k],0,sig));done++;pf(done/urls.length,`${label} · ${done}/${urls.length}`)}};
   await Promise.all(Array.from({length:Math.min(n,urls.length)},w));
 }
 function setProg(f,txt){$('#prog').hidden=false;if(f!=null)$('#bar').style.width=(f*100).toFixed(1)+'%';$('#progTxt').textContent=txt}
 function note(html,err){$('#msg').innerHTML=html?`<div class="note${err?' err':''}">${html}</div>`:''}
 const vkey=(loc,id,q)=>loc+'|'+id+'|'+q;
-async function loadVolume(host,rows,label){
+async function loadVolume(host,rows,label,o){
   const ids=[...new Set(rows.map(r=>r.id))],qs=[...new Set(rows.map(r=>r.q))].sort(),locs=[...new Set(rows.map(r=>r.best.dest))];
   if(!ids.length)return;
   for(const r of rows){const k=vkey(r.best.dest,r.id,r.q);if(!VOL.has(k))VOL.set(k,{v:0,a:0})}
   const cut=Date.now()-7*864e5;
   await pool(batches(ids,`${host}/api/v2/stats/history/`,`.json?locations=${locs.map(encodeURIComponent).join(',')}&time-scale=24&qualities=${qs.join(',')}`),2,arr=>{
     for(const h of arr){const d=(h.data||[]).filter(x=>ts(x.timestamp)>=cut);const n=d.reduce((s,x)=>s+x.item_count,0);
-      VOL.set(vkey(h.location,h.item_id,h.quality),n?{v:n/7,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n}:{v:0,a:0})}},label);
+      VOL.set(vkey(h.location,h.item_id,h.quality),n?{v:n/7,a:d.reduce((s,x)=>s+x.avg_price*x.item_count,0)/n}:{v:0,a:0})}},label,o);
 }
 async function scan(){
   if(busy){ctrl.abort();return}
@@ -494,7 +623,8 @@ async function ensureVolume(){
   finally{volBusy=false;$('#prog').hidden=true}
   compute();
 }
-const nameOf=r=>r.it.res?r.it.names[r.t-4][S.lang==='en'?1:0]:(S.lang==='en'?r.it.en:r.it.pt);
+const resNm=(it,t)=>(t<4?(it.low||[])[t-2]||it.names[0]:it.names[t-4])[S.lang==='en'?1:0];
+const nameOf=r=>r.it.res?resNm(r.it,r.t):(S.lang==='en'?r.it.en:r.it.pt);
 const fullName=r=>r.it.res?nameOf(r):S.lang==='en'?`${TEN[r.t]} ${r.it.en}`:`${r.it.pt} do ${TPT[r.t]}`;
 const tierLine=(r,q)=>r.it.res?`Grau ${r.t}.${r.e}`:`${TPT[r.t]} · ${r.t}.${r.e} · ${QN[q]}`;
 const vol=r=>VOL.get(vkey(r.best.dest,r.id,r.q));
@@ -530,7 +660,7 @@ function rowHTML(r){
 }
 function labels(){
   const city=isCity();
-  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===S.view)));
+  syncTabs();
   $('#go').textContent=busy?'Cancelar':'Buscar';
   for(const m of MENUS)drawMenu(m);drawOpts();
   $('#introT').textContent=city?'Flips entre cidades':'Flips para o Mercado Negro';
@@ -559,8 +689,13 @@ function setSort(k,flip){if(flip||S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=DE
 $('#lhead').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSort(b.dataset.s)});
 $('#sortSel').addEventListener('change',e=>{S.sort=e.target.value;S.dir=DEFDIR[S.sort]||-1;save();render()});
 $('#dirBtn').addEventListener('click',()=>setSort(S.sort,true));
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.dataset.view===S.view)return;if(busy){note('Espere a busca terminar ou cancele antes de trocar de aba.');return}
-  save();S.view=b.dataset.view;loadFilters(S.view);for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];save();OPEN.clear();LIMIT=120;note('');labels();compute()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const v=b.dataset.view;
+  if(S.tab==='flip'&&v===S.view)return;
+  if(busy){note('Espere a busca terminar ou cancele antes de trocar de aba.');return}
+  for(const d of document.querySelectorAll('details.dd[open]'))d.open=false;
+  if(v==='items'||v==='craft'){if(S.tab!==v){S.tab=v;save();showTab()}return}
+  if(v!==S.view){save();S.view=v;loadFilters(S.view);for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];OPEN.clear();LIMIT=120}
+  S.tab='flip';save();note('');showTab();labels();compute()});
 async function listClick(e){
   const ad=e.target.closest('.add');
   if(ad){e.stopPropagation();addToBag(ad.dataset.add);return}
@@ -656,7 +791,7 @@ function bagCalc(){
   $('#bagSum').innerHTML=BAG.length?`${fmt(n)} ${n===1?'item':'itens'} · investido <b>${fmt(inv)}</b> · recebe <b>${fmt(ret)}</b><div class="bs${P<0?' neg':''}">Lucro ${P>=0?'+':''}${fmt(P)}${inv?` (${pct(P/inv)})`:''}</div>${miss?`<div>${miss} sem preço de venda</div>`:''}`:'';
   const chip=$('#bagChip');chip.hidden=!BAG.length;chip.innerHTML=`Bolsa: ${fmt(n)} ${n===1?'item':'itens'} · <b>${P>=0?'+':''}${short(P)}</b>`;
 }
-$('#bagChip').addEventListener('click',()=>$('#bag').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+$('#bagChip').addEventListener('click',()=>{if(S.tab!=='flip'){if(busy)return;S.tab='flip';save();showTab();labels();compute()}$('#bag').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 function bagEdit(el,target){
   const i=+el.dataset.i,b=BAG[i];if(!b)return false;
   const qI=el.querySelector('.qty'),aI=el.querySelector('.avg'),tI=el.querySelector('.tot');
@@ -695,7 +830,419 @@ async function refreshBag(){
   }catch(e){btn.textContent='Falhou, tentar de novo'}finally{btn.disabled=false}
 }
 $('#bagRefresh').addEventListener('click',refreshBag);
-labels();compute();renderBag();refreshBag();
+
+const GEAR_RAW="OFF_SHIELD:M:PLANKS*4,METALBAR*4;OFF_TOWERSHIELD_UNDEAD:M:PLANKS*4,METALBAR*4,@OFF_TOWERSHIELD_UNDEAD*1;OFF_SHIELD_HELL:M:PLANKS*4,METALBAR*4,@OFF_SHIELD_HELL*1;OFF_SPIKEDSHIELD_MORGANA:M:PLANKS*4,METALBAR*4,@OFF_SPIKEDSHIELD_MORGANA*1;OFF_SHIELD_AVALON:M:PLANKS*4,METALBAR*4,@OFF_SHIELD_AVALON*1;OFF_SHIELD_CRYSTAL:M:PLANKS*4,METALBAR*4,@OFF_SHIELD_CRYSTAL*1;OFF_BOOK:M:CLOTH*4,LEATHER*4;OFF_ORB_MORGANA:M:CLOTH*4,LEATHER*4,@OFF_ORB_MORGANA*1;OFF_DEMONSKULL_HELL:M:CLOTH*4,LEATHER*4,@OFF_DEMONSKULL_HELL*1;OFF_TOTEM_KEEPER:M:CLOTH*4,LEATHER*4,@OFF_TOTEM_KEEPER*1;OFF_CENSER_AVALON:M:CLOTH*4,LEATHER*4,@OFF_CENSER_AVALON*1;OFF_TOME_CRYSTAL:M:CLOTH*4,LEATHER*4,@OFF_TOME_CRYSTAL*1;OFF_TORCH:M:PLANKS*4,CLOTH*4;OFF_HORN_KEEPER:M:PLANKS*4,CLOTH*4,@OFF_HORN_KEEPER*1;OFF_TALISMAN_AVALON:M:PLANKS*4,CLOTH*4,@OFF_TALISMAN_AVALON*1;OFF_LAMP_UNDEAD:M:PLANKS*4,CLOTH*4,@OFF_LAMP_UNDEAD*1;OFF_JESTERCANE_HELL:M:PLANKS*4,CLOTH*4,@OFF_JESTERCANE_HELL*1;OFF_TORCH_CRYSTAL:M:PLANKS*4,CLOTH*4,@OFF_TORCH_CRYSTAL*1;CAPE:R:CLOTH*4,LEATHER*4;BAG:R:CLOTH*8,LEATHER*8;HEAD_PLATE_SET1:F:METALBAR*8;ARMOR_PLATE_SET1:B:METALBAR*16;SHOES_PLATE_SET1:M:METALBAR*8;HEAD_PLATE_SET2:F:METALBAR*8;ARMOR_PLATE_SET2:B:METALBAR*16;SHOES_PLATE_SET2:M:METALBAR*8;HEAD_PLATE_SET3:F:METALBAR*8;ARMOR_PLATE_SET3:B:METALBAR*16;SHOES_PLATE_SET3:M:METALBAR*8;HEAD_PLATE_UNDEAD:F:METALBAR*8,@HEAD_PLATE_UNDEAD*1;ARMOR_PLATE_UNDEAD:B:METALBAR*16,@ARMOR_PLATE_UNDEAD*1;SHOES_PLATE_UNDEAD:M:METALBAR*8,@SHOES_PLATE_UNDEAD*1;HEAD_PLATE_HELL:F:METALBAR*8,@HEAD_PLATE_HELL*1;ARMOR_PLATE_HELL:B:METALBAR*16,@ARMOR_PLATE_HELL*1;SHOES_PLATE_HELL:M:METALBAR*8,@SHOES_PLATE_HELL*1;HEAD_PLATE_KEEPER:F:METALBAR*8,@HEAD_PLATE_KEEPER*1;ARMOR_PLATE_KEEPER:B:METALBAR*16,@ARMOR_PLATE_KEEPER*1;SHOES_PLATE_KEEPER:M:METALBAR*8,@SHOES_PLATE_KEEPER*1;HEAD_PLATE_FEY:F:METALBAR*8,@HEAD_PLATE_FEY*1;ARMOR_PLATE_FEY:B:METALBAR*16,@ARMOR_PLATE_FEY*1;SHOES_PLATE_FEY:M:METALBAR*8,@SHOES_PLATE_FEY*1;HEAD_PLATE_AVALON:F:METALBAR*8,@HEAD_PLATE_AVALON*1;ARMOR_PLATE_AVALON:B:METALBAR*16,@ARMOR_PLATE_AVALON*1;SHOES_PLATE_AVALON:M:METALBAR*8,@SHOES_PLATE_AVALON*1;HEAD_LEATHER_SET1:L:LEATHER*8;ARMOR_LEATHER_SET1:T:LEATHER*16;SHOES_LEATHER_SET1:L:LEATHER*8;HEAD_LEATHER_SET2:L:LEATHER*8;ARMOR_LEATHER_SET2:T:LEATHER*16;SHOES_LEATHER_SET2:L:LEATHER*8;HEAD_LEATHER_SET3:L:LEATHER*8;ARMOR_LEATHER_SET3:T:LEATHER*16;SHOES_LEATHER_SET3:L:LEATHER*8;HEAD_LEATHER_MORGANA:L:LEATHER*8,@HEAD_LEATHER_MORGANA*1;ARMOR_LEATHER_MORGANA:T:LEATHER*16,@ARMOR_LEATHER_MORGANA*1;SHOES_LEATHER_MORGANA:L:LEATHER*8,@SHOES_LEATHER_MORGANA*1;HEAD_LEATHER_HELL:L:LEATHER*8,@HEAD_LEATHER_HELL*1;ARMOR_LEATHER_HELL:T:LEATHER*16,@ARMOR_LEATHER_HELL*1;SHOES_LEATHER_HELL:L:LEATHER*8,@SHOES_LEATHER_HELL*1;HEAD_LEATHER_UNDEAD:L:LEATHER*8,@HEAD_LEATHER_UNDEAD*1;ARMOR_LEATHER_UNDEAD:T:LEATHER*16,@ARMOR_LEATHER_UNDEAD*1;SHOES_LEATHER_UNDEAD:L:LEATHER*8,@SHOES_LEATHER_UNDEAD*1;HEAD_LEATHER_FEY:L:LEATHER*8,@HEAD_LEATHER_FEY*1;ARMOR_LEATHER_FEY:T:LEATHER*16,@ARMOR_LEATHER_FEY*1;SHOES_LEATHER_FEY:L:LEATHER*8,@SHOES_LEATHER_FEY*1;HEAD_LEATHER_AVALON:L:LEATHER*8,@HEAD_LEATHER_AVALON*1;ARMOR_LEATHER_AVALON:T:LEATHER*16,@ARMOR_LEATHER_AVALON*1;SHOES_LEATHER_AVALON:L:LEATHER*8,@SHOES_LEATHER_AVALON*1;HEAD_LEATHER_DRAGON:L:LEATHER*8,@HEAD_LEATHER_DRAGON*1;ARMOR_LEATHER_DRAGON:T:LEATHER*16,@ARMOR_LEATHER_DRAGON*1;SHOES_LEATHER_DRAGON:L:LEATHER*8,@SHOES_LEATHER_DRAGON*1;HEAD_CLOTH_SET1:T:CLOTH*8;ARMOR_CLOTH_SET1:F:CLOTH*16;SHOES_CLOTH_SET1:B:CLOTH*8;HEAD_CLOTH_SET2:T:CLOTH*8;ARMOR_CLOTH_SET2:F:CLOTH*16;SHOES_CLOTH_SET2:B:CLOTH*8;HEAD_CLOTH_SET3:T:CLOTH*8;ARMOR_CLOTH_SET3:F:CLOTH*16;SHOES_CLOTH_SET3:B:CLOTH*8;HEAD_CLOTH_KEEPER:T:CLOTH*8,@HEAD_CLOTH_KEEPER*1;ARMOR_CLOTH_KEEPER:F:CLOTH*16,@ARMOR_CLOTH_KEEPER*1;SHOES_CLOTH_KEEPER:B:CLOTH*8,@SHOES_CLOTH_KEEPER*1;HEAD_CLOTH_HELL:T:CLOTH*8,@HEAD_CLOTH_HELL*1;ARMOR_CLOTH_HELL:F:CLOTH*16,@ARMOR_CLOTH_HELL*1;SHOES_CLOTH_HELL:B:CLOTH*8,@SHOES_CLOTH_HELL*1;HEAD_CLOTH_MORGANA:T:CLOTH*8,@HEAD_CLOTH_MORGANA*1;ARMOR_CLOTH_MORGANA:F:CLOTH*16,@ARMOR_CLOTH_MORGANA*1;SHOES_CLOTH_MORGANA:B:CLOTH*8,@SHOES_CLOTH_MORGANA*1;HEAD_CLOTH_FEY:T:CLOTH*8,@HEAD_CLOTH_FEY*1;ARMOR_CLOTH_FEY:F:CLOTH*16,@ARMOR_CLOTH_FEY*1;SHOES_CLOTH_FEY:B:CLOTH*8,@SHOES_CLOTH_FEY*1;HEAD_CLOTH_AVALON:T:CLOTH*8,@HEAD_CLOTH_AVALON*1;ARMOR_CLOTH_AVALON:F:CLOTH*16,@ARMOR_CLOTH_AVALON*1;SHOES_CLOTH_AVALON:B:CLOTH*8,@SHOES_CLOTH_AVALON*1;2H_BOW:L:PLANKS*32;2H_WARBOW:L:PLANKS*32;2H_LONGBOW:L:PLANKS*32;2H_LONGBOW_UNDEAD:L:PLANKS*32,@2H_LONGBOW_UNDEAD*1;2H_BOW_HELL:L:PLANKS*32,@2H_BOW_HELL*1;2H_BOW_KEEPER:L:PLANKS*32,@2H_BOW_KEEPER*1;2H_BOW_AVALON:L:PLANKS*32,@2H_BOW_AVALON*1;2H_BOW_CRYSTAL:L:PLANKS*32,@2H_BOW_CRYSTAL*1;2H_CROSSBOW:B:PLANKS*20,METALBAR*12;2H_CROSSBOWLARGE:B:PLANKS*20,METALBAR*12;MAIN_1HCROSSBOW:B:PLANKS*16,METALBAR*8;2H_REPEATINGCROSSBOW_UNDEAD:B:PLANKS*20,METALBAR*12,@2H_REPEATINGCROSSBOW_UNDEAD*1;2H_DUALCROSSBOW_HELL:B:PLANKS*20,METALBAR*12,@2H_DUALCROSSBOW_HELL*1;2H_CROSSBOWLARGE_MORGANA:B:PLANKS*20,METALBAR*12,@2H_CROSSBOWLARGE_MORGANA*1;2H_CROSSBOW_CANNON_AVALON:B:PLANKS*20,METALBAR*12,@2H_CROSSBOW_CANNON_AVALON*1;2H_DUALCROSSBOW_CRYSTAL:B:PLANKS*20,METALBAR*12,@2H_DUALCROSSBOW_CRYSTAL*1;MAIN_CURSEDSTAFF:B:PLANKS*16,METALBAR*8;2H_CURSEDSTAFF:B:PLANKS*20,METALBAR*12;2H_DEMONICSTAFF:B:PLANKS*20,METALBAR*12;MAIN_CURSEDSTAFF_UNDEAD:B:PLANKS*16,METALBAR*8,@MAIN_CURSEDSTAFF_UNDEAD*1;2H_SKULLORB_HELL:B:PLANKS*20,METALBAR*12,@2H_SKULLORB_HELL*1;2H_CURSEDSTAFF_MORGANA:B:PLANKS*20,METALBAR*12,@2H_CURSEDSTAFF_MORGANA*1;MAIN_CURSEDSTAFF_AVALON:B:PLANKS*16,METALBAR*8,@MAIN_CURSEDSTAFF_AVALON*1;MAIN_CURSEDSTAFF_CRYSTAL:B:PLANKS*16,METALBAR*8,@MAIN_CURSEDSTAFF_CRYSTAL*1;MAIN_FIRESTAFF:T:PLANKS*16,METALBAR*8;2H_FIRESTAFF:T:PLANKS*20,METALBAR*12;2H_INFERNOSTAFF:T:PLANKS*20,METALBAR*12;MAIN_FIRESTAFF_KEEPER:T:PLANKS*16,METALBAR*8,@MAIN_FIRESTAFF_KEEPER*1;2H_FIRESTAFF_HELL:T:PLANKS*20,METALBAR*12,@2H_FIRESTAFF_HELL*1;2H_INFERNOSTAFF_MORGANA:T:PLANKS*20,METALBAR*12,@2H_INFERNOSTAFF_MORGANA*1;2H_FIRE_RINGPAIR_AVALON:T:PLANKS*20,METALBAR*12,@2H_FIRE_RINGPAIR_AVALON*1;MAIN_FIRESTAFF_CRYSTAL:T:PLANKS*16,METALBAR*8,@MAIN_FIRESTAFF_CRYSTAL*1;MAIN_FROSTSTAFF:M:PLANKS*16,METALBAR*8;2H_FROSTSTAFF:M:PLANKS*20,METALBAR*12;2H_GLACIALSTAFF:M:PLANKS*20,METALBAR*12;MAIN_FROSTSTAFF_KEEPER:M:PLANKS*16,METALBAR*8,@MAIN_FROSTSTAFF_KEEPER*1;2H_ICEGAUNTLETS_HELL:M:PLANKS*20,METALBAR*12,@2H_ICEGAUNTLETS_HELL*1;2H_ICECRYSTAL_UNDEAD:M:PLANKS*20,METALBAR*12,@2H_ICECRYSTAL_UNDEAD*1;MAIN_FROSTSTAFF_AVALON:M:PLANKS*16,METALBAR*8,@MAIN_FROSTSTAFF_AVALON*1;2H_FROSTSTAFF_CRYSTAL:M:PLANKS*20,METALBAR*12,@2H_FROSTSTAFF_CRYSTAL*1;MAIN_ARCANESTAFF:L:PLANKS*16,METALBAR*8;2H_ARCANESTAFF:L:PLANKS*20,METALBAR*12;2H_ENIGMATICSTAFF:L:PLANKS*20,METALBAR*12;MAIN_ARCANESTAFF_UNDEAD:L:PLANKS*16,METALBAR*8,@MAIN_ARCANESTAFF_UNDEAD*1;2H_ARCANESTAFF_HELL:L:PLANKS*20,METALBAR*12,@2H_ARCANESTAFF_HELL*1;2H_ENIGMATICORB_MORGANA:L:PLANKS*20,METALBAR*12,@2H_ENIGMATICORB_MORGANA*1;2H_ARCANE_RINGPAIR_AVALON:L:PLANKS*20,METALBAR*12,@2H_ARCANE_RINGPAIR_AVALON*1;2H_ARCANESTAFF_CRYSTAL:L:PLANKS*20,METALBAR*12,@2H_ARCANESTAFF_CRYSTAL*1;MAIN_HOLYSTAFF:F:PLANKS*16,CLOTH*8;2H_HOLYSTAFF:F:PLANKS*20,CLOTH*12;2H_DIVINESTAFF:F:PLANKS*20,CLOTH*12;MAIN_HOLYSTAFF_MORGANA:F:PLANKS*16,CLOTH*8,@MAIN_HOLYSTAFF_MORGANA*1;2H_HOLYSTAFF_HELL:F:PLANKS*20,CLOTH*12,@2H_HOLYSTAFF_HELL*1;2H_HOLYSTAFF_UNDEAD:F:PLANKS*20,CLOTH*12,@2H_HOLYSTAFF_UNDEAD*1;MAIN_HOLYSTAFF_AVALON:F:PLANKS*16,CLOTH*8,@MAIN_HOLYSTAFF_AVALON*1;2H_HOLYSTAFF_CRYSTAL:F:PLANKS*20,CLOTH*12,@2H_HOLYSTAFF_CRYSTAL*1;MAIN_NATURESTAFF:T:PLANKS*16,CLOTH*8;2H_NATURESTAFF:T:PLANKS*20,CLOTH*12;2H_WILDSTAFF:T:PLANKS*20,CLOTH*12;MAIN_NATURESTAFF_KEEPER:T:PLANKS*16,CLOTH*8,@MAIN_NATURESTAFF_KEEPER*1;2H_NATURESTAFF_HELL:T:PLANKS*20,CLOTH*12,@2H_NATURESTAFF_HELL*1;2H_NATURESTAFF_KEEPER:T:PLANKS*20,CLOTH*12,@2H_NATURESTAFF_KEEPER*1;MAIN_NATURESTAFF_AVALON:T:PLANKS*16,CLOTH*8,@MAIN_NATURESTAFF_AVALON*1;MAIN_NATURESTAFF_CRYSTAL:T:PLANKS*16,CLOTH*8,@MAIN_NATURESTAFF_CRYSTAL*1;MAIN_DAGGER:B:METALBAR*12,LEATHER*12;2H_DAGGERPAIR:B:METALBAR*16,LEATHER*16;2H_CLAWPAIR:B:METALBAR*12,LEATHER*20;MAIN_RAPIER_MORGANA:B:METALBAR*16,LEATHER*8,@MAIN_RAPIER_MORGANA*1;MAIN_DAGGER_HELL:B:METALBAR*12,LEATHER*12,@MAIN_DAGGER_HELL*1;2H_IRONGAUNTLETS_HELL:C:METALBAR*12,LEATHER*20,@2H_IRONGAUNTLETS_HELL*1;2H_DUALSICKLE_UNDEAD:B:METALBAR*16,LEATHER*16,@2H_DUALSICKLE_UNDEAD*1;2H_DAGGER_KATAR_AVALON:B:METALBAR*12,LEATHER*20,@2H_DAGGER_KATAR_AVALON*1;2H_DAGGERPAIR_CRYSTAL:B:METALBAR*16,LEATHER*16,@2H_DAGGERPAIR_CRYSTAL*1;MAIN_SPEAR:F:PLANKS*16,METALBAR*8;2H_SPEAR:F:PLANKS*20,METALBAR*12;2H_GLAIVE:F:PLANKS*12,METALBAR*20;MAIN_SPEAR_KEEPER:F:PLANKS*16,METALBAR*8,@MAIN_SPEAR_KEEPER*1;2H_HARPOON_HELL:F:PLANKS*20,METALBAR*12,@2H_HARPOON_HELL*1;2H_TRIDENT_UNDEAD:F:PLANKS*20,METALBAR*12,@2H_TRIDENT_UNDEAD*1;MAIN_SPEAR_LANCE_AVALON:F:PLANKS*16,METALBAR*8,@MAIN_SPEAR_LANCE_AVALON*1;2H_GLAIVE_CRYSTAL:F:PLANKS*12,METALBAR*20,@2H_GLAIVE_CRYSTAL*1;MAIN_AXE:M:PLANKS*8,METALBAR*16;2H_AXE:M:PLANKS*12,METALBAR*20;2H_HALBERD:M:PLANKS*20,METALBAR*12;2H_HALBERD_MORGANA:M:PLANKS*20,METALBAR*12,@2H_HALBERD_MORGANA*1;2H_SCYTHE_HELL:M:PLANKS*12,METALBAR*20,@2H_SCYTHE_HELL*1;2H_DUALAXE_KEEPER:M:PLANKS*12,METALBAR*20,@2H_DUALAXE_KEEPER*1;2H_AXE_AVALON:M:PLANKS*12,METALBAR*20,@2H_AXE_AVALON*1;2H_SCYTHE_CRYSTAL:M:PLANKS*12,METALBAR*20,@2H_SCYTHE_CRYSTAL*1;MAIN_SWORD:L:METALBAR*16,LEATHER*8;2H_CLAYMORE:L:METALBAR*20,LEATHER*12;2H_DUALSWORD:L:METALBAR*20,LEATHER*12;MAIN_SCIMITAR_MORGANA:L:METALBAR*16,LEATHER*8,@MAIN_SCIMITAR_MORGANA*1;2H_CLEAVER_HELL:L:METALBAR*20,LEATHER*12,@2H_CLEAVER_HELL*1;2H_DUALSCIMITAR_UNDEAD:L:METALBAR*20,LEATHER*12,@2H_DUALSCIMITAR_UNDEAD*1;2H_CLAYMORE_AVALON:L:METALBAR*20,LEATHER*12,@2H_CLAYMORE_AVALON*1;MAIN_SWORD_CRYSTAL:L:METALBAR*16,LEATHER*8,@MAIN_SWORD_CRYSTAL*1;2H_QUARTERSTAFF:M:METALBAR*12,LEATHER*20;2H_IRONCLADEDSTAFF:M:METALBAR*12,LEATHER*20;2H_DOUBLEBLADEDSTAFF:M:METALBAR*12,LEATHER*20;2H_COMBATSTAFF_MORGANA:M:METALBAR*12,LEATHER*20,@2H_COMBATSTAFF_MORGANA*1;2H_TWINSCYTHE_HELL:M:METALBAR*12,LEATHER*20,@2H_TWINSCYTHE_HELL*1;2H_ROCKSTAFF_KEEPER:M:METALBAR*12,LEATHER*20,@2H_ROCKSTAFF_KEEPER*1;2H_QUARTERSTAFF_AVALON:M:METALBAR*12,LEATHER*20,@2H_QUARTERSTAFF_AVALON*1;2H_DOUBLEBLADEDSTAFF_CRYSTAL:M:METALBAR*12,LEATHER*20,@2H_DOUBLEBLADEDSTAFF_CRYSTAL*1;MAIN_HAMMER:F:METALBAR*24;2H_POLEHAMMER:F:METALBAR*20,CLOTH*12;2H_HAMMER:F:METALBAR*20,CLOTH*12;2H_HAMMER_UNDEAD:F:METALBAR*20,CLOTH*12,@2H_HAMMER_UNDEAD*1;2H_DUALHAMMER_HELL:F:METALBAR*20,CLOTH*12,@2H_DUALHAMMER_HELL*1;2H_RAM_KEEPER:F:METALBAR*20,CLOTH*12,@2H_RAM_KEEPER*1;2H_HAMMER_AVALON:F:METALBAR*20,CLOTH*12,@2H_HAMMER_AVALON*1;2H_HAMMER_CRYSTAL:F:METALBAR*20,CLOTH*12,@2H_HAMMER_CRYSTAL*1;MAIN_MACE:T:METALBAR*16,CLOTH*8;2H_MACE:T:METALBAR*20,CLOTH*12;2H_FLAIL:T:METALBAR*20,CLOTH*12;MAIN_ROCKMACE_KEEPER:T:METALBAR*16,CLOTH*8,@MAIN_ROCKMACE_KEEPER*1;MAIN_MACE_HELL:T:METALBAR*16,CLOTH*8,@MAIN_MACE_HELL*1;2H_MACE_MORGANA:T:METALBAR*20,CLOTH*12,@2H_MACE_MORGANA*1;2H_DUALMACE_AVALON:T:METALBAR*20,CLOTH*12,@2H_DUALMACE_AVALON*1;MAIN_MACE_CRYSTAL:T:METALBAR*16,CLOTH*8,@MAIN_MACE_CRYSTAL*1;2H_KNUCKLES_SET1:C:METALBAR*12,LEATHER*20;2H_KNUCKLES_SET2:C:METALBAR*12,LEATHER*20;2H_KNUCKLES_SET3:C:METALBAR*12,LEATHER*20;2H_KNUCKLES_KEEPER:C:METALBAR*12,LEATHER*20,@2H_KNUCKLES_KEEPER*1;2H_KNUCKLES_HELL:C:METALBAR*12,LEATHER*20,@2H_KNUCKLES_HELL*1;2H_KNUCKLES_MORGANA:C:METALBAR*12,LEATHER*20,@2H_KNUCKLES_MORGANA*1;2H_KNUCKLES_AVALON:C:METALBAR*12,LEATHER*20,@2H_KNUCKLES_AVALON*1;2H_KNUCKLES_CRYSTAL:C:METALBAR*12,LEATHER*20,@2H_KNUCKLES_CRYSTAL*1;2H_SHAPESHIFTER_SET1:C:PLANKS*20,LEATHER*12,$T3_ALCHEMY_RARE_PANTHER*2/T5_ALCHEMY_RARE_PANTHER*1/T5_ALCHEMY_RARE_PANTHER*2/T7_ALCHEMY_RARE_PANTHER*1/T7_ALCHEMY_RARE_PANTHER*2;2H_SHAPESHIFTER_SET2:C:PLANKS*20,LEATHER*12,$T3_ALCHEMY_RARE_ENT*2/T5_ALCHEMY_RARE_ENT*1/T5_ALCHEMY_RARE_ENT*2/T7_ALCHEMY_RARE_ENT*1/T7_ALCHEMY_RARE_ENT*2;2H_SHAPESHIFTER_SET3:C:PLANKS*20,LEATHER*12,$T3_ALCHEMY_RARE_DIREBEAR*2/T5_ALCHEMY_RARE_DIREBEAR*1/T5_ALCHEMY_RARE_DIREBEAR*2/T7_ALCHEMY_RARE_DIREBEAR*1/T7_ALCHEMY_RARE_DIREBEAR*2;2H_SHAPESHIFTER_MORGANA:C:PLANKS*20,LEATHER*12,@2H_SHAPESHIFTER_MORGANA*1,$T3_ALCHEMY_RARE_WEREWOLF*2/T5_ALCHEMY_RARE_WEREWOLF*1/T5_ALCHEMY_RARE_WEREWOLF*2/T7_ALCHEMY_RARE_WEREWOLF*1/T7_ALCHEMY_RARE_WEREWOLF*2;2H_SHAPESHIFTER_HELL:C:PLANKS*20,LEATHER*12,@2H_SHAPESHIFTER_HELL*1,$T3_ALCHEMY_RARE_IMP*2/T5_ALCHEMY_RARE_IMP*1/T5_ALCHEMY_RARE_IMP*2/T7_ALCHEMY_RARE_IMP*1/T7_ALCHEMY_RARE_IMP*2;2H_SHAPESHIFTER_KEEPER:C:PLANKS*20,LEATHER*12,@2H_SHAPESHIFTER_KEEPER*1,$T3_ALCHEMY_RARE_ELEMENTAL*2/T5_ALCHEMY_RARE_ELEMENTAL*1/T5_ALCHEMY_RARE_ELEMENTAL*2/T7_ALCHEMY_RARE_ELEMENTAL*1/T7_ALCHEMY_RARE_ELEMENTAL*2;2H_SHAPESHIFTER_AVALON:C:PLANKS*20,LEATHER*12,@2H_SHAPESHIFTER_AVALON*1,$T3_ALCHEMY_RARE_EAGLE*2/T5_ALCHEMY_RARE_EAGLE*1/T5_ALCHEMY_RARE_EAGLE*2/T7_ALCHEMY_RARE_EAGLE*1/T7_ALCHEMY_RARE_EAGLE*2;2H_SHAPESHIFTER_CRYSTAL:C:PLANKS*20,LEATHER*12,@2H_SHAPESHIFTER_CRYSTAL*1";
+const ART_RAW="OFF_TOWERSHIELD_UNDEAD=32;OFF_SHIELD_HELL=96;OFF_SPIKEDSHIELD_MORGANA=224;OFF_SHIELD_AVALON=480;OFF_SHIELD_CRYSTAL=480;OFF_ORB_MORGANA=32;OFF_DEMONSKULL_HELL=96;OFF_TOTEM_KEEPER=224;OFF_CENSER_AVALON=480;OFF_TOME_CRYSTAL=480;OFF_HORN_KEEPER=32;OFF_TALISMAN_AVALON=480;OFF_LAMP_UNDEAD=224;OFF_JESTERCANE_HELL=96;OFF_TORCH_CRYSTAL=480;HEAD_PLATE_UNDEAD=32;ARMOR_PLATE_UNDEAD=64;SHOES_PLATE_UNDEAD=32;HEAD_PLATE_HELL=96;ARMOR_PLATE_HELL=192;SHOES_PLATE_HELL=96;HEAD_PLATE_KEEPER=224;ARMOR_PLATE_KEEPER=448;SHOES_PLATE_KEEPER=224;HEAD_PLATE_FEY=224;ARMOR_PLATE_FEY=448;SHOES_PLATE_FEY=224;HEAD_PLATE_AVALON=480;ARMOR_PLATE_AVALON=960;SHOES_PLATE_AVALON=480;HEAD_LEATHER_MORGANA=32;ARMOR_LEATHER_MORGANA=64;SHOES_LEATHER_MORGANA=32;HEAD_LEATHER_HELL=96;ARMOR_LEATHER_HELL=192;SHOES_LEATHER_HELL=96;HEAD_LEATHER_UNDEAD=224;ARMOR_LEATHER_UNDEAD=448;SHOES_LEATHER_UNDEAD=224;HEAD_LEATHER_FEY=224;ARMOR_LEATHER_FEY=448;SHOES_LEATHER_FEY=224;HEAD_LEATHER_AVALON=480;ARMOR_LEATHER_AVALON=960;SHOES_LEATHER_AVALON=480;HEAD_LEATHER_DRAGON=480;ARMOR_LEATHER_DRAGON=960;SHOES_LEATHER_DRAGON=480;HEAD_CLOTH_KEEPER=32;ARMOR_CLOTH_KEEPER=64;SHOES_CLOTH_KEEPER=32;HEAD_CLOTH_HELL=96;ARMOR_CLOTH_HELL=192;SHOES_CLOTH_HELL=96;HEAD_CLOTH_MORGANA=224;ARMOR_CLOTH_MORGANA=448;SHOES_CLOTH_MORGANA=224;HEAD_CLOTH_FEY=224;ARMOR_CLOTH_FEY=448;SHOES_CLOTH_FEY=224;HEAD_CLOTH_AVALON=480;ARMOR_CLOTH_AVALON=960;SHOES_CLOTH_AVALON=480;2H_LONGBOW_UNDEAD=128;2H_BOW_HELL=384;2H_BOW_KEEPER=896;2H_BOW_AVALON=1920;2H_BOW_CRYSTAL=1920;2H_REPEATINGCROSSBOW_UNDEAD=128;2H_DUALCROSSBOW_HELL=384;2H_CROSSBOWLARGE_MORGANA=896;2H_CROSSBOW_CANNON_AVALON=1920;2H_DUALCROSSBOW_CRYSTAL=1920;MAIN_CURSEDSTAFF_UNDEAD=96;2H_SKULLORB_HELL=384;2H_CURSEDSTAFF_MORGANA=896;MAIN_CURSEDSTAFF_AVALON=1440;MAIN_CURSEDSTAFF_CRYSTAL=1440;MAIN_FIRESTAFF_KEEPER=96;2H_FIRESTAFF_HELL=384;2H_INFERNOSTAFF_MORGANA=896;2H_FIRE_RINGPAIR_AVALON=1920;MAIN_FIRESTAFF_CRYSTAL=1440;MAIN_FROSTSTAFF_KEEPER=96;2H_ICEGAUNTLETS_HELL=384;2H_ICECRYSTAL_UNDEAD=896;MAIN_FROSTSTAFF_AVALON=1440;2H_FROSTSTAFF_CRYSTAL=1920;MAIN_ARCANESTAFF_UNDEAD=96;2H_ARCANESTAFF_HELL=384;2H_ENIGMATICORB_MORGANA=896;2H_ARCANE_RINGPAIR_AVALON=1920;2H_ARCANESTAFF_CRYSTAL=1920;MAIN_HOLYSTAFF_MORGANA=96;2H_HOLYSTAFF_HELL=384;2H_HOLYSTAFF_UNDEAD=896;MAIN_HOLYSTAFF_AVALON=1440;2H_HOLYSTAFF_CRYSTAL=1920;MAIN_NATURESTAFF_KEEPER=96;2H_NATURESTAFF_HELL=384;2H_NATURESTAFF_KEEPER=896;MAIN_NATURESTAFF_AVALON=1440;MAIN_NATURESTAFF_CRYSTAL=1440;MAIN_RAPIER_MORGANA=96;MAIN_DAGGER_HELL=288;2H_IRONGAUNTLETS_HELL=384;2H_DUALSICKLE_UNDEAD=896;2H_DAGGER_KATAR_AVALON=1920;2H_DAGGERPAIR_CRYSTAL=1920;MAIN_SPEAR_KEEPER=96;2H_HARPOON_HELL=384;2H_TRIDENT_UNDEAD=896;MAIN_SPEAR_LANCE_AVALON=1440;2H_GLAIVE_CRYSTAL=1920;2H_HALBERD_MORGANA=128;2H_SCYTHE_HELL=384;2H_DUALAXE_KEEPER=896;2H_AXE_AVALON=1920;2H_SCYTHE_CRYSTAL=1920;MAIN_SCIMITAR_MORGANA=96;2H_CLEAVER_HELL=384;2H_DUALSCIMITAR_UNDEAD=896;2H_CLAYMORE_AVALON=1920;MAIN_SWORD_CRYSTAL=1440;2H_COMBATSTAFF_MORGANA=128;2H_TWINSCYTHE_HELL=384;2H_ROCKSTAFF_KEEPER=896;2H_QUARTERSTAFF_AVALON=1920;2H_DOUBLEBLADEDSTAFF_CRYSTAL=1920;2H_HAMMER_UNDEAD=128;2H_DUALHAMMER_HELL=384;2H_RAM_KEEPER=896;2H_HAMMER_AVALON=1920;2H_HAMMER_CRYSTAL=1920;MAIN_ROCKMACE_KEEPER=96;MAIN_MACE_HELL=288;2H_MACE_MORGANA=896;2H_DUALMACE_AVALON=1920;MAIN_MACE_CRYSTAL=1440;2H_KNUCKLES_KEEPER=128;2H_KNUCKLES_HELL=384;2H_KNUCKLES_MORGANA=896;2H_KNUCKLES_AVALON=1920;2H_KNUCKLES_CRYSTAL=1920;2H_SHAPESHIFTER_MORGANA=128;2H_SHAPESHIFTER_HELL=384;2H_SHAPESHIFTER_KEEPER=896;2H_SHAPESHIFTER_AVALON=1920;2H_SHAPESHIFTER_CRYSTAL=1920";
+const CONS_RAW="T2_POTION_HEAL|5|T2_AGARIC*8|A5|p;T4_POTION_HEAL|5|T4_BURDOCK*24,T3_EGG*6|A15|p;T6_POTION_HEAL|5|T6_FOXGLOVE*72,T5_EGG*18,T6_ALCOHOL*18|A45|p;T2_POTION_ENERGY|5|T2_AGARIC*8|A5|p;T4_POTION_ENERGY|5|T4_BURDOCK*24,T4_MILK*6|A15|p;T6_POTION_ENERGY|5|T6_FOXGLOVE*72,T6_MILK*18,T6_ALCOHOL*18|A45|p;T3_POTION_REVIVE|5|T3_COMFREY*8|A5|p;T5_POTION_REVIVE|5|T5_TEASEL*24,T4_BURDOCK*12,T5_EGG*6|A15|p;T7_POTION_REVIVE|5|T7_MULLEIN*72,T6_FOXGLOVE*36,T5_EGG*18,T7_ALCOHOL*18|A45|p;T3_POTION_STONESKIN|5|T3_COMFREY*8|A5|p;T5_POTION_STONESKIN|5|T5_TEASEL*24,T4_BURDOCK*12,T4_MILK*6|A15|p;T7_POTION_STONESKIN|5|T7_MULLEIN*72,T6_FOXGLOVE*36,T4_BURDOCK*36,T6_MILK*18,T7_ALCOHOL*18|A45|p;T3_POTION_SLOWFIELD|5|T3_COMFREY*8|A5|p;T5_POTION_SLOWFIELD|5|T5_TEASEL*24,T4_BURDOCK*12,T5_EGG*6|A15|p;T7_POTION_SLOWFIELD|5|T7_MULLEIN*72,T6_FOXGLOVE*36,T4_BURDOCK*36,T5_EGG*18,T7_ALCOHOL*18|A45|p;T4_POTION_COOLDOWN|5|T4_BURDOCK*8,T3_COMFREY*4|A5|p;T6_POTION_COOLDOWN|5|T6_FOXGLOVE*24,T5_TEASEL*12,T3_COMFREY*12,T6_MILK*6|A15|p;T8_POTION_COOLDOWN|5|T8_YARROW*72,T7_MULLEIN*36,T5_TEASEL*36,T8_MILK*18,T8_ALCOHOL*18|A45|p;T8_POTION_CLEANSE|5|T8_YARROW*72,T7_MULLEIN*36,T5_TEASEL*36,T8_MILK*18,T8_ALCOHOL*18|A45|p;T3_POTION_MOB_RESET|10|T3_ALCHEMY_RARE_PANTHER*1!,T3_COMFREY*16|A10|p;T5_POTION_MOB_RESET|10|T5_ALCHEMY_RARE_PANTHER*1!,T5_TEASEL*48,T4_BURDOCK*24,T2_AGARIC*12|A30|p;T7_POTION_MOB_RESET|10|T7_ALCHEMY_RARE_PANTHER*1!,T7_MULLEIN*144,T6_FOXGLOVE*72,T3_COMFREY*72,T2_AGARIC*36,T7_ALCOHOL*36|A90|p;T3_POTION_CLEANSE2|10|T3_ALCHEMY_RARE_ENT*1!,T3_COMFREY*16|A10|p;T5_POTION_CLEANSE2|10|T5_ALCHEMY_RARE_ENT*1!,T5_TEASEL*48,T3_COMFREY*24,T4_BUTTER*12|A30|p;T7_POTION_CLEANSE2|10|T7_ALCHEMY_RARE_ENT*1!,T7_MULLEIN*144,T4_BURDOCK*72,T3_COMFREY*72,T6_BUTTER*36,T7_ALCOHOL*36|A90|p;T3_POTION_ACID|10|T3_ALCHEMY_RARE_DIREBEAR*1!,T3_COMFREY*16|A10|p;T5_POTION_ACID|10|T5_ALCHEMY_RARE_DIREBEAR*1!,T5_TEASEL*48,T4_BURDOCK*24,T4_MILK*12|A30|p;T7_POTION_ACID|10|T7_ALCHEMY_RARE_DIREBEAR*1!,T7_MULLEIN*144,T6_FOXGLOVE*72,T6_ALCOHOL*72,T6_MILK*36,T7_ALCOHOL*36|A90|p;T4_POTION_BERSERK|10|T3_ALCHEMY_RARE_WEREWOLF*1!,T4_BURDOCK*16|A10|p;T6_POTION_BERSERK|10|T5_ALCHEMY_RARE_WEREWOLF*1!,T6_FOXGLOVE*48,T2_AGARIC*24,T6_ALCOHOL*12|A30|p;T8_POTION_BERSERK|10|T7_ALCHEMY_RARE_WEREWOLF*1!,T8_YARROW*144,T3_COMFREY*72,T6_ALCOHOL*72,T7_ALCOHOL*36,T8_ALCOHOL*36|A90|p;T4_POTION_LAVA|10|T3_ALCHEMY_RARE_IMP*1!,T4_MILK*16|A10|p;T6_POTION_LAVA|10|T5_ALCHEMY_RARE_IMP*1!,T6_MILK*48,T6_FOXGLOVE*24,T3_EGG*12|A30|p;T8_POTION_LAVA|10|T7_ALCHEMY_RARE_IMP*1!,T8_MILK*144,T8_YARROW*72,T7_MULLEIN*72,T5_EGG*36,T8_ALCOHOL*36|A90|p;T4_POTION_GATHER|10|T3_ALCHEMY_RARE_ELEMENTAL*1!,T4_BUTTER*16|A10|p;T6_POTION_GATHER|10|T5_ALCHEMY_RARE_ELEMENTAL*1!,T6_BUTTER*48,T6_FOXGLOVE*24,T5_TEASEL*12|A30|p;T8_POTION_GATHER|10|T7_ALCHEMY_RARE_ELEMENTAL*1!,T8_BUTTER*144,T8_YARROW*72,T7_MULLEIN*72,T6_FOXGLOVE*36,T8_ALCOHOL*36|A90|p;T4_POTION_TORNADO|10|T3_ALCHEMY_RARE_EAGLE*1!,T4_BURDOCK*16|A10|p;T6_POTION_TORNADO|10|T5_ALCHEMY_RARE_EAGLE*1!,T6_FOXGLOVE*48,T5_TEASEL*24,T3_EGG*12|A30|p;T8_POTION_TORNADO|10|T7_ALCHEMY_RARE_EAGLE*1!,T8_YARROW*144,T7_MULLEIN*72,T7_ALCOHOL*72,T5_EGG*36,T8_ALCOHOL*36|A90|p;T4_POTION_LIFEWARD|10|T4_ALCHEMY_RARE_DRAGONAREA*1!,T4_BURDOCK*16|A10|p;T6_POTION_LIFEWARD|10|T6_ALCHEMY_RARE_DRAGONAREA*1!,T6_FOXGLOVE*48,T5_TEASEL*24,T2_AGARIC*12|A30|p;T8_POTION_LIFEWARD|10|T8_ALCHEMY_RARE_DRAGONAREA*1!,T8_YARROW*144,T7_MULLEIN*72,T5_TEASEL*72,T2_AGARIC*36,T8_ALCOHOL*36|A90|p;T1_MEAL_GRILLEDFISH|1|T1_FISHCHOPS*10||f;T1_MEAL_SEAWEEDSALAD|1|T1_SEAWEED*10||f;T1_MEAL_SOUP|10|T1_CARROT*16|F10|f;T3_MEAL_SOUP|10|T3_WHEAT*48|F30|f;T5_MEAL_SOUP|10|T5_CABBAGE*144|F90|f;T1_MEAL_SOUP_FISH|1|T3_FISH_FRESHWATER_SWAMP_RARE*1,T1_CARROT*2|F3|f;T3_MEAL_SOUP_FISH|1|T5_FISH_FRESHWATER_SWAMP_RARE*1,T3_WHEAT*2,T3_COMFREY*2,T3_MEAT*2|F9|f;T5_MEAL_SOUP_FISH|1|T7_FISH_FRESHWATER_SWAMP_RARE*1,T5_CABBAGE*6,T5_TEASEL*6,T5_MEAT*6|F27|f;T2_MEAL_SALAD|10|T2_BEAN*8,T1_CARROT*8|F10|f;T4_MEAL_SALAD|10|T4_TURNIP*24,T3_WHEAT*24|F30|f;T6_MEAL_SALAD|10|T6_POTATO*72,T5_CABBAGE*72|F90|f;T2_MEAL_SALAD_FISH|1|T3_FISH_SALTWATER_ALL_RARE*1,T2_BEAN*1,T2_AGARIC*1|F3|f;T4_MEAL_SALAD_FISH|1|T5_FISH_SALTWATER_ALL_RARE*1,T4_TURNIP*2,T4_BURDOCK*2,T4_MEAT*2|F9|f;T6_MEAL_SALAD_FISH|1|T7_FISH_SALTWATER_ALL_RARE*1,T6_POTATO*6,T6_FOXGLOVE*6,T6_MEAT*6|F27|f;T3_MEAL_PIE|10|T3_WHEAT*2,T3_FLOUR*4,T3_MEAT*8|F10|f;T5_MEAL_PIE|10|T5_CABBAGE*6,T3_FLOUR*12,T5_MEAT*24,T4_MILK*6|F30|f;T7_MEAL_PIE|10|T7_CORN*18,T3_FLOUR*36,T7_MEAT*72,T6_MILK*18|F90|f;T3_MEAL_PIE_FISH|1|T3_FISH_FRESHWATER_MOUNTAIN_RARE*1,T3_FLOUR*1,T3_EGG*1|F3|f;T5_MEAL_PIE_FISH|1|T5_FISH_FRESHWATER_MOUNTAIN_RARE*1,T5_CABBAGE*2,T5_TEASEL*2,T5_EGG*2|F9|f;T7_MEAL_PIE_FISH|1|T7_FISH_FRESHWATER_MOUNTAIN_RARE*1,T7_CORN*6,T7_MULLEIN*6,T7_MEAT*6|F27|f;T3_MEAL_OMELETTE|10|T3_WHEAT*4,T3_MEAT*8,T3_EGG*2|F10|f;T5_MEAL_OMELETTE|10|T5_CABBAGE*12,T5_MEAT*24,T5_EGG*6|F30|f;T7_MEAL_OMELETTE|10|T7_CORN*36,T7_MEAT*72,T5_EGG*18|F90|f;T3_MEAL_OMELETTE_FISH|1|T3_FISH_FRESHWATER_STEPPE_RARE*1,T3_COMFREY*1,T3_EGG*1|F3|f;T5_MEAL_OMELETTE_FISH|1|T5_FISH_FRESHWATER_STEPPE_RARE*1,T5_CABBAGE*2,T5_TEASEL*2,T5_EGG*2|F9|f;T7_MEAL_OMELETTE_FISH|1|T7_FISH_FRESHWATER_STEPPE_RARE*1,T7_CORN*6,T7_MULLEIN*6,T7_MEAT*6|F27|f;T3_MEAL_OMELETTE_AVALON|10|T4_MILK*4,T3_MEAT*8,T3_EGG*2,QUESTITEM_TOKEN_AVALON*10!|F10|f;T5_MEAL_OMELETTE_AVALON|10|T6_MILK*12,T5_MEAT*24,T5_EGG*6,QUESTITEM_TOKEN_AVALON*30!|F30|f;T7_MEAL_OMELETTE_AVALON|10|T8_MILK*36,T7_MEAT*72,T5_EGG*18,QUESTITEM_TOKEN_AVALON*90!|F90|f;T3_MEAL_OMELETTE_DRAGONAREA|1|T3_FISH_FRESHWATER_DRAGON_AREA_RARE*1,T4_MILK*1,T3_COMFREY*1,T3_EGG*1|F3|f;T5_MEAL_OMELETTE_DRAGONAREA|1|T5_FISH_FRESHWATER_DRAGON_AREA_RARE*1,T6_MILK*2,T5_TEASEL*2,T5_EGG*2|F9|f;T7_MEAL_OMELETTE_DRAGONAREA|1|T7_FISH_FRESHWATER_DRAGON_AREA_RARE*1,T7_MULLEIN*6,T5_TEASEL*6,T5_EGG*6|F27|f;T4_MEAL_STEW|10|T4_TURNIP*4,T4_BREAD*4,T4_MEAT*8|F10|f;T6_MEAL_STEW|10|T6_POTATO*12,T4_BREAD*12,T6_MEAT*24|F30|f;T8_MEAL_STEW|10|T8_PUMPKIN*36,T4_BREAD*36,T8_MEAT*72|F90|f;T4_MEAL_STEW_FISH|1|T3_FISH_FRESHWATER_FOREST_RARE*1,T4_TURNIP*1,T4_BURDOCK*1|F3|f;T6_MEAL_STEW_FISH|1|T5_FISH_FRESHWATER_FOREST_RARE*1,T6_POTATO*2,T6_FOXGLOVE*2,T6_MILK*2|F9|f;T8_MEAL_STEW_FISH|1|T7_FISH_FRESHWATER_FOREST_RARE*1,T8_PUMPKIN*6,T8_YARROW*6,T8_MILK*6|F27|f;T4_MEAL_STEW_AVALON|10|T1_CARROT*4,T4_TURNIP*4,T4_MEAT*8,QUESTITEM_TOKEN_AVALON*10!|F10|f;T6_MEAL_STEW_AVALON|10|T5_CABBAGE*12,T6_POTATO*12,T6_MEAT*24,QUESTITEM_TOKEN_AVALON*30!|F30|f;T8_MEAL_STEW_AVALON|10|T7_CORN*36,T8_PUMPKIN*36,T8_MEAT*72,QUESTITEM_TOKEN_AVALON*90!|F90|f;T4_MEAL_SANDWICH|10|T4_BREAD*4,T4_MEAT*8,T4_BUTTER*2|F10|f;T6_MEAL_SANDWICH|10|T4_BREAD*12,T6_MEAT*24,T6_BUTTER*6|F30|f;T8_MEAL_SANDWICH|10|T4_BREAD*36,T8_MEAT*72,T8_BUTTER*18|F90|f;T4_MEAL_SANDWICH_FISH|1|T3_FISH_FRESHWATER_HIGHLANDS_RARE*1,T4_TURNIP*1,T4_BUTTER*1|F3|f;T6_MEAL_SANDWICH_FISH|1|T5_FISH_FRESHWATER_HIGHLANDS_RARE*1,T6_POTATO*2,T6_FOXGLOVE*2,T6_BUTTER*2|F9|f;T8_MEAL_SANDWICH_FISH|1|T7_FISH_FRESHWATER_HIGHLANDS_RARE*1,T8_PUMPKIN*6,T8_YARROW*6,T8_BUTTER*6|F27|f;T4_MEAL_SANDWICH_AVALON|10|T4_BREAD*4,T4_MEAT*8,T4_BUTTER*2,QUESTITEM_TOKEN_AVALON*10!|F10|f;T6_MEAL_SANDWICH_AVALON|10|T4_BREAD*12,T6_MEAT*24,T6_BUTTER*6,QUESTITEM_TOKEN_AVALON*30!|F30|f;T8_MEAL_SANDWICH_AVALON|10|T4_BREAD*36,T8_MEAT*72,T8_BUTTER*18,QUESTITEM_TOKEN_AVALON*90!|F90|f;T3_MEAL_ROAST|10|T3_MEAT*8,T2_BEAN*4,T4_MILK*4|F10|f;T5_MEAL_ROAST|10|T5_MEAT*24,T5_CABBAGE*12,T6_MILK*12|F30|f;T7_MEAL_ROAST|10|T7_MEAT*72,T7_CORN*36,T8_MILK*36|F90|f;T3_MEAL_ROAST_FISH|1|T3_FISH_FRESHWATER_AVALON_RARE*1,T3_COMFREY*1,T4_MILK*1|F3|f;T5_MEAL_ROAST_FISH|1|T5_FISH_FRESHWATER_AVALON_RARE*1,T5_CABBAGE*2,T5_TEASEL*2,T6_MILK*2|F9|f;T7_MEAL_ROAST_FISH|1|T7_FISH_FRESHWATER_AVALON_RARE*1,T7_CORN*6,T7_MULLEIN*6,T8_MILK*6|F27|f";
+const NAMES_RAW="T2_POTION_HEAL=Poção de Cura Menor|Minor Healing Potion|0|potions;T4_POTION_HEAL=Poção de Cura|Healing Potion|0|potions;T6_POTION_HEAL=Poção de Cura Maior|Major Healing Potion|0|potions;T2_POTION_ENERGY=Poção de Energia Menor|Minor Energy Potion|0|potions;T4_POTION_ENERGY=Poção de Energia|Energy Potion|0|potions;T6_POTION_ENERGY=Poção de Energia Maior|Major Energy Potion|0|potions;T3_POTION_REVIVE=Poção de Crescimento Menor|Minor Gigantify Potion|0|potions;T5_POTION_REVIVE=Poção de Crescimento|Gigantify Potion|0|potions;T7_POTION_REVIVE=Poção de Crescimento Maior|Major Gigantify Potion|0|potions;T3_POTION_STONESKIN=Poção de Resistência Menor|Minor Resistance Potion|0|potions;T5_POTION_STONESKIN=Poção de Resistência|Resistance Potion|0|potions;T7_POTION_STONESKIN=Poção de Resistência Maior|Major Resistance Potion|0|potions;T3_POTION_SLOWFIELD=Poção Pegajosa Menor|Minor Sticky Potion|0|potions;T5_POTION_SLOWFIELD=Poção Pegajosa|Sticky Potion|0|potions;T7_POTION_SLOWFIELD=Poção Pegajosa Maior|Major Sticky Potion|0|potions;T4_POTION_COOLDOWN=Poção Venenosa Menor|Minor Poison Potion|0|potions;T6_POTION_COOLDOWN=Poção Venenosa|Poison Potion|0|potions;T8_POTION_COOLDOWN=Poção Venenosa Maior|Major Poison Potion|0|potions;T8_POTION_CLEANSE=Poção de Invisibilidade|Invisibility Potion|0|potions;T3_POTION_MOB_RESET=Poção Calmante Menor|Minor Calming Potion|0|potions;T5_POTION_MOB_RESET=Poção Calmante|Calming Potion|0|potions;T7_POTION_MOB_RESET=Poção Calmante Maior|Major Calming Potion|0|potions;T3_POTION_CLEANSE2=Poção Purificadora Menor|Minor Cleansing Potion|0|potions;T5_POTION_CLEANSE2=Poção Purificadora|Cleansing Potion|0|potions;T7_POTION_CLEANSE2=Poção Purificadora Maior|Major Cleansing Potion|0|potions;T3_POTION_ACID=Poção Ácida Menor|Minor Acid Potion|0|potions;T5_POTION_ACID=Poção Ácida|Acid Potion|0|potions;T7_POTION_ACID=Poção Ácida Maior|Major Acid Potion|0|potions;T4_POTION_BERSERK=Poção de Fúria Menor|Minor Berserk Potion|0|potions;T6_POTION_BERSERK=Poção de Fúria|Berserk Potion|0|potions;T8_POTION_BERSERK=Poção de Fúria Maior|Major Berserk Potion|0|potions;T4_POTION_LAVA=Poção Infernal Menor|Minor Hellfire Potion|0|potions;T6_POTION_LAVA=Poção Infernal|Hellfire Potion|0|potions;T8_POTION_LAVA=Poção Infernal Maior|Major Hellfire Potion|0|potions;T4_POTION_GATHER=Poção de Coleta Menor|Minor Gathering Potion|0|potions;T6_POTION_GATHER=Poção de Coleta|Gathering Potion|0|potions;T8_POTION_GATHER=Poção de Coleta Maior|Major Gathering Potion|0|potions;T4_POTION_TORNADO=Tornado Engarrafado Menor|Minor Tornado in a Bottle|0|potions;T6_POTION_TORNADO=Tornado Engarrafado|Tornado in a Bottle|0|potions;T8_POTION_TORNADO=Tornado Engarrafado Maior|Major Tornado in a Bottle|0|potions;T4_POTION_LIFEWARD=Poção Salva-vidas Menor|Minor Lifeward Potion|0|potions;T6_POTION_LIFEWARD=Poção Salva-vidas|Lifeward Potion|0|potions;T8_POTION_LIFEWARD=Poção Salva-vidas Maior|Major Lifeward Potion|0|potions;T1_MEAL_GRILLEDFISH=Peixe Grelhado|Grilled Fish|0|food;T1_MEAL_SEAWEEDSALAD=Salada de Algas|Seaweed Salad|0|food;T1_MEAL_SOUP=Sopa de Cenoura|Carrot Soup|0|food;T3_MEAL_SOUP=Sopa de Trigo|Wheat Soup|0|food;T5_MEAL_SOUP=Sopa de Repolho|Cabbage Soup|0|food;T1_MEAL_SOUP_FISH=Sopa de Mexilhão Esverdeado|Greenmoor Clam Soup|0|food;T3_MEAL_SOUP_FISH=Sopa de Mexilhão de Águas turvas|Murkwater Clam Soup|0|food;T5_MEAL_SOUP_FISH=Sopa de Mexilhão do Brejo|Blackbog Clam Soup|0|food;T2_MEAL_SALAD=Salada de Feijão|Bean Salad|0|food;T4_MEAL_SALAD=Salada de Nabo|Turnip Salad|0|food;T6_MEAL_SALAD=Salada de Batata|Potato Salad|0|food;T2_MEAL_SALAD_FISH=Salada de Lula das Águas rasas|Shallowshore Squid Salad|0|food;T4_MEAL_SALAD_FISH=Salada de Polvo das Águas médias|Midwater Octopus Salad|0|food;T6_MEAL_SALAD_FISH=Salada de Kraken das Águas profundas|Deepwater Kraken Salad|0|food;T3_MEAL_PIE=Torta de Galinha|Chicken Pie|0|food;T5_MEAL_PIE=Torta de Ganso|Goose Pie|0|food;T7_MEAL_PIE=Torta de Porco|Pork Pie|0|food;T3_MEAL_PIE_FISH=Torta de Olhofrio das Serras|Upland Coldeye Pie|0|food;T5_MEAL_PIE_FISH=Torta de Olhocego das Montanhas|Mountain Blindeye Pie|0|food;T7_MEAL_PIE_FISH=Torta de Olhomorto dos Picos|Frostpeak Deadeye Pie|0|food;T3_MEAL_OMELETTE=Omelete de Galinha|Chicken Omelette|0|food;T5_MEAL_OMELETTE=Omelete de Ganso|Goose Omelette|0|food;T7_MEAL_OMELETTE=Omelete de Porco|Pork Omelette|0|food;T3_MEAL_OMELETTE_FISH=Omelete de Caranguejo do Rio-baixo|Lowriver Crab Omelette|0|food;T5_MEAL_OMELETTE_FISH=Omelete de Caranguejo de Riacho|Drybrook Crab Omelette|0|food;T7_MEAL_OMELETTE_FISH=Omelete de Caranguejo de Poço|Dusthole Crab Omelette|0|food;T3_MEAL_OMELETTE_AVALON=Omelete de Galinha Avaloniano|Avalonian Chicken Omelette|0|food;T5_MEAL_OMELETTE_AVALON=Omelete de Ganso Avaloniano|Avalonian Goose Omelette|0|food;T7_MEAL_OMELETTE_AVALON=Omelete de Porco Avaloniano|Avalonian Pork Omelette|0|food;T3_MEAL_OMELETTE_DRAGONAREA=Omelete de Leybatana Mansa|Carefree Leyfin Omelette|0|food;T5_MEAL_OMELETTE_DRAGONAREA=Omelete de Leybatana Radiante|Brightsoul Leyfin Omelette|0|food;T7_MEAL_OMELETTE_DRAGONAREA=Omelete de Leybatana Dracônica|Dragonbound Leyfin Omelette|0|food;T4_MEAL_STEW=Guisado de Cabra|Goat Stew|0|food;T6_MEAL_STEW=Guisado de Carneiro|Mutton Stew|0|food;T8_MEAL_STEW=Guisado de Carne|Beef Stew|0|food;T4_MEAL_STEW_FISH=Guisado de Enguia Esverdeada|Greenriver Eel Stew|0|food;T6_MEAL_STEW_FISH=Guisado de Enguia Avermelhada|Redspring Eel Stew|0|food;T8_MEAL_STEW_FISH=Guisado de Enguia de Água-podre|Deadwater Eel Stew|0|food;T4_MEAL_STEW_AVALON=Guisado de Cabra Avaloniano|Avalonian Goat Stew|0|food;T6_MEAL_STEW_AVALON=Guisado de Carneiro Avaloniano|Avalonian Mutton Stew|0|food;T8_MEAL_STEW_AVALON=Guisado de Carne Avaloniano|Avalonian Beef Stew|0|food;T4_MEAL_SANDWICH=Sanduíche de Cabra|Goat Sandwich|0|food;T6_MEAL_SANDWICH=Sanduíche de Carneiro|Mutton Sandwich|0|food;T8_MEAL_SANDWICH=Sanduíche de Carne|Beef Sandwich|0|food;T4_MEAL_SANDWICH_FISH=Sanduíche de Larápio de Pedregulho|Stonestream Lurcher Sandwich|0|food;T6_MEAL_SANDWICH_FISH=Sanduíche de Larápio de Água corrente|Rushwater Lurcher Sandwich|0|food;T8_MEAL_SANDWICH_FISH=Sanduíche de Larápio do Trovão|Thunderfall Lurcher Sandwich|0|food;T4_MEAL_SANDWICH_AVALON=Sanduíche de Cabra Avaloniano|Avalonian Goat Sandwich|0|food;T6_MEAL_SANDWICH_AVALON=Sanduíche de Carneiro Avaloniano|Avalonian Mutton Sandwich|0|food;T8_MEAL_SANDWICH_AVALON=Sanduíche de Carne Avaloniano|Avalonian Beef Sandwich|0|food;T3_MEAL_ROAST=Frango Assado|Roast Chicken|0|food;T5_MEAL_ROAST=Ganso Assado|Roast Goose|0|food;T7_MEAL_ROAST=Porco Assado|Roast Pork|0|food;T3_MEAL_ROAST_FISH=Pargo Bruma-branca Assado|Roasted Whitefog Snapper|0|food;T5_MEAL_ROAST_FISH=Pargo Névoa-clara Assado|Roasted Clearhaze Snapper|0|food;T7_MEAL_ROAST_FISH=Pargo Neblina-pura Assado|Roasted Puremist Snapper|0|food;T2_AGARIC=Agárico-arcano|Arcane Agaric|40|herbgarden;T4_BURDOCK=Bardana-crespa|Crenellated Burdock|40|herbgarden;T3_EGG=Ovos de Galinha|Hen Eggs|40|pasture;T6_FOXGLOVE=Dedaleira-tímida|Elusive Foxglove|40|herbgarden;T5_EGG=Ovos de Ganso|Goose Eggs|40|pasture;T6_ALCOHOL=Aguardente de Batata|Potato Schnapps|0|farmingproducts;T4_MILK=Leite de Cabra|Goat's Milk|40|pasture;T6_MILK=Leite de Ovelha|Sheep's Milk|40|pasture;T3_COMFREY=Confrei-claro|Brightleaf Comfrey|40|herbgarden;T5_TEASEL=Cardo-dragão|Dragon Teasel|40|herbgarden;T7_MULLEIN=Verbasco-arredio|Firetouched Mullein|40|herbgarden;T7_ALCOHOL=Carraspana de Milho|Corn Hooch|0|farmingproducts;T8_YARROW=Milefólio-carniçal|Ghoul Yarrow|40|herbgarden;T8_MILK=Leite de Vaca|Cow's Milk|40|pasture;T8_ALCOHOL=Goró de Abóbora|Pumpkin Moonshine|0|farmingproducts;T3_ALCHEMY_RARE_PANTHER=Garras Sombrias Ásperas|Rugged Shadow Claws|0|alchemy;T5_ALCHEMY_RARE_PANTHER=Garras Sombrias Finas|Fine Shadow Claws|0|alchemy;T7_ALCHEMY_RARE_PANTHER=Garras Sombrias Excelentes|Excellent Shadow Claws|0|alchemy;T3_ALCHEMY_RARE_ENT=Raiz Arbórea Áspera|Rugged Sylvian Root|0|alchemy;T5_ALCHEMY_RARE_ENT=Raiz Arbórea Fina|Fine Sylvian Root|0|alchemy;T4_BUTTER=Manteiga de Cabra|Goat's Butter|0|farmingproducts;T7_ALCHEMY_RARE_ENT=Raiz Arbórea Excelente|Excellent Sylvian Root|0|alchemy;T6_BUTTER=Manteiga de Ovelha|Sheep's Butter|0|farmingproducts;T3_ALCHEMY_RARE_DIREBEAR=Patas Espirituais Ásperas|Rugged Spirit Paws|0|alchemy;T5_ALCHEMY_RARE_DIREBEAR=Patas Espirituais Finas|Fine Spirit Paws|0|alchemy;T7_ALCHEMY_RARE_DIREBEAR=Patas Espirituais Excelentes|Excellent Spirit Paws|0|alchemy;T3_ALCHEMY_RARE_WEREWOLF=Presas de Lobisomem Ásperas|Rugged Werewolf Fangs|0|alchemy;T5_ALCHEMY_RARE_WEREWOLF=Presas de Lobisomem Finas|Fine Werewolf Fangs|0|alchemy;T7_ALCHEMY_RARE_WEREWOLF=Presas de Lobisomem Excelentes|Excellent Werewolf Fangs|0|alchemy;T3_ALCHEMY_RARE_IMP=Chifre de Diabrete Áspero|Rugged Imp's Horn|0|alchemy;T5_ALCHEMY_RARE_IMP=Chifres de Diabrete Finos|Fine Imp's Horn|0|alchemy;T7_ALCHEMY_RARE_IMP=Chifres de Diabrete Excelentes|Excellent Imp's Horn|0|alchemy;T3_ALCHEMY_RARE_ELEMENTAL=Dente de Pedra Rúnica Áspero|Rugged Runestone Tooth|0|alchemy;T5_ALCHEMY_RARE_ELEMENTAL=Dente de Pedra Rúnica Fino|Fine Runestone Tooth|0|alchemy;T7_ALCHEMY_RARE_ELEMENTAL=Dente de Pedra Rúnica Excelente|Excellent Runestone Tooth|0|alchemy;T8_BUTTER=Manteiga de Vaca|Cow's Butter|0|farmingproducts;T3_ALCHEMY_RARE_EAGLE=Pena da Alvorada Áspera|Rugged Dawnfeather|0|alchemy;T5_ALCHEMY_RARE_EAGLE=Pena da Alvorada Fina|Fine Dawnfeather|0|alchemy;T7_ALCHEMY_RARE_EAGLE=Pena da Alvorada Excelente|Excellent Dawnfeather|0|alchemy;T4_ALCHEMY_RARE_DRAGONAREA=Sangue de Dragão Diluído|Diluted Dragon Blood|0|alchemy;T6_ALCHEMY_RARE_DRAGONAREA=Sangue de Dragão|Dragon Blood|0|alchemy;T8_ALCHEMY_RARE_DRAGONAREA=Sangue de Dragão Potente|Potent Dragon Blood|0|alchemy;T1_FISHCHOPS=Peixe Picado|Chopped Fish|1|fish;T1_SEAWEED=Alga|Seaweed|1|fish;T1_CARROT=Cenouras|Carrots|40|farm;T3_WHEAT=Feixe de Trigo|Sheaf of Wheat|40|farm;T5_CABBAGE=Repolho|Cabbage|40|farm;T3_FISH_FRESHWATER_SWAMP_RARE=Mexilhão Esverdeado|Greenmoor Clam|10|fish;T5_FISH_FRESHWATER_SWAMP_RARE=Mexilhão de Águas turvas|Murkwater Clam|20|fish;T3_MEAT=Galinha Crua|Raw Chicken|40|farmingproducts;T7_FISH_FRESHWATER_SWAMP_RARE=Mexilhão do Brejo|Blackbog Clam|30|fish;T5_MEAT=Ganso Cru|Raw Goose|40|farmingproducts;T2_BEAN=Feijões|Beans|40|farm;T4_TURNIP=Nabos|Turnips|40|farm;T6_POTATO=Batatas|Potatoes|40|farm;T3_FISH_SALTWATER_ALL_RARE=Lula das Águas rasas|Shallowshore Squid|10|fish;T5_FISH_SALTWATER_ALL_RARE=Polvo das Águas médias|Midwater Octopus|20|fish;T4_MEAT=Cabra Crua|Raw Goat|40|farmingproducts;T7_FISH_SALTWATER_ALL_RARE=Kraken das Águas profundas|Deepwater Kraken|30|fish;T6_MEAT=Carneiro Cru|Raw Mutton|40|farmingproducts;T3_FLOUR=Farinha|Flour|0|farmingproducts;T7_CORN=Fardo de Milho|Bundle of Corn|40|farm;T7_MEAT=Porco Cru|Raw Pork|40|farmingproducts;T3_FISH_FRESHWATER_MOUNTAIN_RARE=Olhofrio das Serras|Upland Coldeye|10|fish;T5_FISH_FRESHWATER_MOUNTAIN_RARE=Olhocego das Montanhas|Mountain Blindeye|20|fish;T7_FISH_FRESHWATER_MOUNTAIN_RARE=Olhomorto dos Picos|Frostpeak Deadeye|30|fish;T3_FISH_FRESHWATER_STEPPE_RARE=Caranguejo do Rio-baixo|Lowriver Crab|10|fish;T5_FISH_FRESHWATER_STEPPE_RARE=Caranguejo de Riacho|Drybrook Crab|20|fish;T7_FISH_FRESHWATER_STEPPE_RARE=Caranguejo de Poço|Dusthole Crab|30|fish;QUESTITEM_TOKEN_AVALON=Energia Avaloniana|Avalonian Energy|64|tokens;T3_FISH_FRESHWATER_DRAGON_AREA_RARE=Leybatana Mansa|Carefree Leyfin|10|fish;T5_FISH_FRESHWATER_DRAGON_AREA_RARE=Leybatana Radiante|Brightsoul Leyfin|20|fish;T7_FISH_FRESHWATER_DRAGON_AREA_RARE=Leybatana Dracônica|Dragonbound Leyfin|30|fish;T4_BREAD=Pão|Bread|0|farmingproducts;T8_PUMPKIN=Abóbora|Pumpkin|40|farm;T8_MEAT=Carne Crua|Raw Beef|40|farmingproducts;T3_FISH_FRESHWATER_FOREST_RARE=Enguia Esverdeada|Greenriver Eel|10|fish;T5_FISH_FRESHWATER_FOREST_RARE=Enguia Avermelhada|Redspring Eel|20|fish;T7_FISH_FRESHWATER_FOREST_RARE=Enguia de Água-podre|Deadwater Eel|30|fish;T3_FISH_FRESHWATER_HIGHLANDS_RARE=Larápio de Pedregulho|Stonestream Lurcher|10|fish;T5_FISH_FRESHWATER_HIGHLANDS_RARE=Larápio de Água corrente|Rushwater Lurcher|20|fish;T7_FISH_FRESHWATER_HIGHLANDS_RARE=Larápio do Trovão|Thunderfall Lurcher|30|fish;T3_FISH_FRESHWATER_AVALON_RARE=Pargo Bruma-branca|Whitefog Snapper|10|fish;T5_FISH_FRESHWATER_AVALON_RARE=Pargo Névoa-clara|Clearhaze Snapper|20|fish;T7_FISH_FRESHWATER_AVALON_RARE=Pargo Neblina-pura|Puremist Snapper|30|fish;T1_FISHSAUCE_LEVEL1=Molho de Peixe Básico|Basic Fish Sauce|0|ingr;T1_FISHSAUCE_LEVEL2=Molho de Peixe Extravagante|Fancy Fish Sauce|0|ingr;T1_FISHSAUCE_LEVEL3=Molho de Peixe Especial|Special Fish Sauce|0|ingr;T1_ALCHEMY_EXTRACT_LEVEL1=Extratos Arcanos Básicos|Basic Arcane Extract|0|ingr;T1_ALCHEMY_EXTRACT_LEVEL2=Extratos Arcanos Refinados|Refined Arcane Extract|0|ingr;T1_ALCHEMY_EXTRACT_LEVEL3=Extratos Arcanos Puros|Pure Arcane Extract|0|ingr;T8_FISH_SALTWATER_ALL_BOSS_SHARK=Tubarão|Shark|200|fish;T1_FISH_FRESHWATER_ALL_COMMON=Corvina Comum|Common Rudd|1|fish;T2_FISH_FRESHWATER_ALL_COMMON=Carpa Listrada|Striped Carp|2|fish;T3_FISH_FRESHWATER_ALL_COMMON=Perca de Albion|Albion Perch|3|fish;T4_FISH_FRESHWATER_ALL_COMMON=Pique Azul|Bluescale Pike|4|fish;T5_FISH_FRESHWATER_ALL_COMMON=Truta Pintada|Spotted Trout|6|fish;T6_FISH_FRESHWATER_ALL_COMMON=Sander Brilhante|Brightscale Zander|8|fish;T7_FISH_FRESHWATER_ALL_COMMON=Peixe-gato Bocudo|Danglemouth Catfish|10|fish;T8_FISH_FRESHWATER_ALL_COMMON=Esturjão de Rio|River Sturgeon|14|fish;T1_FISH_SALTWATER_ALL_COMMON=Arenque Comum|Common Herring|1|fish;T2_FISH_SALTWATER_ALL_COMMON=Cavalinha Listrada|Striped Mackerel|2|fish;T3_FISH_SALTWATER_ALL_COMMON=Solha Chata|Flatshore Plaice|3|fish;T4_FISH_SALTWATER_ALL_COMMON=Bacalhau Azul|Bluescale Cod|4|fish;T5_FISH_SALTWATER_ALL_COMMON=Peixe-lobo Pintado|Spotted Wolffish|6|fish;T6_FISH_SALTWATER_ALL_COMMON=Salmão Forte|Strongfin Salmon|8|fish;T7_FISH_SALTWATER_ALL_COMMON=Atum Azulado|Bluefin Tuna|10|fish;T8_FISH_SALTWATER_ALL_COMMON=Peixe-espada de Aço|Steelscale Swordfish|14|fish;T4_ESSENCE_POTION=Essência Arcana do Adepto|Adept's Arcane Essence|0|alchemy;T4_ESSENCE=Essência Enfraquecida do Adepto|Adept's Faded Essence|0|alchemy;T5_ESSENCE_POTION=Essência Arcana do Perito|Expert's Arcane Essence|0|alchemy;T5_ESSENCE=Essência Enfraquecida do Perito|Expert's Faded Essence|0|alchemy;T6_ESSENCE_POTION=Essência Arcana do Mestre|Master's Arcane Essence|0|alchemy;T6_ESSENCE=Essência Enfraquecida do Mestre|Master's Faded Essence|0|alchemy;T7_ESSENCE_POTION=Essência Arcana do Grão-mestre|Grandmaster's Arcane Essence|0|alchemy;T7_ESSENCE=Essência Enfraquecida do Grão-mestre|Grandmaster's Faded Essence|0|alchemy;T8_ESSENCE_POTION=Essência Arcana do Ancião|Elder's Arcane Essence|0|alchemy;T8_ESSENCE=Essência Enfraquecida do Ancião|Elder's Faded Essence|0|alchemy";
+const CONS_EXTRA="T1_FISHSAUCE_LEVEL1|1|T1_FISHCHOPS*15,T1_SEAWEED*1||f;T1_FISHSAUCE_LEVEL2|1|T1_FISHCHOPS*45,T1_SEAWEED*3||f;T1_FISHSAUCE_LEVEL3|1|T1_FISHCHOPS*135,T1_SEAWEED*9||f";
+const CF_RAW="T2_POTION_HEAL=56/78/123/256;T4_POTION_HEAL=210/277/411/811;T6_POTION_HEAL=768/968/1369/2570;T2_POTION_ENERGY=56/78/123/256;T4_POTION_ENERGY=210/277/411/811;T6_POTION_ENERGY=768/968/1369/2570;T3_POTION_REVIVE=56/78/123/256;T5_POTION_REVIVE=294/361/494/895;T7_POTION_REVIVE=1020/1220/1620/2821;T3_POTION_STONESKIN=56/78/123/256;T5_POTION_STONESKIN=294/361/494/895;T7_POTION_STONESKIN=1272/1472/1873/3073;T3_POTION_SLOWFIELD=56/78/123/256;T5_POTION_SLOWFIELD=294/361/494/895;T7_POTION_SLOWFIELD=1272/1472/1873/3073;T4_POTION_COOLDOWN=84/106/151/284;T6_POTION_COOLDOWN=378/445/578/979;T8_POTION_COOLDOWN=1272/1472/1873/3073;T8_POTION_CLEANSE=1272/1472/1873/3073;T3_POTION_MOB_RESET=56/78/123/256;T5_POTION_MOB_RESET=294/361/494/895;T7_POTION_MOB_RESET=1272/1472/1873/3073;T3_POTION_CLEANSE2=56/78/123/256;T5_POTION_CLEANSE2=298/365/498/898;T7_POTION_CLEANSE2=1283/1484/1884/3085;T3_POTION_ACID=56/78/123/256;T5_POTION_ACID=294/361/494/895;T7_POTION_ACID=1296/1496/1896/3097;T4_POTION_BERSERK=56/78/123/256;T6_POTION_BERSERK=298/365/498/898;T8_POTION_BERSERK=1307/1507/1908/3108;T4_POTION_LAVA=56/78/123/256;T6_POTION_LAVA=294/361/494/895;T8_POTION_LAVA=1272/1472/1873/3073;T4_POTION_GATHER=61/84/128/262;T6_POTION_GATHER=310/376/510/910;T8_POTION_GATHER=1319/1520/1920/3121;T4_POTION_TORNADO=56/78/123/256;T6_POTION_TORNADO=294/361/494/895;T8_POTION_TORNADO=1296/1496/1896/3097;T4_POTION_LIFEWARD=56/78/123/256;T6_POTION_LIFEWARD=294/361/494/895;T8_POTION_LIFEWARD=1296/1496/1896/3097;T1_MEAL_GRILLEDFISH=15;T1_MEAL_SEAWEEDSALAD=4;T1_MEAL_SOUP=56/78/123/256;T3_MEAL_SOUP=168/235/368/769;T5_MEAL_SOUP=504/704/1105/2306;T1_MEAL_SOUP_FISH=77/144/278/678;T3_MEAL_SOUP_FISH=231/432/832/2033;T5_MEAL_SOUP_FISH=672/1272/2473/6076;T2_MEAL_SALAD=56/78/123/256;T4_MEAL_SALAD=168/235/368/769;T6_MEAL_SALAD=504/704/1105/2306;T2_MEAL_SALAD_FISH=77/144/278/678;T4_MEAL_SALAD_FISH=231/432/832/2033;T6_MEAL_SALAD_FISH=672/1272/2473/6076;T3_MEAL_PIE=53/75/120/253;T5_MEAL_PIE=180/246/380/780;T7_MEAL_PIE=540/739/1140/2341;T3_MEAL_PIE_FISH=81/147/281/681;T5_MEAL_PIE_FISH=225/425/825/2026;T7_MEAL_PIE_FISH=672/1272/2473/6076;T3_MEAL_OMELETTE=52/74/118/252;T5_MEAL_OMELETTE=155/222/355/755;T7_MEAL_OMELETTE=464/665/1065/2266;T3_MEAL_OMELETTE_FISH=77/144/278/678;T5_MEAL_OMELETTE_FISH=225/425/825/2026;T7_MEAL_OMELETTE_FISH=672/1272/2473/6076;T3_MEAL_OMELETTE_AVALON=52/74/118/252;T5_MEAL_OMELETTE_AVALON=155/222/355/755;T7_MEAL_OMELETTE_AVALON=464/665/1065/2266;T3_MEAL_OMELETTE_DRAGONAREA=77/144/278/678;T5_MEAL_OMELETTE_DRAGONAREA=225/425/825/2026;T7_MEAL_OMELETTE_DRAGONAREA=672/1272/2473/6076;T4_MEAL_STEW=61/84/128/262;T6_MEAL_STEW=184/251/384/785;T8_MEAL_STEW=551/752/1152/2353;T4_MEAL_STEW_FISH=77/144/278/678;T6_MEAL_STEW_FISH=225/425/825/2026;T8_MEAL_STEW_FISH=652/1253/2454/6056;T4_MEAL_STEW_AVALON=58/81/125/259;T6_MEAL_STEW_AVALON=176/243/376/777;T8_MEAL_STEW_AVALON=528/728/1128/2329;T4_MEAL_SANDWICH=55/77/122/255;T6_MEAL_SANDWICH=165/231/365/765;T8_MEAL_SANDWICH=494/694/1094/2295;T4_MEAL_SANDWICH_FISH=81/147/281/681;T6_MEAL_SANDWICH_FISH=231/432/832/2033;T8_MEAL_SANDWICH_FISH=672/1272/2473/6076;T4_MEAL_SANDWICH_AVALON=55/77/122/255;T6_MEAL_SANDWICH_AVALON=165/231/365/765;T8_MEAL_SANDWICH_AVALON=494/694/1094/2295;T3_MEAL_ROAST=58/81/125/259;T5_MEAL_ROAST=176/243/376/777;T7_MEAL_ROAST=528/728/1128/2329;T3_MEAL_ROAST_FISH=77/144/278/678;T5_MEAL_ROAST_FISH=225/425/825/2026;T7_MEAL_ROAST_FISH=652/1253/2454/6056";
+
+/* ======================= Refino, Craft e Itens ======================= */
+const CN=CITIES.map(c=>c[0]);
+const RF=[18,31,54,94,164,287,503,880,1539,2694,4714];
+const GF=[1286,2251,3939,6893,12064,21111,36945,64653,113144];
+const CF={};for(const s of CF_RAW.split(';')){const [k,v]=s.split('=');CF[k]=v.split('/').map(Number)}
+const NM={};for(const s of NAMES_RAW.split(';')){const i=s.indexOf('='),[pt,en,iv,cat]=s.slice(i+1).split('|');NM[s.slice(0,i)]={pt,en,iv:+iv||0,cat}}
+const ARTV={};for(const s of ART_RAW.split(';')){const [k,v]=s.split('=');ARTV[k]=+v}
+const RT=['WOOD','ORE','FIBER','HIDE','ROCK'],R2={WOOD:'PLANKS',ORE:'METALBAR',FIBER:'CLOTH',HIDE:'LEATHER',ROCK:'STONEBLOCK'};
+const RCITY={PLANKS:'Fort Sterling',METALBAR:'Thetford',CLOTH:'Lymhurst',LEATHER:'Martlock',STONEBLOCK:'Bridgewatch'};
+const CCODE={L:'Lymhurst',F:'Fort Sterling',B:'Bridgewatch',M:'Martlock',T:'Thetford',C:'Caerleon',R:'Brecilien'};
+const rid=(t,b,e)=>`T${t}_${b}${e?`_LEVEL${e}@${e}`:''}`;
+const refIV=(t,e)=>t<4?4*2**(t-2):16*2**(t-4)*2**e;
+const RAWN=[0,0,1,2,2,3,4,5,5];
+const maxEn=b=>b==='STONEBLOCK'?0:b==='ROCK'?3:4;
+const rrOf=pb=>pb/(100+pb);
+const sg=n=>(n>=0?'+':'')+fmt(n);
+const RISKY=['Caerleon','Brecilien'];
+
+/* receitas */
+function mkRefine(){const out=[];
+  for(const raw of RT){const ref=R2[raw];
+    for(let t=2;t<=8;t++)for(let e=0;e<=(t>=4?maxEn(ref):0);e++){
+      const ins=[{id:rid(t,raw,e),n:RAWN[t],ret:true}];
+      if(t>2)ins.push({id:rid(t-1,ref,t-1>=4?e:0),n:1,ret:true});
+      out.push({id:rid(t,ref,e),t,e,b:ref,amt:1,ins,iv:refIV(t,e),home:RCITY[ref],spec:40,kind:'refine',focus:RF[t-4+e+2]})}}
+  return out}
+const GEAR=GEAR_RAW.split(';').map(s=>{const [b,cc,comp]=s.split(':'),ins=[],art=[];let alc=null;
+  for(const p of comp.split(',')){if(p[0]==='@'){const [n,c]=p.slice(1).split('*');art.push([n,+c])}
+    else if(p[0]==='$')alc=p.slice(1).split('/').map(x=>{const [id,c]=x.split('*');return [id,+c]});
+    else{const [m,c]=p.split('*');ins.push([m,+c])}}
+  return {b,home:CCODE[cc],ins,art,alc}});
+function gearRec(g,t,e){const nres=g.ins.reduce((s,x)=>s+x[1],0),ins=g.ins.map(([m,n])=>({id:rid(t,m,e),n,ret:true}));let iv=nres*refIV(t,e);
+  for(const [a,n] of g.art){ins.push({id:`T${t}_ARTEFACT_${a}`,n,ret:false});iv+=(ARTV[a]||0)*2**(t-4)*n}
+  if(g.alc){const [id,n]=g.alc[t-4];ins.push({id,n,ret:false})}
+  return {id:mkId(t,g.b,e),t,e,b:g.b,amt:1,ins,iv,home:g.home,spec:15,kind:'gear',focus:Math.round(GF[t-4+e]*nres/24),cat:catOf(g.b)}}
+let GALL=null;const gearAll=()=>GALL||(GALL=GEAR.flatMap(g=>[4,5,6,7,8].flatMap(t=>[0,1,2,3,4].map(e=>gearRec(g,t,e)))));
+const CONS=(CONS_RAW+';'+CONS_EXTRA).split(';').map(s=>{const [id,amt,ins,en,k]=s.split('|');
+  return {id,amt:+amt,en,k,ins:ins.split(',').map(x=>{const nr=x.endsWith('!'),[i,n]=x.replace('!','').split('*');return {id:i,n:+n,ret:!nr}})}});
+function consRec(c,e){const ins=c.ins.map(x=>({...x}));
+  if(e)ins.push({id:(c.en[0]==='A'?'T1_ALCHEMY_EXTRACT_LEVEL':'T1_FISHSAUCE_LEVEL')+e,n:+c.en.slice(1),ret:true});
+  return {id:c.id+(e?'@'+e:''),t:+c.id[1],e,b:c.id,amt:c.amt,ins,iv:ins.reduce((s,x)=>s+(NM[x.id]?NM[x.id].iv:0)*x.n,0),
+    home:c.k==='p'?'Brecilien':'Caerleon',spec:15,kind:c.k==='p'?'pot':'food',focus:(CF[c.id]||[])[e]||0}}
+const REC={refine:mkRefine(),food:[],pot:[]};
+for(const c of CONS)for(let e=0;e<=(c.en?3:0);e++){const r=consRec(c,e);REC[r.kind].push(r)}
+const RIDX=new Map([...REC.refine,...REC.food,...REC.pot].map(r=>[r.id,r]));
+const USED=new Map();for(const r of RIDX.values())for(const x of r.ins){let l=USED.get(x.id);if(!l)USED.set(x.id,l=[]);l.push(r)}
+
+/* nomes */
+function idName(id){const base=id.replace(/@\d$/,''),L=S.lang==='en';
+  if(NM[base])return L?NM[base].en:NM[base].pt;
+  const am=base.match(/^T\d_ARTEFACT_(.+)$/);if(am){const g=BYB[am[1]];return g?(L?`${g.en} artifact`:`Artefato: ${g.pt}`):base}
+  const p=parseId(id),it=BYB[p.b];if(!it)return base;
+  return it.res?resNm(it,p.t):(L?`${TEN[p.t]} ${it.en}`:`${it.pt} do ${TPT[p.t]}`)}
+const idTE=id=>{const m=id.match(/^T(\d)/),e=id.match(/@(\d)$/);return {t:m?+m[1]:0,e:e?+e[1]:0}};
+const teTxt=id=>{const {t,e}=idTE(id);return `Grau ${t}${e?'.'+e:''}`};
+async function copyBtn(cp){const t=cp.dataset.copy,old=cp.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
+  cp.textContent='Copiado!';setTimeout(()=>cp.textContent=old,1400)}
+
+/* preços */
+const PX=new Map();let PXSRV=S.server;const pxk=(l,id)=>l+'|'+id;
+const mkProg=sel=>(f,txt)=>{const el=$(sel);el.hidden=false;if(f!=null)el.querySelector('i').style.width=(f*100).toFixed(1)+'%';el.querySelector('span').textContent=txt};
+const cProg=mkProg('#cProg'),iProg=mkProg('#iProg');
+async function fetchPX(ids,locs,label,o){
+  if(PXSRV!==S.server){PX.clear();PXSRV=S.server}
+  await pool(batches([...new Set(ids)],`${HOSTS[S.server]}/api/v2/stats/prices/`,`.json?locations=${locs.map(encodeURIComponent).join(',')}&qualities=1`),3,arr=>{
+    for(const r of arr){if(r.sell_price_min>0||r.buy_price_max>0)PX.set(pxk(r.city,r.item_id),{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})}},label,o);
+}
+
+/* motor de cálculo */
+function buyAtLoc(id,loc,x){const o=PX.get(pxk(loc,id));if(!o)return null;
+  if(CS.buyMode==='order'&&o.b>0&&x.now-o.bd<=x.maxAge&&(!(o.s>0)||o.b>=o.s*0.6))return {u:(o.b+1)*1.025,p:o.b+1,d:o.bd,loc,ord:1};
+  if(o.s>0&&x.now-o.sd<=x.maxAge)return {u:o.s,p:o.s,d:o.sd,loc};
+  return null}
+function buyMin(id,x){if(x.bm&&x.bm.has(id))return x.bm.get(id);let b=null;for(const c of CN){const v=buyAtLoc(id,c,x);if(v&&(!b||v.u<b.u))b=v}if(x.bm)x.bm.set(id,b);return b}
+function sellAtLoc(id,loc,x){const o=PX.get(pxk(loc,id));if(!o)return null;const fr=t=>x.now-t<=x.maxAge;
+  if(CS.sellMode==='order'){const fee=x.tax+0.025,av=VOL.get(vkey(loc,id,1));
+    if(loc===BM){if(!(o.b>0&&fr(o.bd)))return null;const p=Math.round(Math.max(o.b,av&&av.a||0));return {n:p*(1-fee),p,d:o.bd,loc,ord:1}}
+    if(!(o.s>1&&fr(o.sd))||(o.b>0&&o.s>o.b*3))return null;let p=o.s-1;if(av&&av.a)p=Math.min(p,Math.round(av.a*1.3));return {n:p*(1-fee),p,d:o.sd,loc,ord:1}}
+  if(!(o.b>0&&fr(o.bd)))return null;return {n:o.b*(1-x.tax),p:o.b,d:o.bd,loc}}
+function sellBest(rc,c,x){const ls=CS.sellAt==='here'?[c]:rc.kind==='gear'?(CS.sellAt==='bm'?[BM]:[...CN,BM]):CN;let b=null;
+  for(const l of ls){const s=sellAtLoc(rc.id,l,x);if(s&&(!b||s.n>b.n))b=s}return b}
+function evalR(rc,c,focus,own,x){
+  const pb=18+(c===rc.home?rc.spec:0)+(+CS.daily||0)+(focus?59:0),rr=rrOf(pb);let mat=0,miss=0;const lines=[];
+  for(const it of rc.ins){let b=CS.buyAt==='here'?buyAtLoc(it.id,c,x):buyMin(it.id,x);
+    if(own){const o=own.get(it.id);if(o&&(!b||o.u<b.u))b={u:o.u,p:o.u,loc:o.c,own:1}}
+    if(!b){miss++;lines.push({...it,b:null});continue}
+    const eff=it.n*b.u*(it.ret?1-rr:1);mat+=eff;lines.push({...it,b,eff})}
+  const fee=rc.iv*0.1125*(+CS.fee||0)/100,cost=miss?null:(mat+fee)/rc.amt,sell=sellBest(rc,c,x),profit=cost!=null&&sell?sell.n-cost:null;
+  return {c,pb,rr,mat,fee,lines,miss,cost,sell,profit,roi:profit!=null&&cost>0?profit/cost:null}}
+function pick(evs){if(CS.city!=='auto')return evs.find(e=>e.c===CS.city)||null;let b=null;
+  for(const e of evs)if(e.profit!=null&&(!b||e.profit>b.profit))b=e;if(b)return b;
+  for(const e of evs)if(e.cost!=null&&(!b||e.cost<b.cost))b=e;return b}
+const ctx=lenient=>({now:Date.now(),maxAge:(lenient?Math.max(parseFloat(S.age),24):parseFloat(S.age))*36e5,tax:S.prem==='sim'?.04:.08,bm:new Map()});
+
+/* ---------- aba Refino e Craft ---------- */
+const CDEF={mode:'refine',city:'auto',focus:false,fred:0,daily:0,fee:500,buyAt:'cheap',buyMode:'instant',sellAt:'best',sellMode:'direct',chain:true,gcat:'all',sort:'profit',dir:-1,minProfit:0,minVol:0,q:'',
+  tiers:{refine:[4,5,6,7,8],gear:[4,5,6,7,8],food:[1,2,3,4,5,6,7,8],pot:[2,3,4,5,6,7,8]},ench:{refine:[0,1,2,3,4],gear:[0,1,2,3,4],food:[0,1,2,3],pot:[0,1,2,3]}};
+const CS=S.craft={...CDEF,...(S.craft&&typeof S.craft==='object'?S.craft:{})};
+for(const k of ['tiers','ench']){const v=CS[k]&&typeof CS[k]==='object'&&!Array.isArray(CS[k])?CS[k]:{};CS[k]={};for(const m in CDEF[k])CS[k][m]=Array.isArray(v[m])&&v[m].length?v[m]:[...CDEF[k][m]]}
+const CMODES=[['refine','Refino'],['gear','Equipamentos'],['food','Comida'],['pot','Poções'],['bonus','Bônus das cidades']];
+if(!CMODES.some(m=>m[0]===CS.mode))CS.mode='refine';
+const TR={refine:[2,3,4,5,6,7,8],gear:[4,5,6,7,8],food:[1,2,3,4,5,6,7,8],pot:[2,3,4,5,6,7,8]};
+const ER={refine:[0,1,2,3,4],gear:[0,1,2,3,4],food:[0,1,2,3],pot:[0,1,2,3]};
+const GCATS=[['all','Todos'],['arma','Armas'],['off','Mão secundária'],['cabeca','Capacetes'],['armadura','Armaduras'],['botas','Botas'],['bolsa','Bolsas'],['capa','Capas']];
+const CDIR={profit:-1,roi:-1,pot:-1,spf:-1,vol:-1,cost:1,sellp:-1,name:1,city:1};
+if(!CDIR[CS.sort])CS.sort='profit';
+let cOptOpen=!matchMedia('(max-width:720px)').matches,CD={},CROWS=[],CMISS=0,COPEN=new Set(),CLIMIT=100,cBusy=false,cCtrl=null,cvBusy=false;
+const gearSel=()=>gearAll().filter(r=>CS.tiers.gear.includes(r.t)&&CS.ench.gear.includes(r.e)&&(CS.gcat==='all'||r.cat===CS.gcat));
+const modeList=m=>m==='gear'?gearSel():REC[m];
+function needIds(m){const s=new Set();for(const r of modeList(m)){s.add(r.id);for(const x of r.ins)s.add(x.id)}return [...s]}
+const showRc=(rc,m)=>CS.tiers[m].includes(rc.t)&&CS.ench[m].includes(rc.e);
+function cNote(html,err){$('#cMsg').innerHTML=html?`<div class="note${err?' err':''}">${html}</div>`:''}
+
+function drawModes(){$('#cModes').innerHTML=CMODES.map(([k,l])=>`<button type="button" role="tab" data-m="${k}" aria-selected="${CS.mode===k}">${l}</button>`).join('')}
+function drawCSet(){
+  const m=CS.mode,o=(v,l,cur)=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${l}</option>`;
+  const chips=(k,arr,lab)=>`<span class="chips" data-ck="${k}"><span class="cl">${lab}</span>${arr.map(v=>`<button type="button" data-v="${v}" aria-pressed="${CS[k][m].includes(v)}">${k==='ench'?'.'+v:v}</button>`).join('')}</span>`;
+  if(CS.sellAt==='bm'&&m!=='gear')CS.sellAt='best';
+  const sum=`${CS.city==='auto'?'cidade de mais lucro':esc(CS.city)} · ${CS.focus?'com foco':'sem foco'}${+CS.daily?` · dia +${CS.daily}%`:''} · taxa ${fmt(+CS.fee||0)} · ${CS.buyMode==='order'?'compra com ordem':'compra na hora'} · ${CS.sellMode==='order'?'venda com pedido':'venda na hora'}`;
+  $('#cSet').innerHTML=`<details class="copt"${cOptOpen?' open':''}><summary>Opções: <b>${sum}</b></summary><div class="copti"><div class="cs-row">
+<label>Fabricar em <select data-c="city">${o('auto','onde der mais lucro',CS.city)}${CN.map(c=>o(c,c,CS.city)).join('')}</select></label>
+<label><input type="checkbox" data-c="focus"${CS.focus?' checked':''}>Usar foco</label>
+<label data-fr${CS.focus?'':' hidden'}>Desconto de foco <input type="number" class="short" data-c="fred" min="0" max="90" step="1" value="${CS.fred}" inputmode="numeric"> %</label>
+<label>Bônus do dia <select data-c="daily">${o(0,'nenhum',CS.daily)}${o(10,'+10%',CS.daily)}${o(20,'+20%',CS.daily)}</select></label>
+<label>Taxa da estação <input type="number" class="short" data-c="fee" min="0" step="50" value="${CS.fee}" inputmode="numeric"> por 100 de nutrição</label>
+</div><div class="cs-row">
+<label>Comprar material <select data-c="buyAt">${o('cheap','na cidade mais barata',CS.buyAt)}${o('here','na cidade onde fabrico',CS.buyAt)}</select><select data-c="buyMode">${o('instant','na hora',CS.buyMode)}${o('order','com ordem de compra (+2,5%)',CS.buyMode)}</select></label>
+<label>Vender <select data-c="sellAt">${o('best','onde pagar mais',CS.sellAt)}${o('here','na cidade onde fabrico',CS.sellAt)}${m==='gear'?o('bm','no Mercado Negro',CS.sellAt):''}</select><select data-c="sellMode">${o('direct','na hora',CS.sellMode)}${o('order','com pedido de venda (+2,5%)',CS.sellMode)}</select></label>
+</div></div></details><div class="cs-row">
+${chips('tiers',TR[m],'Grau')}${chips('ench',ER[m],'Encant.')}
+${m==='gear'?`<label>Tipo <select data-c="gcat">${GCATS.map(([v,l])=>o(v,l,CS.gcat)).join('')}</select></label>`:''}
+${m==='refine'?`<label><input type="checkbox" data-c="chain"${CS.chain?' checked':''}>Tier anterior: usar o meu refino quando sair mais barato</label>`:''}
+<label><input type="checkbox" data-c="prem"${S.prem==='sim'?' checked':''}>Premium</label>
+<label>Preços de até <select data-c="age">${[['0.5','30 min'],['1','1 hora'],['2','2 horas'],['4','4 horas'],['8','8 horas'],['24','24 horas']].map(([v,l])=>o(v,l,S.age)).join('')}</select></label>
+<button type="button" class="btn go" id="cGo">${cBusy?'Cancelar':'Atualizar preços'}</button>
+</div><p class="rr" id="cRR"></p>`;
+  rrLine()}
+function rrLine(){const m=CS.mode;if(m==='bonus')return;const sp=m==='refine'?40:15,d=+CS.daily||0,f=CS.focus?59:0,what=m==='refine'?'refino':'fabricação';
+  const home=m==='refine'?'Martlock no couro, Thetford nas barras…':m==='food'?'Caerleon':m==='pot'?'Brecilien':'a cidade de cada item';
+  $('#cRR').innerHTML=`Com essas opções volta <b>${pct(rrOf(18+sp+d+f))}</b> do material na cidade com bônus de ${what} (${home}) e <b>${pct(rrOf(18+d+f))}</b> nas outras.${CS.focus?'':` Com foco subiria para ${pct(rrOf(18+sp+d+59))}.`}`}
+function syncCHead(){document.querySelectorAll('#cHead [data-s]').forEach(b=>b.setAttribute('aria-sort',b.dataset.s===CS.sort?(CS.dir<0?'descending':'ascending'):'none'));
+  $('#cSort').value=CS.sort;$('#cDir').textContent=CS.dir<0?'▼':'▲';$('#cDir').title=CS.dir<0?'Do maior para o menor':'Do menor para o maior'}
+
+function craftEnter(){drawModes();
+  if(CS.mode==='bonus')return craftRender();
+  drawCSet();for(const [id,k] of [['#cMinProfit','minProfit'],['#cMinVol','minVol'],['#cQ','q']])$(id).value=CS[k]??'';
+  const d=CD[CS.mode];
+  if(!d||d.server!==S.server||Date.now()-d.at>15*6e4){if(CS.mode!=='gear'){craftRender();craftLoad()}else{CD.gear=null;craftRender()}}
+  else craftCompute()}
+async function craftLoad(){
+  if(cBusy){cCtrl.abort();return}
+  const m=CS.mode;if(m==='bonus')return;
+  cBusy=true;cCtrl=new AbortController();const go=$('#cGo');if(go){go.textContent='Cancelar';go.classList.add('busy')}cNote('');
+  try{
+    await fetchPX(needIds(m),m==='gear'?LOCS:CN,'Lendo os preços dos materiais e dos itens',{sig:cCtrl.signal,prog:cProg});
+    CD[m]={at:Date.now(),server:S.server,ids:new Set(needIds(m))};
+    COPEN.clear();CLIMIT=100;craftCompute();
+    const want=CROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,250);
+    if(want.length){await loadVolume(HOSTS[S.server],want.map(r=>({id:r.rc.id,q:1,best:{dest:r.best.sell.loc}})),'Vendo quanto cada item vende por dia',{sig:cCtrl.signal,prog:cProg});craftCompute()}
+  }catch(e){if(cCtrl.signal.aborted)cNote('Busca cancelada.');else cNote(esc(e.message||e)+'. Tente de novo em instantes.',true);craftCompute()}
+  finally{cBusy=false;$('#cProg').hidden=true;const g=$('#cGo');if(g){g.textContent='Atualizar preços';g.classList.remove('busy')}}
+}
+async function craftEnsureVol(){if(cBusy||cvBusy||CS.mode==='bonus')return;
+  const want=CROWS.filter(r=>r.best.profit>0).sort((a,b)=>b.best.profit-a.best.profit).slice(0,250).filter(r=>!VOL.has(vkey(r.best.sell.loc,r.rc.id,1)));
+  if(!want.length)return;cvBusy=true;
+  try{await loadVolume(HOSTS[S.server],want.map(r=>({id:r.rc.id,q:1,best:{dest:r.best.sell.loc}})),'Vendo quanto cada item vende por dia',{sig:null,prog:cProg})}catch(e){}
+  finally{cvBusy=false;$('#cProg').hidden=true}
+  craftCompute()}
+function craftCompute(){
+  const m=CS.mode,d=CD[m];
+  if(m==='bonus'||!d||d.server!==S.server){CROWS=[];return craftRender()}
+  const x=ctx(false),list=m==='refine'?[...REC.refine].sort((a,b)=>a.t-b.t):modeList(m),own=m==='refine'&&CS.chain?new Map():null,rows=[];let miss=0;
+  const fr=Math.min(90,Math.max(0,+CS.fred||0))/100;
+  for(const rc of list){
+    const evs=CN.map(c=>evalR(rc,c,CS.focus,own,x)),best=pick(evs);
+    if(own&&best&&best.cost!=null)own.set(rc.id,{u:best.cost,c:best.c});
+    if(!showRc(rc,m))continue;
+    if(!best||best.profit==null){miss++;continue}
+    const alt=evalR(rc,best.c,!CS.focus,own,x),fc=rc.focus*(1-fr);
+    const pf=CS.focus?best.profit:alt.profit,pn=CS.focus?alt.profit:best.profit;
+    rows.push({rc,best,evs,alt,fc,spf:fc>0&&pf!=null&&pn!=null?(pf-pn)*rc.amt/fc:null});
+  }
+  CROWS=rows;CMISS=miss;craftRender();
+  if(!cBusy)setTimeout(craftEnsureVol);
+}
+const cvol=r=>VOL.get(vkey(r.best.sell.loc,r.rc.id,1));
+const CKEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,pot:r=>{const v=cvol(r);return v?r.best.profit*v.v:null},vol:r=>cvol(r)?.v??null,spf:r=>r.spf,cost:r=>r.best.cost,sellp:r=>r.best.sell.p,name:r=>idName(r.rc.id),city:r=>r.best.c};
+function craftFiltered(){const q=(CS.q||'').trim().toLowerCase(),mp=CS.minProfit===''||CS.minProfit==null?-Infinity:+CS.minProfit,mv=+CS.minVol||0;
+  const f=CROWS.filter(r=>r.best.profit>=mp&&(!mv||(cvol(r)?.v??-1)>=mv)&&(!q||idName(r.rc.id).toLowerCase().includes(q)||r.rc.id.toLowerCase().includes(q)));
+  const g=CKEYS[CS.sort]||CKEYS.profit,d=CS.dir||-1;
+  return f.sort((a,b)=>{const x=g(a),y=g(b);if(x==null||y==null)return (x==null)-(y==null);return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*d})}
+const INTRO={refine:['Refino','Lucre transformando recurso bruto em refinado. A conta já usa a taxa de retorno da cidade: Martlock dá +40% no couro, Thetford nas barras, Lymhurst no tecido, Fort Sterling nas tábuas e Bridgewatch nos blocos.'],
+  gear:['Fabricar equipamentos','Veja quanto custa fazer cada arma ou armadura e por quanto ela vende nas cidades e no Mercado Negro. Escolha grau, encantamento e tipo lá em cima e aperte Atualizar preços.'],
+  food:['Cozinhar','Comidas com bônus em Caerleon (+15%). Inclui os molhos de peixe, feitos com peixe picado e alga.'],
+  pot:['Alquimia','Poções com bônus em Brecilien (+15%). Os pedaços raros (garras, raízes, presas…) não voltam no retorno.']};
+function craftRender(){
+  drawModes();const m=CS.mode;$('#cBonus').hidden=m!=='bonus';$('#cMain').hidden=m==='bonus';
+  if(m==='bonus'){$('#cBonus').innerHTML=bonusHTML();return}
+  syncCHead();const d=CD[m];
+  $('#cIntro').hidden=!!d;$('#cRes').hidden=!d;
+  if(!d){const [t,p]=INTRO[m];$('#cIntroT').textContent=t;
+    $('#cIntroP').innerHTML=esc(p)+(m==='gear'?` <br><b>${fmt(gearSel().length)} itens</b> com os filtros atuais.`:cBusy?'':' Carregando os preços…');return}
+  const list=craftFiltered(),em=$('#cEmpty');
+  $('#cList').innerHTML=list.slice(0,CLIMIT).map(cRowHTML).join('');
+  $('#cMore').hidden=list.length<=CLIMIT;em.hidden=list.length>0;
+  if(!list.length)em.innerHTML=CROWS.length?'<b>Nada com esses filtros</b>Diminua o lucro mínimo ou as vendas por dia, ou limpe a busca.':`<b>Nenhuma receita dá lucro agora</b>Tente usar foco, marcar o bônus do dia, comprar material com ordem de compra, vender com pedido de venda ou aceitar preços mais antigos.`;
+  const b=list[0];$('#cBest').hidden=!b;
+  if(b){const c=b.best,s=c.sell,v=cvol(b),pd=CS.sort==='pot'&&v&&v.v>0;
+    $('#cBest').innerHTML=`<div class="bt">${icon(b.rc.id,1,54)}<div><div class="k">Melhor agora</div><div class="bn">${m==='refine'?'Refine':m==='food'?'Cozinhe':'Fabrique'} <b>${esc(idName(b.rc.id))}</b> (${teTxt(b.rc.id)}) em <b>${esc(c.c)}</b>${c.c===b.rc.home?' (cidade com bônus)':''} e venda ${s.loc===BM?'no <b>Mercado Negro</b>':`em <b>${esc(s.loc)}</b>`} por ${money(s.p)}</div></div></div><div class="bp">${pd?`+${short(c.profit*v.v)}<small>por dia, se vender ~${num1(v.v)} (${sg(c.profit)} cada)</small>`:`${sg(c.profit)}<small>por item · ${pct(c.roi)}${CS.focus&&b.spf!=null?` · ${num1(b.spf)} prata/foco`:''}</small>`}</div>`}
+  $('#cStats').textContent=`${fmt(list.length)} receitas com os seus filtros${CMISS?` · ${fmt(CMISS)} sem preço suficiente`:''} · servidor ${SRV[d.server]} · preços lidos às ${new Date(d.at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`;
+}
+function cRowHTML(r){
+  const rc=r.rc,b=r.best,s=b.sell,v=cvol(r),k=rc.id,open=COPEN.has(k);
+  let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
+<div class="c-item"><div class="it">${icon(rc.id,1,58)}<div><b>${esc(idName(rc.id))}</b><small>${teTxt(rc.id)}${rc.amt>1?` · sai ${rc.amt} por vez`:''}</small><div class="acts"><button type="button" class="btnd sm cp" data-copy="${esc(idName(rc.id))}" title="Copiar o nome para colar no jogo">Copiar</button></div></div></div></div>
+<div><span class="lab">Fabricar em</span>${locTag(b.c)}${b.c===rc.home?'<span class="tag">bônus</span>':''}<small>volta ${pct(b.rr)} do material</small></div>
+<div><span class="lab">Custo cada</span>${money(b.cost)}<small>material + taxa</small></div>
+<div><span class="lab">Vender em</span>${locTag(s.loc)}<div>${money(s.p)}</div><small>${ago(s.d)}${s.ord?' · pedido de venda':''}</small></div>
+<div><span class="lab">Lucro cada</span><span class="gain${b.profit<0?' neg':''}">${sg(b.profit)}</span><small>${b.roi!=null?pct(b.roi):''}${CS.focus&&r.spf!=null?` · ${num1(r.spf)} prata/foco`:''}</small></div>
+<div><span class="lab">Vende por dia</span><b style="font-size:17px">${v?num1(v.v):'…'}</b>${v&&v.v>0&&b.profit>0?`<small>até +${short(b.profit*v.v)}/dia</small>`:''}</div></div>`;
+  return open?h+cDetHTML(r):h}
+function cDetHTML(r){
+  const rc=r.rc,b=r.best,s=b.sell,v=cvol(r),tx=S.prem==='sim'?4:8,x=ctx(false);
+  const parts=['18% da cidade'];if(b.c===rc.home)parts.push(`${rc.spec}% de especialidade`);if(+CS.daily)parts.push(`${CS.daily}% do bônus do dia`);if(CS.focus)parts.push('59% do foco');
+  const lines=b.lines.map(l=>`<tr><td><span class="mi">${icon(l.id,1,32)}${esc(idName(l.id))}</span></td><td class="n">${fmt(l.n)}</td><td>${!l.b?'—':l.b.own?'<i>seu refino</i>':locTag(l.b.loc)}</td><td class="n">${l.b?fmt(l.b.p)+(l.b.ord?' <small style="display:inline">ordem</small>':''):'sem preço'}</td><td>${l.ret?'volta '+pct(b.rr):'<span style="color:var(--fee)">não volta</span>'}</td><td class="n">${l.b?fmt(l.eff):'—'}</td><td>${l.b&&!l.b.own?ago(l.b.d):''}</td></tr>`).join('');
+  const own=b.lines.find(l=>l.b&&l.b.own),mk=own?(CS.buyAt==='here'?buyAtLoc(own.id,b.c,x):buyMin(own.id,x)):null;
+  const risky=[b.c,s.loc,...b.lines.map(l=>l.b&&!l.b.own?l.b.loc:'')].filter(c=>RISKY.includes(c));
+  const fp=r.fc>0&&r.alt.profit!=null?(CS.focus?`<p><b>Foco:</b> custa ~${fmt(r.fc)} por fabricação${+CS.fred?' (com o seu desconto)':' (sem desconto de especialização; no jogo costuma ser menos)'}. Sem foco o lucro seria ${sg(r.alt.profit)} cada, então cada ponto de foco rende <b>${num1(r.spf)} de prata</b>.</p>`:`<p><b>Com foco</b> (~${fmt(r.fc)} por fabricação, sem desconto de especialização) o retorno iria para ${pct(r.alt.rr)} e o lucro para ${sg(r.alt.profit)} cada: <b>${num1(r.spf)} de prata por ponto de foco</b>.</p>`):'';
+  const cityRows=r.evs.map(e=>`<tr${e.c===b.c?' class="hl"':''}><td>${locTag(e.c)}${e.c===rc.home?'<span class="tag">bônus</span>':''}</td><td class="n">${pct(e.rr)}</td><td class="n">${e.cost!=null?fmt(e.cost):'—'}</td><td>${e.sell?fmt(e.sell.p)+' em '+esc(locName(e.sell.loc)):'—'}</td><td class="n">${e.profit!=null?`<b style="color:${e.profit>=0?'var(--green)':'var(--fee)'}">${sg(e.profit)}</b>`:'—'}</td></tr>`).join('');
+  return `<div class="det">
+<div class="sc"><table><thead><tr><th>Material por fabricação</th><th class="n">Qtd.</th><th>Comprar em</th><th class="n">Preço</th><th>Retorno</th><th class="n">Custo real</th><th>Atualizado</th></tr></thead><tbody>${lines}
+<tr><td>Taxa da estação</td><td></td><td>${locTag(b.c)}</td><td></td><td></td><td class="n">${fmt(b.fee)}</td><td></td></tr></tbody></table></div>
+<p><b>Retorno:</b> ${parts.join(' + ')} = ${b.pb}% de bônus, então em média volta <b>${pct(b.rr)}</b> do material. O custo real já desconta isso.</p>
+<p><b>Taxa:</b> valor do item ${fmt(rc.iv)} × 0,1125 = ${num1(rc.iv*0.1125)} de nutrição × ${fmt(+CS.fee||0)} ÷ 100 = <b>${fmt(b.fee)}</b> por fabricação. Confira a taxa da estação no jogo e ajuste lá em cima.</p>
+${rc.amt>1?`<p>Cada fabricação faz <b>${rc.amt}</b>: ${fmt(b.mat+b.fee)} ÷ ${rc.amt} = <b>${fmt(b.cost)}</b> cada.</p>`:''}
+<p><b>Venda:</b> ${s.loc===BM?'no Mercado Negro':'em '+esc(s.loc)} ${s.ord?'com pedido de venda a':'para a ordem de compra de'} ${fmt(s.p)}, menos ${tx}% de imposto${s.ord?' e 2,5% do pedido':''}: você recebe <b>${fmt(s.n)}</b> cada e lucra <b>${sg(b.profit)}</b> (${pct(b.roi)}).${v&&v.a?` Na última semana vendeu ~${num1(v.v)} por dia a ${fmt(v.a)} em média.`:v?' Nenhuma venda registrada lá na última semana.':''}</p>
+${fp}${own?`<p><b>Tier anterior:</b> refinar você mesmo sai ${fmt(own.b.u)} cada; comprar no mercado sairia ${mk?fmt(mk.u):'sem preço'}.</p>`:''}
+${rc.kind==='gear'?'<p>A conta usa o preço da qualidade Normal. Se sair Bom ou melhor, vale mais.</p>':''}
+${risky.length?`<p style="color:var(--fee)">Atenção: ${[...new Set(risky)].join(' e ')} ${new Set(risky).size>1?'ficam':'fica'} atrás de zona vermelha ou das Brumas. Pese o risco de perder a carga.</p>`:''}
+<p><b>Fabricar em outra cidade:</b></p>
+<div class="sc"><table><thead><tr><th>Cidade</th><th class="n">Retorno</th><th class="n">Custo cada</th><th>Vende por</th><th class="n">Lucro cada</th></tr></thead><tbody>${cityRows}</tbody></table></div></div>`}
+
+const CBON=[
+ ['Bridgewatch','Pedra → blocos de pedra',['Bestas','Adagas','Cajados amaldiçoados','Armaduras de placa','Sandálias de tecido'],'Cabra'],
+ ['Fort Sterling','Madeira → tábuas',['Martelos','Lanças','Cajados sagrados','Capacetes de placa','Robes de tecido'],'Galinha e carneiro'],
+ ['Lymhurst','Fibra → tecido',['Espadas','Arcos','Cajados arcanos','Capacetes de couro','Sapatos de couro'],'Ganso'],
+ ['Martlock','Pelego → couro',['Machados','Bordões','Cajados de gelo','Botas de placa','Mão secundária (escudos, livros, tochas)'],'Boi'],
+ ['Thetford','Minério → barras',['Maças','Cajados da natureza','Cajados de fogo','Casacos de couro','Capacetes de tecido'],'Porco'],
+ ['Caerleon','',['Manoplas','Cajados metamorfos','Ferramentas','Roupas de coleta','Comida'],''],
+ ['Brecilien','',['Capas','Bolsas','Poções'],'']];
+function bonusHTML(){
+  const row=(lab,sp)=>`<tr><td>${lab}</td>${[0,10,20].map(d=>`<td class="n">${pct(rrOf(18+sp+d))}</td><td class="n">${pct(rrOf(18+sp+d+59))}</td>`).join('')}</tr>`;
+  return `<div class="cards3">${CBON.map(([c,ref,cr,meat])=>`<div class="bc"><div class="bch"><span class="dot" style="background:${CCOL[c]};width:18px;height:18px"></span><b style="font-size:19px">${c}</b></div>
+<div class="bl"><span class="bpct${ref?'':' off'}">${ref?'+40%':'—'}</span><div><b>Refino</b><small>${ref?`${ref} · volta ${pct(rrOf(58))} sem foco, ${pct(rrOf(117))} com foco`:'sem especialidade de refino (só os 18% da cidade)'}</small></div></div>
+<div class="bl"><span class="bpct">+15%</span><div><b>Fabricação</b><small>${cr.join(', ')} · volta ${pct(rrOf(33))} sem foco, ${pct(rrOf(92))} com foco</small></div></div>
+${meat?`<div class="bl"><span class="bpct">+10%</span><div><b>Açougue</b><small>${meat}</small></div></div>`:''}</div>`).join('')}</div>
+<h3 class="h3">Quanto material volta</h3>
+<div class="det"><div class="sc"><table><thead><tr><th>Onde</th><th class="n">Sem foco</th><th class="n">Com foco</th><th class="n">Dia +10%</th><th class="n">+10% e foco</th><th class="n">Dia +20%</th><th class="n">+20% e foco</th></tr></thead><tbody>
+${row('Refino na cidade do bônus (+40%)',40)}${row('Fabricação na cidade do bônus (+15%)',15)}${row('Qualquer outra cidade real, Caerleon ou Brecilien',0)}</tbody></table></div>
+<ul class="bul">
+<li>Toda cidade real, Caerleon e Brecilien dão <b>18%</b> de bônus de produção. A especialidade da cidade soma <b>+40%</b> no refino ou <b>+15%</b> na fabricação.</li>
+<li><b>Foco</b> soma +59%. O <b>bônus do dia</b> soma +10% ou +20% em duas categorias, que trocam todo dia às 7h (horário de Brasília). Veja no jogo quais são e marque na aba.</li>
+<li>Retorno = bônus ÷ (100 + bônus). Exemplo: 58% de bônus volta 58 ÷ 158 = 36,7% do material, em média.</li>
+<li>Artefatos, pedaços raros de alquimia (garras, raízes, presas…) e Energia Avaloniana <b>não voltam</b>.</li>
+<li>Taxa da estação = valor do item × 0,1125 × taxa ÷ 100. Cada estação tem a sua taxa, escolhida pelo dono.</li>
+<li>Nas ilhas só vale a especialidade da ilha, sem os 18% da cidade. Montarias, capas de facção e armaduras reais não têm especialidade.</li>
+</ul></div>`}
+
+/* eventos da aba */
+$('#cModes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||b.dataset.m===CS.mode)return;
+  if(cBusy){cNote('Espere a busca terminar ou cancele antes de trocar.');return}
+  CS.mode=b.dataset.m;COPEN.clear();CLIMIT=100;cNote('');save();craftEnter()});
+function gearCheck(){const d=CD.gear;if(d&&needIds('gear').some(id=>!d.ids.has(id)))cNote('Você mudou grau, encantamento ou tipo. Aperte <b>Atualizar preços</b> para buscar esses itens.');craftCompute();if(!d)craftRender()}
+$('#cSet').addEventListener('change',e=>{const k=e.target.dataset.c;if(!k)return;
+  if(k==='prem')S.prem=e.target.checked?'sim':'nao';else if(k==='age')S.age=e.target.value;
+  else if(k==='focus'||k==='chain')CS[k]=e.target.checked;
+  else if(k==='fred'||k==='fee'||k==='daily')CS[k]=Math.max(0,+e.target.value||0);
+  else CS[k]=e.target.value;
+  save();if(k==='focus')$('#cSet [data-fr]').hidden=!CS.focus;rrLine();
+  if(!['tiers','ench','gcat','chain','prem','age'].includes(k)){const s=$('#cSet .copt summary b');if(s){cOptOpen=$('#cSet .copt').open;drawCSet()}}
+  if(k==='gcat')return gearCheck();craftCompute()});
+$('#cSet').addEventListener('toggle',e=>{if(e.target.matches('.copt'))cOptOpen=e.target.open},true);
+$('#cSet').addEventListener('input',e=>{const k=e.target.dataset.c;if(k==='fee'||k==='fred'){CS[k]=Math.max(0,+e.target.value||0);save();craftCompute()}});
+$('#cSet').addEventListener('click',e=>{
+  const b=e.target.closest('[data-v]');
+  if(b){const k=b.closest('[data-ck]').dataset.ck,m=CS.mode,v=+b.dataset.v,a=CS[k][m],i=a.indexOf(v);
+    if(i>=0){if(a.length===1)return;a.splice(i,1)}else{a.push(v);a.sort((p,q)=>p-q)}
+    b.setAttribute('aria-pressed',String(i<0));save();if(m==='gear')return gearCheck();craftCompute();return}
+  if(e.target.closest('#cGo'))craftLoad()});
+for(const [id,k] of [['#cMinProfit','minProfit'],['#cMinVol','minVol'],['#cQ','q']])$(id).addEventListener('input',e=>{CS[k]=e.target.value;save();CLIMIT=100;craftRender()});
+function cSetSort(k,flip){if(flip||CS.sort===k)CS.dir=-CS.dir;else{CS.sort=k;CS.dir=CDIR[k]||-1}save();craftRender()}
+$('#cHead').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)cSetSort(b.dataset.s)});
+$('#cSort').addEventListener('change',e=>{CS.sort=e.target.value;CS.dir=CDIR[CS.sort]||-1;save();craftRender()});
+$('#cDir').addEventListener('click',()=>cSetSort(CS.sort,true));
+$('#cMore').addEventListener('click',()=>{CLIMIT+=100;craftRender()});
+$('#cList').addEventListener('click',e=>{const cp=e.target.closest('.cp');if(cp){e.stopPropagation();copyBtn(cp);return}
+  if(e.target.closest('.det'))return;const row=e.target.closest('.row');if(!row)return;const k=row.dataset.k;COPEN.has(k)?COPEN.delete(k):COPEN.add(k);craftRender()});
+$('#cList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('row')){e.preventDefault();e.target.click()}});
+
+/* ---------- aba Itens ---------- */
+const IDEF={cat:'fish',tiers:[1,2,3,4,5,6,7,8],ench:0,q:'',sel:null};
+const IS=S.items={...IDEF,...(S.items&&typeof S.items==='object'?S.items:{})};
+if(!Array.isArray(IS.tiers)||!IS.tiers.length)IS.tiers=[...IDEF.tiers];
+const ICATS=[['fish','Peixes'],['raw','Recursos brutos'],['ref','Refinados'],['food','Comida'],['pot','Poções'],['ingr','Ingredientes'],['alch','Alquimia']];
+if(!ICATS.some(c=>c[0]===IS.cat))IS.cat='fish';
+const INGC=['farm','herbgarden','pasture','farmingproducts','ingr','tokens'];
+const isFish=id=>/_FISH_/.test(id);
+const fishRank=id=>/COMMON/.test(id)?(/SALTWATER/.test(id)?1:0):/BOSS/.test(id)?3:/RARE/.test(id)?2:4;
+let IFET=new Map(),iBusy=false,iFail=false;
+function catIds(cat){const e=+IS.ench||0;let out=[];
+  if(cat==='raw'||cat==='ref'){for(const raw of RT){const b=cat==='raw'?raw:R2[raw];for(let t=2;t<=8;t++){if((t<4&&e)||e>maxEn(b))continue;out.push(rid(t,b,e))}}}
+  else if(cat==='food'||cat==='pot')out=REC[cat].filter(r=>r.e===e&&!/FISHSAUCE/.test(r.id)).map(r=>r.id);
+  else{const ks=Object.keys(NM);
+    if(cat==='fish')out=ks.filter(k=>NM[k].cat==='fish').sort((a,b)=>fishRank(a)-fishRank(b)||idTE(a).t-idTE(b).t||a.localeCompare(b));
+    else out=ks.filter(k=>cat==='alch'?NM[k].cat==='alchemy':INGC.includes(NM[k].cat)).sort((a,b)=>idTE(a).t-idTE(b).t||idName(a).localeCompare(idName(b),'pt-BR'))}
+  return out.filter(id=>IS.tiers.includes(Math.max(1,idTE(id).t)))}
+function iNote(html,err){$('#iMsg').innerHTML=html?`<div class="note${err?' err':''}">${html}</div>`:''}
+function drawItools(){
+  $('#icats').innerHTML=ICATS.map(([k,l])=>`<button type="button" role="tab" data-ic="${k}" aria-selected="${IS.cat===k}">${l}</button>`).join('');
+  const enc=['raw','ref','food','pot'].includes(IS.cat),em=IS.cat==='food'||IS.cat==='pot'?3:4;if(IS.ench>em)IS.ench=0;
+  $('#iTiers').innerHTML='<span class="cl">Grau</span>'+[1,2,3,4,5,6,7,8].map(t=>`<button type="button" data-it="${t}" aria-pressed="${IS.tiers.includes(t)}">${t}</button>`).join('');
+  $('#iEnch').hidden=!enc;$('#iEnch').innerHTML='<span class="cl">Encant.</span>'+Array.from({length:em+1},(_,e)=>`<button type="button" data-ie="${e}" aria-pressed="${+IS.ench===e}">.${e}</button>`).join('');
+  $('#iq').value=IS.q||''}
+function lowest(id){const lim=Math.max(parseFloat(S.age),24)*36e5,now=Date.now();let o=null;
+  for(const c of CN){const x=PX.get(pxk(c,id));if(x&&x.s>0&&now-x.sd<=lim&&(!o||x.s<o.p))o={p:x.s,loc:c}}return o}
+function gridIds(){const q=(IS.q||'').trim().toLowerCase();return catIds(IS.cat).filter(id=>!q||idName(id).toLowerCase().includes(q)||id.toLowerCase().includes(q))}
+function renderGrid(){const ids=gridIds();
+  $('#igrid').innerHTML=ids.map(id=>{const lo=lowest(id);return `<button type="button" class="icard${IS.sel===id?' on':''}" data-id="${esc(id)}">${icon(id,1,64)}<span class="in">${esc(idName(id))}</span><small>${teTxt(id)}</small><span class="ip">${lo?`<span class="p">${coin}${fmt(lo.p)}</span><small>em ${esc(lo.loc)}</small>`:IFET.has(id)?'<small>ninguém vendendo</small>':'<small>…</small>'}</span></button>`}).join('')||'<div class="empty"><b>Nenhum item</b>Marque mais graus ou limpe a busca.</div>'}
+async function gridPrices(){if(iBusy||iFail)return;const now=Date.now(),ids=catIds(IS.cat).filter(id=>!(IFET.get(id)>now-6e5));if(!ids.length)return;
+  iBusy=true;try{await fetchPX(ids,CN,'Lendo os preços nas cidades',{sig:null,prog:iProg});for(const id of ids)IFET.set(id,Date.now());iNote('')}
+  catch(e){iFail=true;iNote(esc(e.message||e)+'. Troque de categoria para tentar de novo.',true)}
+  finally{iBusy=false;$('#iProg').hidden=true}
+  renderGrid();if(!iFail&&catIds(IS.cat).some(id=>!IFET.has(id)))gridPrices()}
+function itemsEnter(){iFail=false;drawItools();renderGrid();if(IS.sel)openItem(IS.sel,true);else $('#iDet').innerHTML='';gridPrices()}
+function relIds(id){const s=new Set();
+  if(isFish(id)||id==='T1_FISHCHOPS'||id==='T1_SEAWEED')['T1_FISHCHOPS','T1_SEAWEED','T1_FISHSAUCE_LEVEL1','T1_FISHSAUCE_LEVEL2','T1_FISHSAUCE_LEVEL3'].forEach(x=>s.add(x));
+  const rc=recOf(id);if(rc){s.add(rc.id);rc.ins.forEach(x=>s.add(x.id))}
+  for(const u of (USED.get(id)||[]).slice(0,8)){s.add(u.id);u.ins.forEach(x=>s.add(x.id))}
+  s.delete(id);return [...s]}
+function recOf(id){if(RIDX.has(id))return RIDX.get(id);const p=parseId(id);return R2[p.b]?RIDX.get(rid(p.t,R2[p.b],p.e))||null:null}
+async function openItem(id,quiet){IS.sel=id;save();renderGrid();
+  if(!quiet){$('#iDet').innerHTML=`<div class="idet"><p style="margin:0">Carregando ${esc(idName(id))}…</p></div>`;$('#iDet').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  else $('#iDet').innerHTML=itemDetHTML(id);
+  try{
+    await fetchPX([id,...relIds(id)],CN,'Lendo os preços',{sig:null,prog:iProg});
+    const hids=[id,...(isFish(id)?['T1_FISHCHOPS']:[])],cut=Date.now()-7*864e5;
+    const arr=await getJSON(`${HOSTS[S.server]}/api/v2/stats/history/${hids.join(',')}.json?locations=${CN.map(encodeURIComponent).join(',')}&time-scale=24&qualities=1`,0,null);
+    for(const c of CN)for(const h of hids)VOL.set(vkey(c,h,1),{v:0,a:0});
+    for(const h of arr){const d=(h.data||[]).filter(z=>ts(z.timestamp)>=cut),n=d.reduce((s,z)=>s+z.item_count,0);
+      VOL.set(vkey(h.location,h.item_id,1),n?{v:n/7,a:d.reduce((s,z)=>s+z.avg_price*z.item_count,0)/n}:{v:0,a:0})}
+  }catch(e){iNote('Não consegui ler todos os preços agora: '+esc(e.message||e),true)}
+  finally{$('#iProg').hidden=true}
+  if(IS.sel===id&&S.tab==='items'){$('#iDet').innerHTML=itemDetHTML(id);renderGrid()}}
+function itemDetHTML(id){
+  const now=Date.now(),lim=Math.max(parseFloat(S.age),24)*36e5,tax=S.prem==='sim'?.04:.08,fr=t=>t&&now-t<=lim,x=ctx(true);
+  const R=CN.map(c=>({c,o:PX.get(pxk(c,id)),v:VOL.get(vkey(c,id,1))}));
+  const sells=R.filter(r=>r.o&&r.o.s>0&&fr(r.o.sd)),buys=R.filter(r=>r.o&&r.o.b>0&&fr(r.o.bd));
+  const lo=sells.reduce((a,r)=>!a||r.o.s<a.o.s?r:a,null),hi=buys.reduce((a,r)=>!a||r.o.b>a.o.b?r:a,null);
+  const tb=R.map(r=>`<tr><td>${locTag(r.c)}</td><td class="n${lo&&r===lo?' lo':''}">${r.o&&r.o.s>0?fmt(r.o.s):'—'}</td><td>${r.o&&r.o.s>0?ago(r.o.sd):''}</td><td class="n${hi&&r===hi?' hi':''}">${r.o&&r.o.b>0?fmt(r.o.b):'—'}</td><td>${r.o&&r.o.b>0?ago(r.o.bd):''}</td><td class="n">${r.v?num1(r.v.v):'…'}</td><td class="n">${r.v&&r.v.a?fmt(r.v.a):'—'}</td></tr>`).join('');
+  const box=[];
+  let fb=null;for(const a of sells)for(const b of buys){if(a.c===b.c)continue;const p=b.o.b*(1-tax)-a.o.s;if(!fb||p>fb.p)fb={a,b,p}}
+  box.push(fb&&fb.p>0?`<b>Flip:</b> compre em ${locTag(fb.a.c)} por ${fmt(fb.a.o.s)} e venda na hora em ${locTag(fb.b.c)} por ${fmt(fb.b.o.b)}: <b class="g">${sg(fb.p)}</b> cada (${pct(fb.p/fb.a.o.s)}), já sem o imposto.`:'<b>Flip:</b> nenhuma diferença entre cidades dando lucro agora, vendendo na hora.');
+  if(isFish(id)){const y=(NM[id]||{}).iv||0,ch=c=>PX.get(pxk(c,'T1_FISHCHOPS'));
+    const rows=CN.map(c=>{const o=PX.get(pxk(c,id)),k=ch(c);const wb=o&&o.b>0&&fr(o.bd)?o.b:0,ws=o&&o.s>0&&fr(o.sd)?o.s:0,cb=k&&k.b>0&&fr(k.bd)?k.b*y:0,cs=k&&k.s>0&&fr(k.sd)?k.s*y:0;return {c,wb,ws,cb,cs}});
+    const bw=rows.reduce((a,r)=>r.wb>a.v?{v:r.wb,c:r.c}:a,{v:0}),bc=rows.reduce((a,r)=>r.cb>a.v?{v:r.cb,c:r.c}:a,{v:0});
+    const verdict=!bw.v&&!bc.v?'Sem ordens de compra para comparar agora.':bc.v>bw.v?`<b class="g">Vale mais picar:</b> ${y} picados vendem por ${fmt(bc.v)} em ${esc(bc.c)}, contra ${bw.v?fmt(bw.v)+' do peixe inteiro em '+esc(bw.c):'ninguém comprando o inteiro'}.`:`<b class="g">Vale mais vender inteiro:</b> ${fmt(bw.v)} em ${esc(bw.c)}, contra ${bc.v?fmt(bc.v)+` de ${y} picados em ${esc(bc.c)}`:'ninguém comprando picado'}.`;
+    box.push(`<b>Inteiro ou picado?</b> 1 peixe vira <b>${y}</b> peixes picados. ${verdict} <small>Vendendo na hora, antes do imposto.</small>
+<div class="sc"><table><thead><tr><th>Cidade</th><th class="n">Inteiro: ordem</th><th class="n">Inteiro: à venda</th><th class="n">${y} picados: ordem</th><th class="n">${y} picados: à venda</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${locTag(r.c)}</td><td class="n${r.wb&&r.wb>=r.cb?' hi':''}">${r.wb?fmt(r.wb):'—'}</td><td class="n">${r.ws?fmt(r.ws):'—'}</td><td class="n${r.cb&&r.cb>r.wb?' hi':''}">${r.cb?fmt(r.cb):'—'}</td><td class="n">${r.cs?fmt(r.cs):'—'}</td></tr>`).join('')}</tbody></table></div>`)}
+  if(isFish(id)||id==='T1_FISHCHOPS'){const rc=RIDX.get('T1_FISHSAUCE_LEVEL1'),evs=CN.map(c=>evalR(rc,c,false,null,x)),b=pick(evs);
+    if(b&&b.profit!=null)box.push(`<b>Molho de peixe:</b> 15 picados + 1 alga = ${esc(idName(rc.id))}. Fazendo em ${locTag(b.c)} custa ${fmt(b.cost)} e vende por ${fmt(b.sell.p)} em ${esc(locName(b.sell.loc))}: <b class="${b.profit>=0?'g':'r'}">${sg(b.profit)}</b> cada.`)}
+  const rc=recOf(id);
+  if(rc){const evs=CN.map(c=>evalR(rc,c,CS.focus,null,x)),b=pick(evs),verb=rc.kind==='refine'?'Refinando':'Fabricando',pre=rc.id!==id?`Vira <b>${esc(idName(rc.id))}</b> (${rc.ins.map(i=>`${i.n} × ${esc(idName(i.id))}`).join(' + ')}). `:'';
+    box.push(b&&b.profit!=null?`<b>${rc.kind==='refine'?'Refino':'Fabricação'}:</b> ${pre}${verb} em ${locTag(b.c)} (volta ${pct(b.rr)}), custa ${fmt(b.cost)} cada e vende por ${fmt(b.sell.p)} em ${esc(locName(b.sell.loc))}: <b class="${b.profit>=0?'g':'r'}">${sg(b.profit)}</b> cada (${pct(b.roi)}). <small>Com as opções da aba Refino e Craft: ${CS.focus?'com foco':'sem foco'}, taxa ${fmt(+CS.fee||0)}.</small> <button type="button" class="btnd sm" data-goc="${esc(rc.id)}">Ver a conta completa</button>`
+      :`<b>${rc.kind==='refine'?'Refino':'Fabricação'}:</b> ${pre}Falta preço de algum material ou do produto para fazer a conta. <button type="button" class="btnd sm" data-goc="${esc(rc.id)}">Abrir em Refino e Craft</button>`)}
+  const used=(USED.get(id)||[]).filter(r=>!r.e);
+  if(used.length)box.push(`<b>Usado em:</b> <span class="uses">${used.slice(0,14).map(r=>`<button type="button" class="btnd sm" data-open="${esc(r.id)}">${esc(idName(r.id))} <small style="display:inline">${teTxt(r.id)}</small></button>`).join('')}</span>`);
+  return `<div class="idet"><div class="idh">${icon(id,1,96)}<div><h2>${esc(idName(id))}</h2><small>${teTxt(id)} · ${esc(id)}</small><div class="acts"><button type="button" class="btnd sm cp" data-copy="${esc(idName(id))}">Copiar nome</button></div></div><button type="button" class="x" data-close aria-label="Fechar">✕</button></div>
+<div class="ins">${box.map(b=>`<div class="box">${b}</div>`).join('')}</div>
+<div class="det"><div class="sc"><table><thead><tr><th>Cidade</th><th class="n">À venda por</th><th>Atualizado</th><th class="n">Compram por</th><th>Atualizado</th><th class="n">Vende por dia</th><th class="n">Média 7 dias</th></tr></thead><tbody>${tb}</tbody></table></div>
+<p>Verde: mais barato para comprar. Dourado: quem paga mais. "Vende por dia" e "Média" são dos últimos 7 dias.</p></div></div>`}
+function goCraft(id){const rc=RIDX.get(id);if(!rc)return;
+  S.tab='craft';CS.mode=rc.kind;CS.q=idName(id);COPEN.clear();COPEN.add(id);CS.minProfit='';
+  if(!CS.tiers[rc.kind].includes(rc.t))CS.tiers[rc.kind].push(rc.t);if(!CS.ench[rc.kind].includes(rc.e))CS.ench[rc.kind].push(rc.e);
+  save();showTab();$('#craftView').scrollIntoView({block:'start'})}
+$('#icats').addEventListener('click',e=>{const b=e.target.closest('[data-ic]');if(!b||b.dataset.ic===IS.cat)return;IS.cat=b.dataset.ic;IS.q='';save();iFail=false;drawItools();renderGrid();gridPrices()});
+$('#iTiers').addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(!b)return;const t=+b.dataset.it,i=IS.tiers.indexOf(t);
+  if(i>=0){if(IS.tiers.length===1)return;IS.tiers.splice(i,1)}else IS.tiers.push(t);save();drawItools();renderGrid();gridPrices()});
+$('#iEnch').addEventListener('click',e=>{const b=e.target.closest('[data-ie]');if(!b)return;IS.ench=+b.dataset.ie;save();drawItools();renderGrid();gridPrices()});
+$('#iq').addEventListener('input',e=>{IS.q=e.target.value;save();renderGrid()});
+$('#igrid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id)});
+$('#iDet').addEventListener('click',e=>{const cp=e.target.closest('.cp');if(cp)return copyBtn(cp);
+  if(e.target.closest('[data-close]')){IS.sel=null;save();$('#iDet').innerHTML='';renderGrid();return}
+  const g=e.target.closest('[data-goc]');if(g)return goCraft(g.dataset.goc);
+  const o=e.target.closest('[data-open]');if(o)openItem(o.dataset.open)});
+
+/* ---------- troca de abas ---------- */
+function syncTabs(){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(S.tab==='flip'?b.dataset.view===S.view:b.dataset.view===S.tab)))}
+function showTab(){const t=S.tab;syncTabs();
+  document.querySelector('.fbar').hidden=t!=='flip';$('#flipView').hidden=t!=='flip';$('#itemsView').hidden=t!=='items';$('#craftView').hidden=t!=='craft';
+  if(t!=='flip'){note('');$('#prog').hidden=true}
+  if(t==='craft')craftEnter();else if(t==='items')itemsEnter()}
+srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();if(S.tab!=='flip')showTab()});
+
+labels();compute();renderBag();refreshBag();showTab();
 }
 </script>
 </body>
