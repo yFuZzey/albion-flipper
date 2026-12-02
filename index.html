@@ -46,9 +46,9 @@ label.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);fle
 .note{padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:14px;margin:0 0 12px}
 .note.err{border-color:var(--red)}
 .tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}
-.tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;container-type:inline-size}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto hidden;container-type:inline-size}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 th.n,td.n{text-align:right}
 th[data-s]:hover,th[data-on]{color:var(--ink)}
 th[data-s]::after{content:'↕';margin-left:5px;opacity:.35;font-size:11px}
@@ -56,7 +56,7 @@ th[aria-sort=descending]::after{content:'▼';opacity:1;color:var(--red)}
 th[aria-sort=ascending]::after{content:'▲';opacity:1;color:var(--red)}
 .sortc{display:flex;gap:6px}
 .dirb{flex:none;width:44px;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--red);font-size:15px;cursor:pointer}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
 .it{display:flex;align-items:center;gap:10px}
 .it img{width:44px;height:44px;flex:none}
@@ -83,7 +83,7 @@ details li{margin:6px 0;max-width:80ch}
 @media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best{grid-column:1/-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
 @media(max-width:720px){header .sub{display:none}}
-@container (max-width:780px){.stack,.stack>tbody{display:block}.stack>thead{display:none}
+@container (max-width:940px){.stack,.stack>tbody{display:block}.stack>thead{display:none}
  .stack tr.row{display:grid;grid-template-columns:1fr 1fr;padding:10px 12px;border-bottom:1px solid var(--line)}
  .stack tr.row td{border:0;padding:4px 0;text-align:left}.stack tr.row td:first-child{grid-column:1/-1}
  .stack tr.row td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}
@@ -137,7 +137,7 @@ details li{margin:6px 0;max-width:80ch}
  <details><summary>Como o cálculo funciona (e cuidados)</summary><ul>
   <li><b>Lucro</b> = ordem de compra do Black Market × (1 − imposto) − custo na cidade. O imposto de venda é 4% com premium e 8% sem.</li>
   <li><b>Compra instantânea</b> usa a menor ordem de venda da cidade. <b>Ordem de compra</b> usa a maior ordem de compra da cidade + 1 prata, mais 2,5% de taxa de criação: margem maior, mas você espera ser atendido. Ordens de compra abaixo de 60% do menor preço de venda da cidade são ignoradas, porque dificilmente alguém venderia para elas.</li>
-  <li><b>Vendas/dia</b> e <b>média 7d</b> vêm do histórico do BM e são carregados para os 150 melhores flips. Um preço marcado como <span class="spike">acima da média</span> é um pico: a ordem pode sumir antes de você chegar.</li>
+  <li><b>Vendas/dia</b> e <b>média 7d</b> vêm do histórico do BM e são carregados para os 150 melhores flips. Uma média marcada com <span class="spike">▲</span> indica que o preço atual está mais de 30% acima dela: é um pico: a ordem pode sumir antes de você chegar.</li>
   <li>Os preços vêm do Albion Online Data Project, enviados por jogadores que usam o Albion Data Client. Podem estar defasados: confira o preço no jogo antes de comprar. Se você instalar o client, os mercados que você abrir atualizam aqui na hora.</li>
   <li>Comprar em Caerleon não exige viagem. Das outras cidades, o caminho até Caerleon passa por zona vermelha, então pese o risco de perder a carga.</li>
  </ul></details>
@@ -308,7 +308,7 @@ function filtered(){
 function rowHTML(r){
   const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5;
   const fresh=t=>Date.now()-t<Math.min(36e5,maxAge/2)?'fresh':'';
-  const spike=v&&r.bm>v.a*1.3?`<small class="spike">acima da média 7d (${fmt(v.a)})</small>`:v?`<small>média 7d ${fmt(v.a)}</small>`:'';
+  const spike=v&&r.bm>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média de 7 dias: a ordem pode sumir antes de você chegar">▲ média 7d ${fmt(v.a)}</small>`:v?`<small>média 7d ${fmt(v.a)}</small>`:'';
   let h=`<tr class="row" data-k="${esc(k)}">
 <td data-l="Item"><div class="it"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${esc(r.id)}.png?quality=${r.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${r.t}.${r.e} · ${QN[r.q]}${c.q!==r.q?` · compra ${QN[c.q]}`:''}</small><button type="button" class="cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></td>
 <td data-l="Comprar em"><span class="city"><span class="dot" style="background:${CCOL[c.c]}"></span>${esc(c.c)}</span>${c.c==='Caerleon'?'<span class="tag">sem viagem</span>':''}<div class="px">${fmt(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></td>
