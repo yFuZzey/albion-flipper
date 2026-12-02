@@ -513,7 +513,7 @@ function renderBag(){
 <div class="bl2">
 <label>Comprei por<select class="bbuy"><option value="direct"${b.buy!=='order'?' selected':''}>Compra direta</option><option value="order"${b.buy==='order'?' selected':''}>Ordem de compra (+2,5%)</option></select></label>
 <label>Vender em<select class="bdest">${LOCS.map(l=>`<option value="${esc(l)}"${l===dest?' selected':''}>${esc(locName(l))}</option>`).join('')}</select></label>
-<label>Vou vender por<select class="bsell"><option value="direct"${b.sell!=='order'?' selected':''}>Venda direta (ordem de compra)</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select></label>
+<label>Vou vender por<select class="bsell"><option value="direct"${b.sell!=='order'?' selected':''}>Venda direta</option><option value="order"${b.sell==='order'?' selected':''}>Pedido de venda (+2,5%)</option></select></label>
 <label class="sp"${b.sell==='order'?'':' hidden'}>Preço do seu pedido<input class="sprice" inputmode="decimal" value="${b.sellPrice?fmt(b.sellPrice):''}" placeholder="ex.: 1.293.993"><small class="echo"></small></label>
 <div class="out">Para não ter prejuízo<b class="o-min">—</b><small class="o-min2"></small></div>
 <div class="out">Melhor venda direta agora<b class="o-best">—</b><small class="o-best2"></small></div>
@@ -528,7 +528,8 @@ function bagCalc(){
     const set=(c,t,cls)=>{const x=el.querySelector(c);x.textContent=t;if(cls!==undefined)x.className=c.slice(1)+' '+cls};
     const dest=b.dest||BM,m=priceAt(dest,b.id,b.q),so=b.sell==='order',fee=tax+(so?0.025:0),cost=b.total*(b.buy==='order'?1.025:1),unitC=b.qty?cost/b.qty:0;
     set('.o-min',unitC?fmt(Math.ceil(unitC/(1-fee))):'—');set('.o-min2',so?'preço mínimo do seu pedido':`ordem mínima em ${locName(dest)}`);
-    let bestL=null;for(const l of LOCS){const x=priceAt(l,b.id,b.q);if(x&&x.p>0&&(!bestL||x.p>bestL.p))bestL={l,p:x.p,d:x.d}}
+    const maxAge=parseFloat(S.age)*36e5,pick=fr=>{let o=null;for(const l of LOCS){const x=priceAt(l,b.id,b.q);if(x&&x.p>0&&(!fr||Date.now()-x.d<=maxAge)&&(!o||x.p>o.p))o={l,p:x.p,d:x.d}}return o};
+    const bestL=pick(true)||pick(false);
     if(bestL){const P1=bestL.p*(1-tax)*b.qty-cost;set('.o-best',`${locName(bestL.l)} ${fmt(bestL.p)}`);set('.o-best2',`${ago(bestL.d)} · lucro ${P1>=0?'+':''}${fmt(P1)} no total`)}
     else{set('.o-best','nenhuma ordem');set('.o-best2','clique em Atualizar preços')}
     const price=so?(b.sellPrice||0):(m&&m.p>0?m.p:0);
