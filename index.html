@@ -80,6 +80,22 @@ tr.det td{background:var(--soft);padding:12px 16px}
 details{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 summary{font-weight:600;cursor:pointer;min-height:28px}
 details li{margin:6px 0;max-width:80ch}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.cp.add{border-color:var(--red);color:var(--red)}.cp.add.in{border-color:var(--gain);color:var(--gain)}
+.bag{margin-bottom:14px;container-type:inline-size}
+.bagh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.bagsum{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:2px;font-variant-numeric:tabular-nums}
+.bagsum div{display:flex;flex-direction:column}.bagsum span{font-size:12.5px;color:var(--mute)}
+.bagsum b{font-size:20px;line-height:1.25;white-space:nowrap}.bagsum b.big2{font-size:clamp(24px,3vw,32px)}
+.ghost{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.bl{display:grid;grid-template-columns:minmax(0,1.6fr) 78px repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:12px 0 10px;border-top:1px solid var(--line);margin-top:10px}
+.bl label,.bl .out{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mute)}
+.bl input{font:inherit;font-size:16px;width:100%;min-height:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums}
+.bl .out b{font-size:16px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:40px}
+.bl .out b.dn,.bagsum b.dn{color:var(--red)}.bl .out b.up,.bagsum b.up{color:var(--gain)}
+.bl .echo{min-height:18px}
+.bl .rm{min-height:40px}
+@container (max-width:900px){.bl{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.bl .it{grid-column:1/-1}.bl .rm{grid-column:1/-1;justify-self:start}.bl .out b{line-height:1.4}}
 @media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best{grid-column:1/-1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
 @media(max-width:720px){header .sub{display:none}}
@@ -120,6 +136,11 @@ details li{margin:6px 0;max-width:80ch}
   <div class="card"><span class="lbl">Maior ROI</span><div class="kv" id="kRoi">—</div><small id="kRoi2"></small></div>
   <div class="card"><span class="lbl">Última busca</span><div class="kv" id="kTime">—</div><small id="kTime2"></small></div>
  </section>
+ <section class="card bag" id="bag" hidden>
+  <div class="bagh"><div><span class="lbl">Minha bag</span><div class="bagsum" id="bagSum"></div></div><button type="button" class="ghost" id="bagRefresh">Atualizar preços do BM</button></div>
+  <div id="bagBody"></div>
+  <p class="hint" id="bagNote">Retorno = preço atual da ordem do BM × quantidade, já descontado o imposto. Você pode digitar valores como <b>4,61kk</b>, <b>770k</b> ou <b>999.963</b>.</p>
+ </section>
  <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
  <div id="msg"></div>
  <div class="tools">
@@ -137,6 +158,7 @@ details li{margin:6px 0;max-width:80ch}
  <details><summary>Como o cálculo funciona (e cuidados)</summary><ul>
   <li><b>Lucro</b> = ordem de compra do Black Market × (1 − imposto) − custo na cidade. O imposto de venda é 4% com premium e 8% sem.</li>
   <li><b>Compra instantânea</b> usa a menor ordem de venda da cidade. <b>Ordem de compra</b> usa a maior ordem de compra da cidade + 1 prata, mais 2,5% de taxa de criação: margem maior, mas você espera ser atendido. Ordens de compra abaixo de 60% do menor preço de venda da cidade são ignoradas, porque dificilmente alguém venderia para elas.</li>
+  <li><b>Minha bag</b>: clique em <b>Comprei</b> num item, informe a quantidade e o preço médio (ou o total gasto) e veja o retorno estimado se vender tudo para a ordem atual do BM. A bag fica salva neste navegador e os preços do BM são atualizados ao abrir a página. O BM pode não ter ordens suficientes para comprar tudo pelo mesmo preço.</li>
   <li><b>Vendas/dia</b> e <b>média 7d</b> vêm do histórico do BM e são carregados para os 150 melhores flips. Uma média marcada com <span class="spike">▲</span> indica que o preço atual está mais de 30% acima dela: é um pico: a ordem pode sumir antes de você chegar.</li>
   <li>Os preços vêm do Albion Online Data Project, enviados por jogadores que usam o Albion Data Client. Podem estar defasados: confira o preço no jogo antes de comprar. Se você instalar o client, os mercados que você abrir atualizam aqui na hora.</li>
   <li>Comprar em Caerleon não exige viagem. Das outras cidades, o caminho até Caerleon passa por zona vermelha, então pese o risco de perder a carga.</li>
@@ -222,8 +244,8 @@ async function gate(){
 async function getJSON(url,tries=0){
   await gate();
   let r;
-  try{r=await fetch(url,{signal:ctrl.signal})}
-  catch(e){if(ctrl.signal.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1)}throw new Error('Sem conexão com a API do Albion Data')}
+  try{r=await fetch(url,ctrl?{signal:ctrl.signal}:{})}
+  catch(e){if(ctrl?.signal.aborted)throw e;if(tries<3){await sleep(1500*(tries+1));return getJSON(url,tries+1)}throw new Error('Sem conexão com a API do Albion Data')}
   if(r.status===429){if(tries<6){setProg(null,'A API pediu uma pausa, tentando de novo em 20 s…');await sleep(20000);return getJSON(url,tries+1)}throw new Error('A API está limitando as consultas. Espere alguns minutos.')}
   if(!r.ok){if(tries<2){await sleep(2000);return getJSON(url,tries+1)}throw new Error('A API respondeu com erro '+r.status)}
   return r.json();
@@ -253,7 +275,7 @@ async function scan(){
     await pool(batches(ids2,pre,`.json?locations=${locs}&qualities=${qs.join(',')}`),3,arr=>{
       for(const r of arr)city.set(r.item_id+'|'+r.quality+'|'+r.city,{s:r.sell_price_min,sd:ts(r.sell_price_min_date),b:r.buy_price_max,bd:ts(r.buy_price_max_date)})},'2/3 Preços nas cidades');
     RAW={bm,city,cities:[...S.cities],server:S.server,at:Date.now(),n:ids.length};VOL=new Map();OPEN.clear();LIMIT=150;
-    compute();
+    compute();if(typeof bagCalc==='function')bagCalc();
     const top=[...ROWS].sort((a,b)=>b.best.profit-a.best.profit).slice(0,150);
     const hid=[...new Set(top.map(r=>r.id))],hq=[...new Set(top.map(r=>r.q))].sort();
     if(hid.length){
@@ -310,7 +332,7 @@ function rowHTML(r){
   const fresh=t=>Date.now()-t<Math.min(36e5,maxAge/2)?'fresh':'';
   const spike=v&&r.bm>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média de 7 dias: a ordem pode sumir antes de você chegar">▲ média 7d ${fmt(v.a)}</small>`:v?`<small>média 7d ${fmt(v.a)}</small>`:'';
   let h=`<tr class="row" data-k="${esc(k)}">
-<td data-l="Item"><div class="it"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${esc(r.id)}.png?quality=${r.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${r.t}.${r.e} · ${QN[r.q]}${c.q!==r.q?` · compra ${QN[c.q]}`:''}</small><button type="button" class="cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></td>
+<td data-l="Item"><div class="it"><img loading="lazy" alt="" src="https://render.albiononline.com/v1/item/${esc(r.id)}.png?quality=${r.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${r.t}.${r.e} · ${QN[r.q]}${c.q!==r.q?` · compra ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="cp add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bag ✓':'Comprei'}</button><button type="button" class="cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></div></td>
 <td data-l="Comprar em"><span class="city"><span class="dot" style="background:${CCOL[c.c]}"></span>${esc(c.c)}</span>${c.c==='Caerleon'?'<span class="tag">sem viagem</span>':''}<div class="px">${fmt(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></td>
 <td data-l="Vender no BM" class="n"><div class="px">${fmt(r.bm)}</div><small class="${fresh(r.bmd)}">${ago(r.bmd)}</small>${spike}</td>
 <td data-l="Lucro" class="n"><span class="gain">${c.profit>=0?'+':''}${fmt(c.profit)}</span></td>
@@ -345,13 +367,88 @@ document.querySelector('thead').addEventListener('click',e=>{const th=e.target.c
 $('#sortSel').addEventListener('change',e=>{S.sort=e.target.value;S.dir=DEFDIR[S.sort]||-1;save();render()});
 $('#dirBtn').addEventListener('click',()=>setSort(S.sort,true));
 $('#tb').addEventListener('click',async e=>{
+  const ad=e.target.closest('.add');
+  if(ad){e.stopPropagation();addToBag(ad.dataset.add);return}
   const cp=e.target.closest('.cp');
   if(cp){e.stopPropagation();const t=cp.dataset.copy;
     try{await navigator.clipboard.writeText(t)}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
     cp.textContent='Copiado!';setTimeout(()=>cp.textContent='Copiar nome',1400);return}
   const tr=e.target.closest('tr.row');if(!tr)return;const k=tr.dataset.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render();
 });
-render();
+/* ---------- Minha bag ---------- */
+const BKEY='bmflip.bag.v1';
+let BAG=[];try{BAG=JSON.parse(localStorage.getItem(BKEY)||'[]').filter(b=>b&&b.id&&BYB[parseId(b.id).b])}catch(e){BAG=[]}
+const saveBag=()=>{try{localStorage.setItem(BKEY,JSON.stringify(BAG))}catch(e){}};
+const BPX=new Map();
+const inBag=(id,q)=>BAG.some(b=>b.id===id&&b.q===q);
+function bmFor(id,q){const a=BPX.get(id+'|'+q),b=RAW?RAW.bm.get(id+'|'+q):null;if(a&&b)return a.d>=b.d?a:b;return a||b||null}
+function parseSilver(v){
+  const raw=String(v).trim().toLowerCase().replace(/\s|prata/g,'');if(!raw)return NaN;
+  let s=raw,mult=1;const m=s.match(/(kk|mi|m|k)$/);if(m){mult=m[1]==='k'?1e3:1e6;s=s.slice(0,-m[1].length)}
+  const hasSep=/[.,]/.test(s);
+  if(s.includes('.')&&s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(s.includes(','))s=s.replace(',','.');
+  else if(mult===1&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  if(!/^\d*\.?\d+$/.test(s))return NaN;
+  let n=parseFloat(s);
+  if(mult===1&&hasSep&&n<1000&&!/^\d{1,3}(\.\d{3})+$/.test(raw))mult=1e6;
+  return Math.round(n*mult);
+}
+function addToBag(k){
+  const [id,qs]=k.split('|'),q=+qs;
+  let i=BAG.findIndex(b=>b.id===id&&b.q===q);
+  if(i<0){const r=ROWS.find(x=>x.id===id&&x.q===q);BAG.push({id,q,qty:1,total:Math.round(r?r.best.cost:0),city:r?r.best.c:''});i=BAG.length-1;saveBag();render()}
+  renderBag();
+  const inp=document.querySelector(`.bl[data-i="${i}"] .qty`);
+  if(inp){inp.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});inp.focus({preventScroll:true});inp.select()}
+}
+function renderBag(){
+  $('#bag').hidden=!BAG.length;
+  $('#bagBody').innerHTML=BAG.map((b,i)=>{const p=parseId(b.id),it=BYB[p.b],r={...p,it};const avg=b.qty?b.total/b.qty:0;
+    return `<div class="bl" data-i="${i}">
+<div class="it"><img alt="" src="https://render.albiononline.com/v1/item/${esc(b.id)}.png?quality=${b.q}&size=88"><div><b>${esc(nameOf(r))}</b><small>${p.t}.${p.e} · ${QN[b.q]}${b.city?' · de '+esc(b.city):''}</small></div></div>
+<label>Qtd.<input class="qty" type="number" min="1" step="1" inputmode="numeric" value="${b.qty}"><small class="echo"></small></label>
+<label>Preço médio<input class="avg" inputmode="decimal" value="${fmt(avg)}"><small class="echo"></small></label>
+<label>Total gasto<input class="tot" inputmode="decimal" value="${fmt(b.total)}"><small class="echo"></small></label>
+<div class="out">BM agora (líquido)<b class="o-bm">—</b><small class="o-age"></small></div>
+<div class="out">Retorno<b class="o-ret">—</b><small class="o-unit"></small></div>
+<div class="out">Lucro<b class="o-pro">—</b><small class="o-roi"></small></div>
+<button type="button" class="ghost rm">Remover</button></div>`}).join('');
+  bagCalc();
+}
+function bagCalc(){
+  const tax=S.prem==='sim'?0.04:0.08;let inv=0,ret=0,n=0,miss=0;
+  BAG.forEach((b,i)=>{const el=document.querySelector(`.bl[data-i="${i}"]`);if(!el)return;const m=bmFor(b.id,b.q);const set=(c,t,cls)=>{const x=el.querySelector(c);x.textContent=t;if(cls!==undefined)x.className=c.slice(1)+' '+cls};
+    if(!m){set('.o-bm','sem dados');set('.o-age','clique em Atualizar');set('.o-ret','—');set('.o-pro','—','');set('.o-roi','');set('.o-unit','');miss++;return}
+    const net=m.p*(1-tax),R=net*b.qty,P=R-b.total;inv+=b.total;ret+=R;n+=b.qty;
+    set('.o-bm',fmt(net));set('.o-age',`ordem ${fmt(m.p)} · ${ago(m.d)}`);set('.o-ret',fmt(R));set('.o-unit',`${fmt(net-(b.qty?b.total/b.qty:0))} por item`);
+    set('.o-pro',(P>=0?'+':'')+fmt(P),P>=0?'up':'dn');set('.o-roi',b.total?pct(P/b.total):'');
+  });
+  const P=ret-inv;
+  $('#bagSum').innerHTML=BAG.length?`<div><span>Itens</span><b>${fmt(n)}</b></div><div><span>Investido</span><b>${fmt(inv)}</b></div><div><span>Retorno estimado</span><b>${fmt(ret)}</b></div><div><span>Lucro estimado</span><b class="big2 ${P>=0?'up':'dn'}">${P>=0?'+':''}${fmt(P)}</b></div><div><span>ROI</span><b>${inv?pct(P/inv):'—'}</b></div>`+(miss?`<div><span>Sem preço no BM</span><b>${miss}</b></div>`:''):'';
+}
+$('#bagBody').addEventListener('input',e=>{
+  const el=e.target.closest('.bl');if(!el)return;const i=+el.dataset.i,b=BAG[i];if(!b)return;
+  const qI=el.querySelector('.qty'),aI=el.querySelector('.avg'),tI=el.querySelector('.tot');
+  const echo=(inp,n)=>{inp.nextElementSibling.textContent=isFinite(n)?(inp.value.trim()===fmt(n)?'':'= '+fmt(n)+' prata'):'valor inválido'};
+  if(e.target===qI){const q=Math.max(1,Math.floor(+qI.value||0));const avg=b.qty?b.total/b.qty:0;b.qty=q;b.total=Math.round(avg*q);tI.value=fmt(b.total);echo(tI,b.total);qI.nextElementSibling.textContent=''}
+  else if(e.target===aI){const a=parseSilver(aI.value);echo(aI,a);if(isFinite(a)){b.total=Math.round(a*b.qty);tI.value=fmt(b.total);tI.nextElementSibling.textContent=''}}
+  else if(e.target===tI){const t=parseSilver(tI.value);echo(tI,t);if(isFinite(t)){b.total=t;aI.value=fmt(b.qty?t/b.qty:0);aI.nextElementSibling.textContent=''}}
+  saveBag();bagCalc();
+});
+$('#bagBody').addEventListener('click',e=>{const rm=e.target.closest('.rm');if(!rm)return;const i=+rm.closest('.bl').dataset.i;BAG.splice(i,1);saveBag();renderBag();if(RAW)render()});
+async function refreshBag(){
+  if(!BAG.length)return;const btn=$('#bagRefresh');btn.disabled=true;btn.textContent='Atualizando…';
+  try{
+    const host=HOSTS[S.server],ids=[...new Set(BAG.map(b=>b.id))],qs=[...new Set(BAG.map(b=>b.q))].sort();
+    for(const u of batches(ids,`${host}/api/v2/stats/prices/`,`.json?locations=Black%20Market&qualities=${qs.join(',')}`)){
+      for(const r of await getJSON(u))if(r.buy_price_max>0)BPX.set(r.item_id+'|'+r.quality,{p:r.buy_price_max,d:ts(r.buy_price_max_date)})}
+    bagCalc();btn.textContent='Atualizar preços do BM';
+  }catch(e){btn.textContent='Falhou, tentar de novo'}finally{btn.disabled=false}
+}
+$('#bagRefresh').addEventListener('click',refreshBag);
+for(const c of ['#c-prem','#lang'])$(c).addEventListener(c==='#lang'?'input':'click',()=>setTimeout(renderBag));
+render();renderBag();refreshBag();
 }
 </script>
 </body>
