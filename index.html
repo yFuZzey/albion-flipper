@@ -185,6 +185,11 @@ details.help li{margin:6px 0;max-width:85ch;color:var(--ink2)}
 .tools input[type=search]{width:13em}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .seg button{font:700 16px Alegreya,serif;color:#f1e5cd;background:linear-gradient(#6a5a4c,#463a30);border:1px solid #2c231c;border-radius:999px;padding:6px 18px;min-height:40px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.3)}
+.tmode{align-items:center;gap:8px 12px}
+.tmode .seg{margin:0}
+.tml{font-weight:700}
+.tmode .seg button{background:linear-gradient(#f7ecd6,#ead6b0);color:var(--ink2);border-color:#b08d63;box-shadow:none}
+.tmode .seg button[aria-selected=true]{color:#fff8cf;background:linear-gradient(#7d8e31,#5c6b20);border-color:#2f3a0c}
 .seg.sm button{font-size:14.5px;min-height:34px;padding:4px 14px}
 .seg button[aria-selected=true]{color:#fff8cf;background:linear-gradient(#7d8e31,#5c6b20);border-color:#2f3a0c}
 .chips{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
@@ -334,6 +339,10 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
     <div id="results" hidden>
      <div class="bestbar" id="bestbar"></div>
      <div class="stats" id="stats"></div>
+     <div class="tools tmode">
+      <span class="tml">Comprar</span><div class="seg sm" id="buySeg" role="group" aria-label="Como comprar"><button type="button" data-buym="instant">Na hora</button><button type="button" data-buym="order">Ordem de compra</button></div>
+      <span class="tml">Vender</span><div class="seg sm" id="sellSeg" role="group" aria-label="Como vender"><button type="button" data-sellm="direct">Na hora</button><button type="button" data-sellm="order">Pedido de venda</button></div>
+     </div>
      <div class="tools">
       <label>Lucro mínimo <input type="number" id="minProfit" min="0" step="1000" inputmode="numeric"></label>
       <label>e pelo menos <input type="number" class="short" id="minRoi" min="0" step="1" inputmode="numeric"> %</label>
@@ -711,7 +720,13 @@ function labels(){
   $('#introP').textContent=city?'Aqui você acha itens e recursos que valem mais numa cidade do que em outra. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. O lucro por unidade costuma ser pequeno, mas alguns vendem milhares por dia.':'O Mercado Negro de Caerleon compra equipamentos para os monstros dropparem. Aqui você acha itens que custam menos numa cidade do que ele está pagando. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. Quando comprar um item, aperte Comprei para acompanhar o lucro na sua bolsa.';
   estimate();
 }
+function syncModes(){document.querySelectorAll('#buySeg [data-buym]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.buym===(S.mode==='order'?'order':'instant'))));
+  document.querySelectorAll('#sellSeg [data-sellm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sellm===(S.sell==='order'?'order':'direct'))))}
+document.querySelector('.tmode').addEventListener('click',e=>{const b=e.target.closest('[data-buym],[data-sellm]');if(!b)return;
+  if(b.dataset.buym){if(S.mode===b.dataset.buym)return;S.mode=b.dataset.buym}else{if(S.sell===b.dataset.sellm)return;S.sell=b.dataset.sellm}
+  save();drawOpts();syncModes();compute();bagCalc()});
 function render(){
+  syncModes();
   document.querySelectorAll('#lhead [data-s]').forEach(b=>b.setAttribute('aria-sort',b.dataset.s===S.sort?(S.dir<0?'descending':'ascending'):'none'));
   $('#sortSel').value=S.sort;$('#dirBtn').textContent=S.dir<0?'▼':'▲';$('#dirBtn').title=S.dir<0?'Do maior para o menor':'Do menor para o maior';
   const R=isCity()?RAWC:RAW;
