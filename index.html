@@ -45,12 +45,17 @@ label.ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);fle
 .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
 .note{padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:14px;margin:0 0 12px}
 .note.err{border-color:var(--red)}
-.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}
 .tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;container-type:inline-size}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
 th.n,td.n{text-align:right}
-th[data-on]{color:var(--ink)}
+th[data-s]:hover,th[data-on]{color:var(--ink)}
+th[data-s]::after{content:'↕';margin-left:5px;opacity:.35;font-size:11px}
+th[aria-sort=descending]::after{content:'▼';opacity:1;color:var(--red)}
+th[aria-sort=ascending]::after{content:'▲';opacity:1;color:var(--red)}
+.sortc{display:flex;gap:6px}
+.dirb{flex:none;width:44px;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--red);font-size:15px;cursor:pointer}
 td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}
 .it{display:flex;align-items:center;gap:10px}
@@ -122,10 +127,11 @@ details li{margin:6px 0;max-width:80ch}
   <div><label class="lbl" for="minProfit">Lucro mínimo</label><input type="number" id="minProfit" min="0" step="1000"></div>
   <div><label class="lbl" for="minRoi">ROI mínimo %</label><input type="number" id="minRoi" min="0" step="1"></div>
   <div><label class="lbl" for="maxCost">Custo máximo</label><input type="number" id="maxCost" min="0" step="10000" placeholder="sem limite"></div>
+  <div><label class="lbl" for="sortSel">Ordenar por</label><div class="sortc"><select id="sortSel"><option value="profit">Lucro</option><option value="roi">ROI %</option><option value="pot">Potencial/dia</option><option value="vol">Vendas/dia</option><option value="age">Atualizado</option><option value="bm">Preço no BM</option><option value="name">Nome</option><option value="city">Cidade</option></select><button type="button" id="dirBtn" class="dirb">▼</button></div></div>
   <div><label class="lbl" for="lang">Nomes</label><select id="lang"><option value="pt">Português</option><option value="en">English</option></select></div>
  </div>
  <div class="tbl"><table class="stack"><thead><tr>
-  <th data-s="name">Item</th><th data-s="city">Comprar em</th><th class="n" data-s="bm">Vender no BM</th><th class="n" data-s="profit">Lucro</th><th class="n" data-s="roi">ROI</th><th class="n" data-s="vol" title="Média de itens vendidos por dia no BM (últimos 7 dias)">Vendas/dia</th><th class="n" data-s="pot" title="Lucro × vendas/dia: teto teórico se você pegasse todas as vendas">Potencial/dia</th>
+  <th data-s="name">Item</th><th data-s="city">Comprar em</th><th class="n" data-s="bm">Vender no BM</th><th class="n" data-s="profit">Lucro</th><th class="n" data-s="roi">ROI</th><th class="n" data-s="vol" title="Média de itens vendidos por dia no BM (últimos 7 dias)">Vendas/dia</th><th class="n" data-s="pot" title="Lucro × vendas/dia: teto teórico se você pegasse todas as vendas">Potencial/dia</th><th class="n" data-s="age" title="Quando foi visto o preço mais antigo entre a compra e a venda">Atualizado</th>
  </tr></thead><tbody id="tb"></tbody></table><div id="empty" class="empty"><b>Pronto para buscar</b>Escolha os filtros à esquerda e clique em <em>Buscar flips</em>. A busca completa leva uns 20–40 segundos.</div></div>
  <button id="more" type="button" hidden>Mostrar mais</button>
  <details><summary>Como o cálculo funciona (e cuidados)</summary><ul>
@@ -162,10 +168,12 @@ const ago=t=>{if(!t)return'sem data';const m=(Date.now()-t)/6e4;return m<1?'agor
 const pct=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const parseId=id=>{const m=id.match(/^T(\d)_(.+?)(?:@(\d))?$/);return {t:+m[1],b:m[2],e:+(m[3]||0)}};
 
-const DEF={server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',prem:'sim',age:'4',hq:false,q:'',minProfit:5000,minRoi:10,maxCost:'',lang:'pt',sort:'profit'};
+const DEF={server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',prem:'sim',age:'4',hq:false,q:'',minProfit:5000,minRoi:10,maxCost:'',lang:'pt',sort:'profit',dir:-1};
 const KEY='bmflip.v1';
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const DEFDIR={profit:-1,roi:-1,bm:-1,vol:-1,pot:-1,age:-1,name:1,city:1};
+if(!DEFDIR[S.sort])S.sort='profit';if(S.dir!==1&&S.dir!==-1)S.dir=DEFDIR[S.sort];
 
 let RAW=null,ROWS=[],VOL=new Map(),OPEN=new Set(),LIMIT=150,busy=false,ctrl=null;
 
@@ -289,12 +297,13 @@ function compute(){
 const nameOf=r=>S.lang==='en'?r.it.en:r.it.pt;
 const fullName=r=>S.lang==='en'?`${TEN[r.t]} ${r.it.en}`:`${r.it.pt} do ${TPT[r.t]}`;
 const vol=r=>VOL.get(r.id+'|'+r.q);
-const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.bm,vol:r=>vol(r)?.v??-1,pot:r=>vol(r)?r.best.profit*vol(r).v:-1,name:r=>nameOf(r),city:r=>r.best.c};
+const oldest=r=>Math.min(r.best.d,r.bmd);
+const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.bm,vol:r=>vol(r)?.v??null,pot:r=>vol(r)?r.best.profit*vol(r).v:null,age:oldest,name:r=>nameOf(r),city:r=>r.best.c};
 function filtered(){
   const q=S.q.trim().toLowerCase(),minP=+S.minProfit||0,minR=(+S.minRoi||0)/100,maxC=+S.maxCost||0;
   const f=ROWS.filter(r=>r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!q||nameOf(r).toLowerCase().includes(q)||r.it.en.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
-  const g=KEYS[S.sort]||KEYS.profit,txt=S.sort==='name'||S.sort==='city';
-  return f.sort((a,b)=>txt?String(g(a)).localeCompare(String(g(b))):g(b)-g(a));
+  const g=KEYS[S.sort]||KEYS.profit,d=S.dir||-1;
+  return f.sort((a,b)=>{const x=g(a),y=g(b);if(x==null||y==null)return (x==null)-(y==null);return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*d});
 }
 function rowHTML(r){
   const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5;
@@ -307,12 +316,14 @@ function rowHTML(r){
 <td data-l="Lucro" class="n"><span class="gain">${c.profit>=0?'+':''}${fmt(c.profit)}</span></td>
 <td data-l="ROI" class="n"><b>${pct(c.roi)}</b></td>
 <td data-l="Vendas/dia" class="n">${v?(v.v<10?v.v.toLocaleString('pt-BR',{maximumFractionDigits:1}):fmt(v.v)):'—'}</td>
-<td data-l="Potencial/dia" class="n">${v?fmt(c.profit*v.v):'—'}</td></tr>`;
-  if(OPEN.has(k))h+=`<tr class="det"><td colspan="7"><div class="sc"><table><thead><tr><th>Cidade</th><th>Qualidade</th><th class="n">${S.mode==='instant'?'Menor venda':'Sua ordem'}</th><th class="n">Custo total</th><th class="n">Lucro</th><th class="n">ROI</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td><span class="city"><span class="dot" style="background:${CCOL[x.c]}"></span>${esc(x.c)}</span></td><td>${QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td class="n ${x.profit>0?'gain':''}">${fmt(x.profit)}</td><td class="n">${pct(x.roi)}</td><td>${ago(x.d)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Venda no BM: ${fmt(r.bm)} − ${S.prem==='sim'?'4%':'8%'} de imposto = ${fmt(r.rev)} líquido.${v?` Média 7d no BM: ${fmt(v.a)} · ~${v.v.toLocaleString('pt-BR',{maximumFractionDigits:1})} vendidos/dia.`:''} Nome no jogo: <b>${esc(fullName(r))}</b> (encantamento .${r.e}).</p></td></tr>`;
+<td data-l="Potencial/dia" class="n">${v?fmt(c.profit*v.v):'—'}</td>
+<td data-l="Atualizado" class="n"><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></td></tr>`;
+  if(OPEN.has(k))h+=`<tr class="det"><td colspan="8"><div class="sc"><table><thead><tr><th>Cidade</th><th>Qualidade</th><th class="n">${S.mode==='instant'?'Menor venda':'Sua ordem'}</th><th class="n">Custo total</th><th class="n">Lucro</th><th class="n">ROI</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td><span class="city"><span class="dot" style="background:${CCOL[x.c]}"></span>${esc(x.c)}</span></td><td>${QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td class="n ${x.profit>0?'gain':''}">${fmt(x.profit)}</td><td class="n">${pct(x.roi)}</td><td>${ago(x.d)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Venda no BM: ${fmt(r.bm)} − ${S.prem==='sim'?'4%':'8%'} de imposto = ${fmt(r.rev)} líquido.${v?` Média 7d no BM: ${fmt(v.a)} · ~${v.v.toLocaleString('pt-BR',{maximumFractionDigits:1})} vendidos/dia.`:''} Nome no jogo: <b>${esc(fullName(r))}</b> (encantamento .${r.e}).</p></td></tr>`;
   return h;
 }
 function render(){
-  document.querySelectorAll('th[data-s]').forEach(th=>th.toggleAttribute('data-on',th.dataset.s===S.sort));
+  document.querySelectorAll('th[data-s]').forEach(th=>{const on=th.dataset.s===S.sort;th.toggleAttribute('data-on',on);th.setAttribute('aria-sort',on?(S.dir<0?'descending':'ascending'):'none')});
+  $('#sortSel').value=S.sort;const db=$('#dirBtn');db.textContent=S.dir<0?'▼':'▲';db.title=db.ariaLabel=S.dir<0?'Ordem decrescente (clique para inverter)':'Ordem crescente (clique para inverter)';
   if(!RAW){estimate();return}
   const list=filtered();
   $('#tb').innerHTML=list.slice(0,LIMIT).map(rowHTML).join('');
@@ -329,7 +340,10 @@ function render(){
   $('#kTime2').textContent=`${fmt(RAW.n)} itens · ${({west:'Américas',europe:'Europa',east:'Ásia'})[RAW.server]}`;
 }
 $('#more').addEventListener('click',()=>{LIMIT+=150;render()});
-document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(!th)return;S.sort=th.dataset.s;save();render()});
+function setSort(k,flip){if(flip||S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=DEFDIR[k]||-1}save();render()}
+document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(th)setSort(th.dataset.s)});
+$('#sortSel').addEventListener('change',e=>{S.sort=e.target.value;S.dir=DEFDIR[S.sort]||-1;save();render()});
+$('#dirBtn').addEventListener('click',()=>setSort(S.sort,true));
 $('#tb').addEventListener('click',async e=>{
   const cp=e.target.closest('.cp');
   if(cp){e.stopPropagation();const t=cp.dataset.copy;
