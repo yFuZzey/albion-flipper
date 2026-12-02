@@ -285,6 +285,73 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
 @media(max-width:1200px){.content.hasbag{grid-template-columns:minmax(0,1fr)}.bag{position:static;max-height:none}}
 @media(max-width:720px){.top .sub{display:none}.go{margin-left:0;flex:1 1 100%}.srch{max-width:none;flex-basis:100%}.tab{flex:1;justify-content:center;padding:8px 10px;font-size:15.5px}.intro{flex-direction:column}.menu{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:8px;max-width:none;max-height:70vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.rset{gap:8px 12px}
+.rset select{max-width:100%}
+.rset .ck{display:inline-flex;gap:7px;align-items:center}
+.rquick{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.rquick:empty{display:none}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.rmapw{position:sticky;top:10px}
+.rmap{display:block;width:100%;height:auto;border-radius:10px;background:radial-gradient(ellipse at 50% 45%,#f4e8cc,#dcc293);border:1px solid #a98457;box-shadow:inset 0 0 34px rgba(90,55,20,.28);user-select:none;-webkit-user-select:none}
+.rmap .ed{fill:none;stroke:rgba(90,60,30,.34);stroke-width:.9}
+.rmap .ed.tu{stroke:rgba(160,45,25,.55);stroke-dasharray:2 1.6}
+.rmap .rl0{fill:none;stroke:#1b1520;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}
+.rmap .rl{fill:none;stroke:#f3c64f;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.rmap .zn{cursor:pointer}
+.rmap .dt{stroke:#2a1a0c;stroke-width:.8}
+.rmap .dt.tn{stroke-dasharray:1.4 .9;stroke-width:1.1}
+.rmap .zn.on .dt{stroke:#1b1520;stroke-width:1.5}
+.rmap .zn.sel .dt{stroke:#fff;stroke-width:2}
+.rmap .zn:hover .dt{stroke:#fff}
+.rmap .hit{fill:transparent}
+.rmap .hot{fill:rgba(216,68,47,.2);stroke:#b3271a;stroke-width:1.2;stroke-dasharray:2 1.4}
+.rmap .hot.hi{fill:rgba(216,68,47,.38);stroke-width:1.9;stroke-dasharray:none}
+.rmap .pa{fill:#fff;pointer-events:none}.rmap .pb{fill:#1b1520;pointer-events:none}
+.rmap text{font:700 7.4px Alegreya,Georgia,serif;fill:#2a1a0c;paint-order:stroke;stroke:#f4e8cc;stroke-width:2.4px;stroke-linejoin:round;pointer-events:none}
+.rleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14.5px;color:var(--ink2);margin:8px 2px 0}
+.rleg span{display:inline-flex;align-items:center;gap:6px}
+.zd{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #2a1a0c;flex:none}
+.zd.tn{border-style:dashed;border-width:2px}
+.rleg .ln{width:22px;height:5px;border-radius:3px;background:#f3c64f;box-shadow:0 0 0 1.5px #1b1520}
+.rleg .hr{background:rgba(216,68,47,.38);border:2px solid #b3271a}
+.rzone{margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(255,250,236,.65);border:1px solid rgba(150,110,70,.45)}
+.rzh{display:flex;gap:10px;align-items:flex-start}
+.rzh .zd{margin-top:5px}
+.rzh b{display:block;font-size:17px}
+.rrep{margin:8px 0 0;padding-left:20px;color:var(--ink2)}.rrep li{margin:3px 0}
+.ralt{margin-bottom:10px}
+.rverd{padding:10px 13px;border-radius:8px;font-size:16px;margin:0 0 10px;border:1px solid;color:var(--ink)}
+.rverd.ok{background:rgba(95,110,32,.14);border-color:rgba(95,110,32,.5)}
+.rverd.bad{background:rgba(168,40,29,.1);border-color:rgba(168,40,29,.5)}
+.rverd.warn{background:rgba(232,180,80,.24);border-color:#b8862c}
+.rsum{margin:4px 2px 8px;font-size:16px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.rsum .r{color:var(--fee)}
+.rsteps{list-style:none;margin:0;padding:0}
+.rsteps li{display:grid;grid-template-columns:24px 14px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 6px;border-bottom:1px solid var(--line);border-radius:6px;cursor:pointer}
+.rsteps li:hover{background:rgba(255,250,236,.5)}
+.rsteps li.R{background:rgba(216,68,47,.1)}
+.rsteps li.sel{box-shadow:inset 0 0 0 2px #7d8e31}
+.rsteps .zn0{font:700 14px Alegreya,serif;color:var(--mute);text-align:right;font-variant-numeric:lining-nums}
+.rsteps b{display:block;line-height:1.2}
+.rchip{display:inline-block;font:700 13.5px/1.5 Alegreya,serif;border-radius:12px;padding:0 9px;margin:3px 4px 0 0;color:#fff3df;background:#8a7a68}
+.rchip.hi{background:#a8281d}.rchip.mid{background:#b9621a}.rchip.ok{background:#5c6b20}
+.rbot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.rbox{padding:12px 14px;border-radius:9px;background:rgba(255,250,236,.55);border:1px solid rgba(150,110,70,.45)}
+.rbox h3,.rnh h3{margin:0;font:700 21px Alegreya,serif;color:#36220f}
+.rnh{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rform{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:10px}
+.rform label{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-weight:600;color:var(--ink2);align-self:stretch}
+.rform #rpZone{flex:1 1 220px;min-width:0;width:100%}
+.rform select,.rform input{font:700 16px Alegreya,serif;color:var(--ink);background:#f7ecd6;border:1px solid #b08d63;border-radius:6px;padding:4px 8px;min-height:40px;max-width:100%}
+.rform input{width:90px}
+.rform .seg{margin:0}
+.rnow{list-style:none;margin:6px 0 0;padding:0}
+.rnow li{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-top:1px dashed rgba(110,75,40,.35);cursor:pointer}
+.rnow li .zd{margin-top:5px}
+.rnow li:hover{background:rgba(255,250,236,.5)}
+@media(max-width:900px){.rgrid,.rbot{grid-template-columns:minmax(0,1fr)}.rmapw{position:static}}
+@media(max-width:440px){.tab{font-size:13.5px;padding:8px 3px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -293,6 +360,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
  <symbol id="flag" viewBox="0 0 48 48"><rect x="9" y="5" width="3.2" height="40" rx="1.5" fill="#8c6f53"/><path d="M12 7h27l-6 9 6 9H12z" fill="#1b1520" stroke="#c9a25f" stroke-width="1.5"/><path d="M22 12c-1-2 5-2 4 0l-1 1c4 1 6 5 6 7 0 3-3 3-7 3s-7 0-7-3c0-2 2-6 6-7z" fill="#d8442f"/><circle cx="24" cy="19" r="1.6" fill="#1b1520"/></symbol>
  <symbol id="anvil" viewBox="0 0 48 48"><path d="M5 15h31c0 5 5 7 9 7v4H34c-2 0-3 2-3 4v3h4v5H13v-5h4v-3c0-3-3-6-8-6H5z" fill="#8f979e" stroke="#20170f" stroke-width="2" stroke-linejoin="round"/><path d="M7 17h28" stroke="#e4e8eb" stroke-width="2"/><path d="M31 3l5 5M37 3l-6 6M39 9h-3M28 6h3" stroke="#e8b450" stroke-width="2.6" stroke-linecap="round"/></symbol>
  <symbol id="fish" viewBox="0 0 48 48"><path d="M4 24c7-10 20-12 30-5l9-7v24l-9-7C24 36 11 34 4 24z" fill="#4f86d9" stroke="#14202f" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.2" fill="#14202f"/><path d="M21 17c3 4 3 10 0 14M27 18c2 3 2 9 0 12" stroke="#b7d1f5" stroke-width="2" fill="none"/></symbol>
+ <symbol id="mapi" viewBox="0 0 48 48"><path d="M4 11l13-5 14 5 13-5v31l-13 5-14-5-13 5z" fill="#e9d3a6" stroke="#2a1a0c" stroke-width="2" stroke-linejoin="round"/><path d="M17 6v31M31 11v31" stroke="#a98457" stroke-width="1.6"/><path d="M9 34c4-2 6-8 11-9s7 3 12-1" fill="none" stroke="#5c6b20" stroke-width="2.6" stroke-dasharray="3 2.4" stroke-linecap="round"/><path d="M33 14l6 6M39 14l-6 6" stroke="#d8442f" stroke-width="3.2" stroke-linecap="round"/></symbol>
  <symbol id="cart" viewBox="0 0 48 48"><path d="M6 30h36l-4 9H10z" fill="#8a5a2b" stroke="#2a1a0c" stroke-width="2"/><path d="M10 30l3-12h22l3 12" fill="#c58b45" stroke="#2a1a0c" stroke-width="2"/><circle cx="15" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><circle cx="33" cy="41" r="4" fill="#4a3a2c" stroke="#2a1a0c" stroke-width="2"/><path d="M16 14h16M24 6v16M18 10l6-6 6 6" stroke="#e8b450" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 <dialog class="dlg" id="histDlg" aria-label="Meus lucros"><div class="dlgh"><h2>Meus lucros</h2><button type="button" class="x" data-hclose aria-label="Fechar">✕</button></div><div id="histBody"></div></dialog>
@@ -325,6 +393,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
   <button type="button" class="tab" role="tab" data-view="city"><svg viewBox="0 0 48 48"><use href="#cart"/></svg><span class="tl">Entre Cidades</span><span class="ts">Cidades</span></button>
   <button type="button" class="tab" role="tab" data-view="craft"><svg viewBox="0 0 48 48"><use href="#anvil"/></svg><span class="tl">Refino e Craft</span><span class="ts">Refino</span></button>
   <button type="button" class="tab" role="tab" data-view="items"><svg viewBox="0 0 48 48"><use href="#fish"/></svg><span class="tl">Itens</span><span class="ts">Itens</span></button>
+  <button type="button" class="tab" role="tab" data-view="rotas"><svg viewBox="0 0 48 48"><use href="#mapi"/></svg><span class="tl">Rotas e perigo</span><span class="ts">Rotas</span></button>
  </nav>
  <div class="parch">
   <div class="prog" id="prog" hidden><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
@@ -374,7 +443,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
    <li>Os preços vêm do Albion Online Data Project, enviados por jogadores com o Albion Data Client. Podem estar atrasados: confira no jogo antes de comprar.</li>
    <li><b>Vendi</b> e <b>Perdi</b> (na Minha Bolsa): salve cada venda, mesmo parcial, para acompanhar em <b>Meus lucros</b> quanto você já ganhou por dia, semana e mês.</li>
    <li><b>Capturados</b> (botão lá em cima): preços que o próprio site captura nos mercados do jogo. Quando são mais novos que os do Albion Data Project, entram no lugar e aparecem marcados como <b class="mine">captura</b>.</li>
-   <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga.</li>
+   <li>Rotas com Caerleon passam por zona vermelha, e Brecilien fica nas Brumas: pese o risco de perder a carga. Veja o caminho com menos zonas vermelhas e os avisos de gankers na aba <b>Rotas</b>.</li>
   </ul></details>
   </div>
   <section id="craftView" hidden>
@@ -427,6 +496,47 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
     </div>
    </div>
   </section>
+  <section id="routeView" hidden>
+   <div class="tools rset">
+    <label>Saindo de <select id="rFrom" aria-label="Saindo de"></select></label>
+    <button type="button" class="btnd sm" id="rSwap" title="Trocar origem e destino" aria-label="Trocar origem e destino">⇄</button>
+    <label>Indo para <select id="rTo" aria-label="Indo para"></select></label>
+    <div class="seg sm" id="rMode" role="tablist" aria-label="Tipo de rota"><button type="button" data-rm="safe">Mais segura</button><button type="button" data-rm="short">Mais curta</button></div>
+    <label class="ck" id="rAvoidL"><input type="checkbox" id="rAvoid"> Desviar de zonas com aviso recente</label>
+   </div>
+   <div class="rquick" id="rQuick"></div>
+   <div class="rgrid">
+    <div class="rmapw">
+     <div id="rMap"></div>
+     <div class="rleg"><span><i class="zd" style="background:#4f86d9"></i>Azul</span><span><i class="zd" style="background:#e2a72c"></i>Amarela</span><span><i class="zd" style="background:#d8442f"></i>Vermelha</span><span><i class="zd tn" style="background:#d8442f"></i>Túnel</span><span><i class="ln"></i>Rota</span><span id="rLegHot"><i class="zd hr"></i>Aviso de perigo</span></div>
+     <div id="rZone"></div>
+    </div>
+    <div id="rRes"></div>
+   </div>
+   <div class="rbot" id="rpWrap">
+    <div class="rbox" id="rRep">
+     <h3>Avisar perigo</h3>
+     <p class="tip">Viu gankers ou morreu? Avise aqui: quem usar o site vê o aviso e a rota desvia dessa zona nas próximas horas. Se passou e estava tranquilo, avise também.</p>
+     <div class="rform">
+      <label>Zona <select id="rpZone"></select></label>
+      <div class="seg sm" id="rpKind" role="tablist" aria-label="O que aconteceu"><button type="button" data-k="gank">Vi gankers</button><button type="button" data-k="morte">Morri aqui</button><button type="button" data-k="limpo">Passei tranquilo</button></div>
+      <label id="rpNw">Quantos jogadores? <input type="number" id="rpN" min="1" max="50" step="1" value="3" inputmode="numeric"></label>
+      <button type="button" class="btn" id="rpGo">Enviar aviso</button>
+     </div>
+     <div id="rpMsg"></div>
+    </div>
+    <div class="rbox" id="rNow"></div>
+   </div>
+   <details class="help"><summary>Como a rota é calculada</summary><ul>
+    <li><b>Mais segura</b> passa pelo menor número de zonas vermelhas. Só nelas (e nos túneis vermelhos) você perde a carga se morrer. Nas azuis e amarelas, quem te atacar só consegue te derrubar.</li>
+    <li><b>Mais curta</b> passa pelo menor número de zonas, sem olhar a cor.</li>
+    <li>Toda rota até Caerleon passa por pelo menos 3 zonas vermelhas. Quando há caminhos parecidos, o site mostra até 3 opções: escolha a que tem menos avisos.</li>
+    <li><b>Avisos</b> valem por 4 horas e perdem força com o tempo. Um "Passei tranquilo" mais novo enfraquece os avisos de antes na mesma zona. Os avisos são de jogadores e podem errar.</li>
+    <li>O mapa vem dos arquivos do jogo e inclui os túneis, como <b>The Underway</b>, que liga Caerleon a 4 zonas vermelhas. As Estradas de Avalon mudam todo dia e ficam de fora. Brecilien fica nas Brumas e não aparece no mapa.</li>
+    <li>Não existe fonte pública de mortes por zona, então o perigo vem da cor da zona e dos avisos de quem usa o site.</li>
+    <li>Para levar carga cara: divida em viagens, use montaria rápida e evite os horários de pico.</li>
+   </ul></details>
+  </section>
  </div>
 </div>
 </div>
@@ -476,7 +586,7 @@ const DEF={view:'bm',server:'west',cities:['Bridgewatch','Fort Sterling','Lymhur
 const KEY='bmflip.v1';
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
 if(S.view!=='city')S.view='bm';
-if(!['flip','items','craft'].includes(S.tab))S.tab='flip';
+if(!['flip','items','craft','rotas'].includes(S.tab))S.tab='flip';
 if(!S.fv||typeof S.fv!=='object')S.fv={bm:Object.fromEntries(FKEYS.map(k=>[k,S[k]]))};
 const loadFilters=v=>{const f={...FDEF[v],...(S.fv[v]||{})};for(const k of FKEYS)S[k]=f[k]};
 loadFilters(S.view);
@@ -770,7 +880,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
   if(S.tab==='flip'&&v===S.view)return;
   if(busy){note('Espere a busca terminar ou cancele antes de trocar de aba.');return}
   for(const d of document.querySelectorAll('details.dd[open]'))d.open=false;
-  if(v==='items'||v==='craft'){if(S.tab!==v){S.tab=v;save();showTab()}return}
+  if(v==='items'||v==='craft'||v==='rotas'){if(S.tab!==v){S.tab=v;save();showTab()}return}
   if(v!==S.view){save();S.view=v;loadFilters(S.view);for(const k of ['minProfit','minRoi','maxCost','minVol'])$('#'+k).value=S[k];OPEN.clear();LIMIT=120}
   S.tab='flip';save();note('');showTab();labels();compute()});
 async function listClick(e){
@@ -843,7 +953,7 @@ function renderBag(){
 <div class="ln big"><span>Lucro</span><span class="v-pro">—</span></div>
 </div>
 <p class="tip v-min"></p><p class="tip v-best"></p>
-<div class="bact"><button type="button" class="btn sm bsold">Vendi</button><button type="button" class="btnd sm blost">Perdi</button></div><div class="sellf" hidden></div></div>`}).join('');
+<div class="bact"><button type="button" class="btn sm bsold">Vendi</button><button type="button" class="btnd sm blost">Perdi</button>${bagRoute(b)}</div><div class="sellf" hidden></div></div>`}).join('');
   bagCalc();
 }
 function bagCalc(){
@@ -1316,9 +1426,9 @@ $('#iDet').addEventListener('click',e=>{const cp=e.target.closest('.cp');if(cp)r
 /* ---------- troca de abas ---------- */
 function syncTabs(){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(S.tab==='flip'?b.dataset.view===S.view:b.dataset.view===S.tab)))}
 function showTab(){const t=S.tab;syncTabs();
-  document.querySelector('.fbar').hidden=t!=='flip';$('#flipView').hidden=t!=='flip';$('#itemsView').hidden=t!=='items';$('#craftView').hidden=t!=='craft';
+  document.querySelector('.fbar').hidden=t!=='flip';$('#flipView').hidden=t!=='flip';$('#itemsView').hidden=t!=='items';$('#craftView').hidden=t!=='craft';$('#routeView').hidden=t!=='rotas';
   if(t!=='flip'){note('');$('#prog').hidden=true}
-  if(t==='craft')craftEnter();else if(t==='items')itemsEnter()}
+  if(t==='craft')craftEnter();else if(t==='items')itemsEnter();else if(t==='rotas')routeEnter()}
 srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();VOL.clear();JC.clear();if(S.tab!=='flip')showTab()});
 
 /* ======================= Preços capturados (banco do site) ======================= */
@@ -1469,6 +1579,7 @@ function commitSale(i){const b=BAG[i],el=document.querySelector(`.bc[data-i="${i
   saveBag();saveHist();renderBag();render();drawHistChip();
   note(`${lost?'Perda salva':'Venda salva'}: <b style="color:${r.profit>=0?'var(--green)':'var(--fee)'}">${sg(Math.round(r.profit))}</b>. <button type="button" class="btnd sm" data-openhist>Ver meus lucros</button>`)}
 $('#bagBody').addEventListener('click',e=>{
+  const ro=e.target.closest('[data-broute]');if(ro){const [f,t]=ro.dataset.broute.split('>');goRoute(f,t);return}
   const b=e.target.closest('.bsold,.blost');if(b){const i=+b.closest('.bc').dataset.i;openSellForm(i,b.classList.contains('blost')?'lost':'sold');return}
   const st=e.target.closest('[data-sst]');if(st){const el=st.closest('.bc'),bg=BAG[+el.dataset.i],q=el.querySelector('.sq');q.value=Math.min(bg.qty,Math.max(1,(+q.value||1)+(+st.dataset.sst)));drawPreview(el.querySelector('.sellf'),bg);return}
   if(e.target.closest('.scancel')){e.target.closest('.sellf').hidden=true;return}
@@ -1528,6 +1639,158 @@ $('#histDlg').addEventListener('click',e=>{const d=$('#histDlg');
     const raw=Math.round(h.cost/(h.buy==='order'?1.025:1));let b=BAG.find(x=>x.id===h.id&&x.q===h.q);
     if(b){b.qty+=h.n;b.total+=raw}else BAG.push({id:h.id,q:h.q,qty:h.n,total:raw,city:h.city,dest:h.loc||BM,buy:h.buy||'direct',sell:h.how==='order'?'order':'direct',sellPrice:h.how==='order'?h.price:null,at:h.bAt||Date.now()});
     HIST.splice(+un.dataset.hundo,1);saveBag();saveHist();renderBag();render();drawHist();drawHistChip()}});
+
+/* ======================= Rotas e perigo por zona ======================= */
+const ZRAW="0000|Thetford|C|1|-19.8|-187.3|4.5.6.8;0004|Swamp Cross|S|2|-52.4|-160.5|4.7.115;0005|Camlann|R|7|11.4|-243.0|10.24.25.120;0201|Sleetwater Basin|Y|5|6.9|-192.6|5.6.117.125;0202|Chillhag|B|3|-40.2|-173.2|0.1.7.115;0203|Willowsigh Marsh|Y|5|-8.1|-200.5|0.3.9.23.134;0204|Windripple Fen|B|4|-6.9|-176.1|0.3.19.115;0205|Stinkhag|B|3|-54.9|-179.4|1.4.8.18;0206|Dusklight Fen|B|4|-35.6|-191.3|0.7.22;0207|Nightcreak Marsh|Y|5|-14.5|-217.7|5.20.25;0208|Stumprot Swamp|R|6|-11.1|-247.2|2.20.87.102;0209|Dewleaf Fen|B|5|-70.7|-209.4|14.15.18;0210|Wispwhisper Marsh|Y|6|-57.4|-223.6|14.21.22;0211|Spectral Sump|R|6|31.0|-214.8|24.117.119.126;0212|Bonepool Marsh|Y|6|-68.5|-235.3|11.12.15.82;0213|Curlew Fen|B|4|-86.3|-250.4|11.14.16.85;0214|Slimehag|B|3|-95.1|-267.6|15.77.88;0215|Murky Fen|B|4|-22.2|-144.7|19.115.122;0216|Fog Fen|B|4|-67.7|-187.2|7.11.22;0217|Drownhorse Basin|Y|5|-1.4|-159.3|6.17.122.125;0218|Slithertail Marsh|Y|5|-28.9|-225.2|9.10.21.22;0219|Wanderlure Basin|Y|5|-41.6|-233.0|12.20.82.87;0220|Falsestep Marsh|Y|5|-53.3|-201.4|8.12.18.20;0221|Darkground Swamp|R|6|5.5|-222.2|5.24.25.117.134;0222|Anklesnag Mire|R|6|25.8|-231.2|2.13.23.127;0223|Dusktree Swamp|R|6|-6.6|-229.1|2.9.23;1000|Lymhurst|C|1|127.5|-313.7|35.39.40.43;1006|Forest Cross|S|2|155.0|-333.0|36.40.56;1007|Inis Mon|Y|5|113.7|-262.2|31.47.49.114;1201|Larchroad|B|3|101.5|-207.5|51.105.108.113;1202|Russerdell|B|5|129.5|-232.6|31.32.51.131;1203|Rowanwood|Y|6|119.9|-245.0|28.30.32.109;1204|Oakcopse|B|5|139.3|-257.7|30.31.44.47;1205|Highbole Glen|R|6|88.3|-279.0|38.42.49.50;1206|Willow Wood|Y|5|102.1|-334.7|43.46.48.70;1207|Birchcopse|B|4|139.5|-307.3|26.36.44;1208|Redlake|B|3|153.3|-318.2|27.35.40;1209|Longtimber Glen|R|6|56.1|-284.0|38.41.50.121.130;1210|Murkweald|R|7|72.6|-321.9|33.37.75.76;1211|Yew Wood|Y|5|111.3|-286.1|26.42.47.49.138;1212|Stagbourne|B|3|137.3|-327.9|26.27.36.56;1213|Wyre Forest|R|6|43.7|-294.2|37.58.78;1214|Hornbeam Wood|Y|5|99.9|-294.6|33.39.46;1215|Ferndell|B|4|118.7|-321.4|26.34.56;1216|Flynsdell|B|4|139.1|-287.4|32.35.47;1217|Pinecopse|B|5|104.0|-377.5|48.60.67.70;1218|Deeproot Wood|Y|6|87.9|-317.8|34.42.76;1220|Aspenwood|Y|5|123.5|-274.7|28.32.39.44;1221|Spindlewood|Y|6|100.5|-350.2|34.45.72.76;1222|Owlsong Glen|R|6|96.1|-266.9|28.33.39.123.138;1223|Nightbloom Forest|R|6|72.1|-276.4|33.37.123.128;1246|Cedarcopse|B|4|116.0|-215.3|29.30.109;2000|Bridgewatch|C|1|15.8|-370.8|63.65.66.68;2002|Steppe Cross|S|2|0.1|-403.6|68.69.94;2009|Astolat|R|6|28.8|-336.8|55.59.62.75;2201|Kindlegrass Steppe|R|6|45.6|-343.9|54.63.72.75.133;2202|Cracked Earth|B|3|131.5|-345.6|27.40.43.70;2203|Roastcorpse Steppe|R|6|10.8|-299.8|58.78.81.139;2204|Deadvein Gully|R|6|16.7|-312.8|41.57.59.130.141;2205|Shiftshadow Expanse|R|7|9.3|-328.7|54.58.73.101;2206|Parchthroat Plain|Y|6|73.4|-380.2|45.61.71.72;2207|Drywater Meadow|B|4|46.4|-391.8|60.64.66.71;2208|Slowtree Plain|Y|5|17.6|-351.6|54.63.73;2209|Lazygrass Plain|Y|5|36.3|-356.6|52.55.62.64.133;2210|Snapshaft Trough|Y|5|42.5|-374.9|61.63.66.72;2211|Smoothfloor Cleft|B|4|2.6|-362.5|52.74.92;2212|Longmarch Meadow|B|4|26.2|-387.5|52.61.64.69;2213|Steelhide Meadow|B|5|112.3|-392.2|45.70.71;2214|Fractured Ground|B|3|6.3|-384.3|52.53.69.92;2215|Prospector's Hope|B|3|15.4|-401.3|53.66.68;2216|Dryfield Meadow|B|4|129.3|-359.9|34.45.56.67;2217|Sandgust Cleft|B|5|64.1|-400.1|60.61.67;2218|Longshadow Plain|Y|5|59.9|-365.9|48.55.60.64;2219|Flatriver Trough|Y|5|2.3|-344.2|59.62.74.96;2220|Redstone Plain|Y|5|-13.1|-350.2|65.73.95.98;2221|Flimmerair Steppe|R|6|33.3|-309.0|38.54.55.141;2222|Goldshimmer Plain|Y|6|84.6|-337.6|38.46.48;3002|Highland Cross|S|2|-96.4|-302.4|16.88.89;3003|Caerleon|K|7|28.2|-288.9|41.57.80.121.130;3004|Martlock|C|1|-58.6|-280.3|83.85.86.89;3201|Birken Fell|R|6|14.0|-271.7|78.81.120;3202|Mardale|R|6|1.0|-285.3|57.80.102.130;3203|Lewsdon Hill|Y|5|-50.8|-248.4|14.21.83.85;3204|Eldon Hill|Y|5|-45.2|-263.1|79.82.84.87.132;3205|Gutras Hill|Y|5|-27.3|-273.2|83.86.102;3206|Haytor|B|4|-68.3|-259.2|15.79.82.88;3207|Blackthorn Quarry|B|4|-44.4|-296.7|79.84.93.99;3208|Bowscale Fell|R|6|-31.0|-248.5|10.21.83.132.140;3209|Brent Knoll|B|3|-81.8|-283.5|16.77.85.89;3210|Mase Knoll|B|3|-78.4|-300.5|77.79.88.93;3211|Saddle Tor|B|5|-41.7|-376.4|95.97.103;3212|Croker Hill|Y|5|-39.2|-324.9|93.98.99.103;3213|Vixen Tor|B|4|-10.3|-368.2|65.68.94.95;3214|Haldon Tor|B|4|-62.9|-312.6|86.89.91.103;3215|Goffers Knoll|B|3|-23.1|-378.1|53.92;3216|Kilmar Tor|B|5|-24.3|-363.2|74.90.92.97;3217|Carns Hill|Y|6|-19.4|-331.7|73.98.99.101;3218|Brons Hill|Y|6|-39.7|-356.6|90.95.98.103;3219|Felniks Hill|Y|6|-31.6|-343.2|74.91.96.97;3220|Adrens Hill|Y|5|-34.3|-307.4|86.91.96.100;3221|Garrow Fell|R|6|-12.7|-302.5|99.101.102;3222|Broken Fell|R|6|-9.7|-319.9|59.96.100.139;3245|Runnel Sink|R|7|-12.2|-274.8|10.81.84.100.140;3249|Bellever Tor|B|5|-52.7|-335.1|90.91.93.97;4000|Fort Sterling|C|1|70.8|-208.9|108.112.113.118;4006|Mountain Cross|S|2|101.1|-179.1|29.107.108;4201|Pen Garn|B|5|45.4|-180.3|110.112.124.129;4202|Bryn Gorge|B|3|74.7|-184.1|105.108.112.129;4203|Crose Gorge|B|3|91.6|-191.5|29.104.105.107;4204|Pen Kerrig|B|4|101.8|-227.3|31.51.113.114;4205|Cairn Gorm|Y|5|31.0|-194.2|106.117.119.125;4206|Tharcal Fissure|Y|5|76.2|-235.3|113.114.116.118;4207|Pen Gent|B|4|59.1|-184.1|104.106.107.119;4208|Mawar Gorge|B|4|87.0|-213.9|29.104.109.111;4209|Cairn Darg|Y|5|99.6|-245.3|28.109.111.123;4210|Gwan Gorge|B|3|-28.5|-164.7|1.4.6.17;4211|Creag Garr|R|6|56.6|-248.1|111.126.128;4212|Cairn Glascore|Y|5|21.2|-204.4|3.13.23.110;4213|Cairn Camain|Y|5|61.8|-226.4|104.111.119.126.135;4214|Cairn Fidair|Y|5|44.5|-208.1|13.110.112.118;4215|Malag Crevasse|R|6|26.8|-255.9|2.80.121.127.130;4216|Creag Morr|R|6|36.9|-271.2|37.78.120.128.137;4217|Pen Fenair|B|5|18.7|-148.6|17.19.124.129;4218|Cairn Drain|Y|6|88.4|-251.8|49.50.114.131;4219|Caulder Fissure|Y|6|36.7|-166.9|106.122.125;4220|Cairn Cloch|Y|6|18.9|-176.8|3.19.110.124;4221|Creag Dhor|R|6|47.0|-232.2|13.116.118.135.136;4222|Creag Meagir|R|6|42.0|-245.8|24.120.128.136;4223|Domhain Chasm|R|7|51.2|-261.7|50.116.121.127.137;4249|Pen Uchaf|B|4|58.1|-162.1|106.107.122;CenterCity-DNG-01|The Underway|r|7|22.2|-297.9|37.58.78.81.120;PSG-0001|Chasmlight Cave|y|5|108.9|-242.2|30.123;PSG-0003|Rock Adit|r|7|-38.1|-255.8|83.87;PSG-0004|Sabertooth Den|r|6|40.9|-350.2|55.63;PSG-0005|Swamp Burrow|r|7|-1.3|-211.4|5.23;PSG-0006|Ore Adit|r|7|54.4|-229.3|118.126;PSG-0006#1|Creag's Way|r|7|44.5|-239.0|126.127;PSG-0006#2|Chasmlight Cave|r|7|44.0|-266.5|121.128;PSG-0007|Forest Burrow|r|7|103.7|-276.5|39.49;PSG-0055|Redstone Pass|r|7|0.5|-309.9|57.101;PSG-H-0001#1|Boulder Deep|r|7|-21.6|-261.7|87.102;PSG-H-0002#1|Drystone Channel|r|7|25.0|-310.9|58.75";
+const ZN=ZRAW.split(';').map((s,i)=>{const a=s.split('|');return {i,id:a[0],n:a[1],t:a[2].toUpperCase(),tun:a[2]!==a[2].toUpperCase(),tier:+a[3],x:+a[4],y:+a[5],nb:a[6]?a[6].split('.').map(Number):[]}});
+const ZID=new Map(ZN.map(z=>[z.id,z]));
+const ZCITY={Thetford:'0000',Lymhurst:'1000',Bridgewatch:'2000',Martlock:'3004','Fort Sterling':'4000',Caerleon:'3003'};
+const ZCOL={B:'#4f86d9',S:'#4f86d9',Y:'#e2a72c',R:'#d8442f',K:'#8e1d12'};
+const zCol=z=>z.t==='C'?(CCOL[z.n]||'#4f86d9'):ZCOL[z.t];
+const zKind=z=>z.tun?(z.t==='R'?'túnel vermelho':'túnel amarelo'):z.t==='C'?'cidade real':z.t==='K'?'cidade, cercada de zonas vermelhas':z.t==='S'?'vila inicial (segura)':z.t==='B'?'zona azul':z.t==='Y'?'zona amarela':'zona vermelha';
+const zName=z=>z.id==='3003'?'Caerleon (Mercado Negro)':z.n;
+const RWIN=4*36e5,RKIND={gank:'Gankers',morte:'Morte',limpo:'Passou limpo'};
+if(!S.rt||typeof S.rt!=='object')S.rt={};
+const RS=S.rt;
+if(!ZID.has(RS.from))RS.from='1000';if(!ZID.has(RS.to))RS.to='3003';
+if(!['safe','short'].includes(RS.mode))RS.mode='safe';if(typeof RS.avoid!=='boolean')RS.avoid=true;
+if(!['gank','morte','limpo'].includes(RS.rk))RS.rk='gank';
+RS.alt=0;if(RS.sel&&!ZID.has(RS.sel))RS.sel=null;
+let RPT=[],RPTAT=0,RPTSRV='',RPTERR='',rptBusy=false,RTS=[],RPTOFF=false;
+
+/* avisos da comunidade */
+async function loadReports(){if(rptBusy)return;rptBusy=true;const srv=S.server;
+  try{const since=new Date(Date.now()-RWIN).toISOString();
+    const r=await fetch(`${SB_URL}/rest/v1/zone_reports?select=id,zone,kind,n,created_at&server=eq.${srv}&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=500`,{headers:{apikey:SB_KEY}});
+    if(r.status===404||r.status===400){RPTOFF=true;RPTAT=Date.now();RPTSRV=srv}
+    else{if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();if(srv!==S.server)return;
+    RPTOFF=false;RPT=j.filter(x=>ZID.has(x.zone)).map(x=>({id:x.id,z:x.zone,k:x.kind,n:x.n,t:Date.parse(x.created_at)||Date.now()}));RPTAT=Date.now();RPTSRV=srv;RPTERR=''}}
+  catch(e){RPTERR='Não deu para carregar os avisos agora. O mapa continua funcionando só com as cores das zonas.'}
+  finally{rptBusy=false}
+  if(S.tab==='rotas')rtDraw()}
+function dangerMap(){const now=Date.now(),M=new Map();
+  for(const r of RPT){if(now-r.t>RWIN)continue;let d=M.get(r.z);if(!d){d={s:0,bad:0,clean:0,lastBad:null,lastClean:null,list:[]};M.set(r.z,d)}
+    d.list.push(r);if(r.k==='limpo'){d.clean++;if(!d.lastClean||r.t>d.lastClean.t)d.lastClean=r}else{d.bad++;if(!d.lastBad||r.t>d.lastBad.t)d.lastBad=r}}
+  for(const d of M.values()){let s=0;
+    for(const r of d.list){if(r.k==='limpo')continue;const f=Math.max(0,1-(now-r.t)/RWIN),cl=d.list.some(c=>c.k==='limpo'&&c.t>r.t);
+      s+=(r.k==='morte'?1.5:1)*f*(cl?0.35:1)*(r.n>=5?1.3:1)}
+    d.s=s;d.lv=s>=1.2?'hi':s>=0.35?'mid':s>0.02?'lo':'ok'}
+  return M}
+const lvTxt={hi:'Perigo alto',mid:'Perigo',lo:'Aviso antigo',ok:'Passou limpo'};
+function repLine(r){return r.k==='limpo'?`passou limpo ${ago(r.t)}`:`${r.k==='morte'?'morte':'gankers'} ${ago(r.t)}${r.n?` (${r.n} ${r.n===1?'jogador':'jogadores'})`:''}`}
+function dangerChip(d){if(!d)return'';const r=d.lastBad&&(!d.lastClean||d.lastBad.t>=d.lastClean.t)?d.lastBad:d.lastClean;
+  const calm=r.k==='limpo';return `<span class="rchip ${calm?'ok':d.lv}">${calm?'Tranquilo':lvTxt[d.lv]}: ${esc(repLine(r))}</span>`}
+
+/* rota: Dijkstra no grafo das zonas */
+function zPath(a,b,wf){const n=ZN.length,D=new Float64Array(n).fill(Infinity),P=new Int32Array(n).fill(-1),done=new Uint8Array(n);D[a]=0;
+  for(;;){let u=-1,best=Infinity;for(let i=0;i<n;i++)if(!done[i]&&D[i]<best){best=D[i];u=i}
+    if(u<0||u===b)break;done[u]=1;
+    for(const v of ZN[u].nb){if(done[v])continue;const c=D[u]+wf(ZN[v]);if(c<D[v]-1e-9){D[v]=c;P[v]=u}}}
+  if(!isFinite(D[b]))return null;const r=[b];while(r[r.length-1]!==a)r.push(P[r[r.length-1]]);return r.reverse()}
+function zW(z,DG){let w=RS.mode==='short'?1:z.t==='R'?60:z.t==='Y'?1.08:1;
+  if(RS.avoid){const d=DG.get(z.id);if(d&&d.s>0)w+=(z.t==='R'||z.t==='K'?50:z.t==='Y'?2:0.3)*Math.min(d.s,3)}
+  return w}
+function rtStats(p,DG){const zs=p.map(i=>ZN[i]);let red=0,yel=0,tun=0,warn=0;
+  for(const z of zs.slice(1)){if(z.t==='R')red++;else if(z.t==='Y')yel++;if(z.tun)tun++;const d=DG.get(z.id);if(d&&d.lv!=='ok')warn++}
+  return {path:p,zs,steps:zs.length-1,red,yel,tun,warn}}
+function rtRoutes(DG){const a=ZID.get(RS.from),b=ZID.get(RS.to);if(!a||!b||a===b)return [];
+  const extra=new Map(),out=[];
+  for(let k=0;k<9&&out.length<3;k++){
+    const p=zPath(a.i,b.i,z=>zW(z,DG)+(extra.get(z.i)||0));if(!p)break;const key=p.join('.');
+    if(!out.some(o=>o.key===key)){const o=rtStats(p,DG);o.key=key;
+      if(!out.length||(RS.mode==='safe'?o.red<=out[0].red&&o.steps<=out[0].steps+4:o.steps<=out[0].steps+2))out.push(o)}
+    for(const i of p.slice(1,-1)){const t=ZN[i].t;extra.set(i,(extra.get(i)||0)+(RS.mode==='safe'?(t==='R'?30:0.7):1.5))}}
+  return out}
+
+/* desenho */
+const ZB=(()=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const z of ZN){x0=Math.min(x0,z.x);x1=Math.max(x1,z.x);y0=Math.min(y0,-z.y);y1=Math.max(y1,-z.y)}const p=13;return [x0-p,y0-p,x1-x0+2*p,y1-y0+2*p].map(v=>v.toFixed(1)).join(' ')})();
+const zx=z=>z.x.toFixed(1),zy=z=>(-z.y).toFixed(1);
+const ZEDGE=(()=>{let e='',t='';for(const z of ZN)for(const v of z.nb){if(v<z.i)continue;const w=ZN[v],d=`M${zx(z)} ${zy(z)}L${zx(w)} ${zy(w)}`;if(z.tun||w.tun)t+=d;else e+=d}return [e,t]})();
+function rtMap(R,DG){const on=new Set(R?R.path:[]),ends=R?[R.path[0],R.path[R.path.length-1]]:[];
+  const line=R?R.zs.map((z,k)=>(k?'L':'M')+zx(z)+' '+zy(z)).join(''):'';
+  const nodes=ZN.map(z=>{const city=z.t==='C'||z.t==='K',r=city?5.2:z.t==='S'?4.2:on.has(z.i)?3.9:3.1,d=DG.get(z.id),hot=d&&d.lv!=='ok'&&d.lv!=='lo';
+    return `<g class="zn${on.has(z.i)?' on':''}${RS.sel===z.id?' sel':''}" data-z="${esc(z.id)}">${hot?`<circle class="hot ${d.lv}" cx="${zx(z)}" cy="${zy(z)}" r="${(r+4.5).toFixed(1)}"/>`:''}<circle class="hit" cx="${zx(z)}" cy="${zy(z)}" r="${Math.max(r,6.5)}"/><circle class="dt${z.tun?' tn':''}" cx="${zx(z)}" cy="${zy(z)}" r="${r}" fill="${zCol(z)}"/><title>${esc(z.n)}: ${esc(zKind(z))}${z.tier>1?', T'+z.tier:''}${d?' · '+esc(lvTxt[d.lv]):''}</title></g>`}).join('');
+  const lab=new Set(ZN.filter(z=>z.t==='C'||z.t==='K').map(z=>z.i));for(const i of ends)lab.add(i);if(RS.sel&&ZID.has(RS.sel))lab.add(ZID.get(RS.sel).i);
+  const labs=[...lab].map(i=>{const z=ZN[i];return `<text x="${zx(z)}" y="${(-z.y-(z.t==='C'||z.t==='K'?8:6.5)).toFixed(1)}" text-anchor="middle">${esc(z.n)}</text>`}).join('');
+  const pins=R?`<circle class="pa" cx="${zx(ZN[ends[0]])}" cy="${zy(ZN[ends[0]])}" r="2"/><circle class="pb" cx="${zx(ZN[ends[1]])}" cy="${zy(ZN[ends[1]])}" r="2"/>`:'';
+  return `<svg class="rmap" viewBox="${ZB}" role="img" aria-label="Mapa do Continente Real${R?' com a rota marcada':''}"><path class="ed" d="${ZEDGE[0]}"/><path class="ed tu" d="${ZEDGE[1]}"/>${line?`<path class="rl0" d="${line}"/><path class="rl" d="${line}"/>`:''}${nodes}${pins}${labs}</svg>`}
+function zoneOpts(sel,filter){const g=[['Cidades',z=>z.t==='C'||z.t==='K'],['Vilas iniciais',z=>z.t==='S'],['Zonas vermelhas',z=>z.t==='R'&&!z.tun],['Túneis',z=>z.tun],['Zonas amarelas',z=>z.t==='Y'&&!z.tun],['Zonas azuis',z=>z.t==='B']];
+  return g.map(([lb,f])=>{const zs=ZN.filter(z=>f(z)&&(!filter||filter(z))).sort((a,b)=>a.t==='K'?-1:b.t==='K'?1:a.n.localeCompare(b.n));
+    return zs.length?`<optgroup label="${lb}">${zs.map(z=>`<option value="${esc(z.id)}"${z.id===sel?' selected':''}>${esc(zName(z))}${z.tier>1&&z.t!=='K'?' (T'+z.tier+(z.tun?', túnel '+(z.t==='R'?'vermelho':'amarelo'):'')+')':''}</option>`).join('')}</optgroup>`:''}).join('')}
+const repZone=z=>z.t==='R'||z.t==='Y';
+function rtSetup(){
+  $('#rFrom').innerHTML=zoneOpts(RS.from);$('#rTo').innerHTML=zoneOpts(RS.to);$('#rAvoid').checked=RS.avoid;
+  for(const b of document.querySelectorAll('#rMode [data-rm]'))b.setAttribute('aria-selected',String(b.dataset.rm===RS.mode));
+  const cur=$('#rpZone').value;$('#rpZone').innerHTML='<option value="">Escolha a zona…</option>'+zoneOpts(cur||(RS.sel&&repZone(ZID.get(RS.sel))?RS.sel:''),repZone);
+  for(const b of document.querySelectorAll('#rpKind [data-k]'))b.setAttribute('aria-selected',String(b.dataset.k===RS.rk));$('#rpNw').hidden=RS.rk==='limpo'}
+function rtDraw(){
+  $('#rpWrap').hidden=RPTOFF;$('#rAvoidL').hidden=RPTOFF;$('#rLegHot').hidden=RPTOFF;
+  const DG=dangerMap();RTS=rtRoutes(DG);if(RS.alt>=RTS.length)RS.alt=0;const R=RTS[RS.alt]||null;
+  $('#rQuick').innerHTML=RS.to!=='3003'?`<button type="button" class="btnd sm" data-rgo="3003">Até o Mercado Negro (Caerleon)</button>`:'';
+  $('#rMap').innerHTML=rtMap(R,DG);
+  /* zona escolhida no mapa */
+  const sz=RS.sel&&ZID.get(RS.sel);
+  if(sz){const d=DG.get(sz.id),nb=sz.nb.map(i=>ZN[i]);
+    $('#rZone').innerHTML=`<div class="rzone"><div class="rzh"><span class="zd" style="background:${zCol(sz)}"></span><div><b>${esc(zName(sz))}</b><small>${esc(zKind(sz))}${sz.tier>1?' · T'+sz.tier:''} · liga com ${nb.map(z=>esc(z.n)).join(', ')}</small></div><button type="button" class="x" data-rclose aria-label="Fechar">✕</button></div>
+${d?`<ul class="rrep">${d.list.slice(0,6).map(r=>`<li>${esc(RKIND[r.k])}: ${esc(repLine(r))}</li>`).join('')}</ul>`:'<p class="tip">Nenhum aviso nas últimas 4 horas.</p>'}
+<div class="bact"><button type="button" class="btnd sm" data-rfrom="${esc(sz.id)}">Sair daqui</button><button type="button" class="btnd sm" data-rto="${esc(sz.id)}">Ir para cá</button>${repZone(sz)?`<button type="button" class="btn sm" data-rrep="${esc(sz.id)}">Avisar perigo aqui</button>`:''}</div></div>`}
+  else $('#rZone').innerHTML='<p class="tip">Toque numa zona do mapa para ver os avisos dela ou começar a rota por ali.</p>';
+  /* resultado */
+  const a=ZID.get(RS.from),b=ZID.get(RS.to);let h='';
+  if(!a||!b||a===b)h=`<div class="empty"><b>Escolha para onde vai</b>A origem e o destino são o mesmo lugar.</div>`;
+  else if(!R)h=`<div class="empty"><b>Sem caminho</b>Não achei ligação entre essas duas zonas.</div>`;
+  else{
+    if(RTS.length>1)h+=`<div class="seg sm ralt" role="tablist" aria-label="Rotas possíveis">${RTS.map((o,k)=>`<button type="button" data-ralt="${k}" aria-selected="${k===RS.alt}">Rota ${k+1}: ${o.red} ${o.red===1?'vermelha':'vermelhas'}, ${o.steps} zonas${o.warn?' ⚠':''}</button>`).join('')}</div>`;
+    const v=R.red?`<div class="rverd bad"><b>Passa por ${R.red} ${R.red===1?'zona vermelha':'zonas vermelhas'}${R.tun?` (${R.tun} ${R.tun===1?'é túnel':'são túneis'})`:''}.</b> Se morrer nelas, você perde tudo o que carrega.${RS.mode==='safe'&&b.id==='3003'?' Toda rota até Caerleon passa por zona vermelha; esta é a que passa por menos.':''}</div>`
+      :`<div class="rverd ok"><b>Sem zona vermelha.</b> Nas zonas azuis e amarelas, se te atacarem você só é derrubado e não perde a carga.</div>`;
+    h+=v;
+    if(R.warn)h+=`<div class="rverd warn"><b>${R.warn} ${R.warn===1?'zona desta rota teve':'zonas desta rota tiveram'} aviso nas últimas horas.</b> ${RS.avoid?'Já desviei do que deu; o que sobrou está marcado abaixo.':'Marque "Desviar de zonas com aviso" para tentar outro caminho.'}</div>`;
+    h+=`<p class="rsum">${R.steps} ${R.steps===1?'zona':'zonas'} até ${esc(zName(b))} · <b class="r">${R.red} ${R.red===1?'vermelha':'vermelhas'}</b> · ${R.yel} ${R.yel===1?'amarela':'amarelas'} <button type="button" class="btnd sm cp" data-copy="${esc(R.zs.map(z=>z.n).join(' > '))}">Copiar rota</button></p>`;
+    h+=`<ol class="rsteps">${R.zs.map((z,k)=>{const d=DG.get(z.id);return `<li class="${z.t}${RS.sel===z.id?' sel':''}" data-z="${esc(z.id)}"><span class="zn0">${k?k:''}</span><span class="zd" style="background:${zCol(z)}"></span><div><b>${esc(zName(z))}</b><small>${k?'':'saída · '}${esc(zKind(z))}${z.tier>1&&z.t!=='K'?' · T'+z.tier:''}</small>${d?dangerChip(d):''}</div>${k&&repZone(z)?`<button type="button" class="btnd sm" data-rrep="${esc(z.id)}" title="Avisar perigo nesta zona">Avisar</button>`:'<span></span>'}</li>`}).join('')}</ol>`}
+  $('#rRes').innerHTML=h;
+  /* perigo agora */
+  const hot=[...DG.entries()].map(([id,d])=>({z:ZID.get(id),d})).filter(x=>x.z).sort((p,q)=>{const o={hi:0,mid:1,lo:2,ok:3};return o[p.d.lv]-o[q.d.lv]||Math.max(q.d.lastBad?q.d.lastBad.t:0,q.d.lastClean?q.d.lastClean.t:0)-Math.max(p.d.lastBad?p.d.lastBad.t:0,p.d.lastClean?p.d.lastClean.t:0)});
+  $('#rNow').innerHTML=`<div class="rnh"><h3>Perigo agora</h3><button type="button" class="btnd sm" id="rReload"${rptBusy?' disabled':''}>Atualizar</button></div>
+<p class="tip">Avisos dos jogadores nas últimas 4 horas${RPTAT?`, atualizado ${ago(RPTAT)}`:''}.</p>${RPTERR?`<p class="note err">${esc(RPTERR)}</p>`:''}
+${hot.length?`<ul class="rnow">${hot.slice(0,25).map(({z,d})=>`<li data-z="${esc(z.id)}"><span class="zd" style="background:${zCol(z)}"></span><div><b>${esc(zName(z))}</b> <small style="display:inline">${esc(zKind(z))}${z.tier>1&&z.t!=='K'?' · T'+z.tier:''}</small><div>${dangerChip(d)}${d.bad>1?`<small>${d.bad} avisos de perigo</small>`:''}</div></div></li>`).join('')}</ul>`:`<p class="empty" style="padding:16px 8px">${RPTAT?'Nenhum aviso agora. Se vir gankers, avise ao lado.':'Carregando avisos…'}</p>`}`;
+}
+function rtGo(from,to){if(from&&ZID.has(from))RS.from=from;if(to&&ZID.has(to))RS.to=to;RS.alt=0;save();rtSetup();rtDraw()}
+function rtSelect(id,scroll){RS.sel=RS.sel===id&&!scroll?null:id;save();rtDraw();if(scroll)$('#rMap').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function rtReport(id){const s=$('#rpZone');if(ZID.has(id)&&repZone(ZID.get(id)))s.value=id;$('#rRep').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});s.focus({preventScroll:true})}
+function rpMsg(t,err){$('#rpMsg').innerHTML=t?`<p class="note${err?' err':''}">${t}</p>`:''}
+async function sendReport(){const z=$('#rpZone').value,k=RS.rk,n=k==='limpo'?0:Math.max(1,Math.min(50,parseInt($('#rpN').value,10)||1)),btn=$('#rpGo');
+  if(!ZID.has(z)){rpMsg('Escolha a zona.',true);return}
+  btn.disabled=true;rpMsg('Enviando…');
+  try{const r=await fetch(`${SB_URL}/rest/v1/rpc/add_report`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_server:S.server,p_zone:z,p_kind:k,p_n:n})});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok||!j||!j.ok)rpMsg(esc((j&&j.erro)||'Não deu para enviar agora. Tente de novo em instantes.'),true);
+    else{rpMsg(`Aviso enviado para <b>${esc(ZID.get(z).n)}</b>. Todo mundo que abrir o site vai ver pelas próximas 4 horas.`);RPT.unshift({id:0,z,k,n,t:Date.now()});rtDraw();setTimeout(loadReports,1500)}}
+  catch(e){rpMsg('Sem conexão com o banco de avisos agora. Tente de novo em instantes.',true)}
+  finally{btn.disabled=false}}
+function routeEnter(){if(RPTSRV&&RPTSRV!==S.server){RPT=[];RPTAT=0}rtSetup();rtDraw();if(Date.now()-RPTAT>30000||RPTSRV!==S.server)loadReports()}
+function goRoute(from,to){if(busy){note('Espere a busca terminar ou cancele antes de trocar de aba.');return}
+  RS.from=from;RS.to=to;RS.mode='safe';RS.alt=0;S.tab='rotas';save();showTab();$('#routeView').scrollIntoView({block:'start'})}
+$('#rFrom').addEventListener('change',e=>rtGo(e.target.value,null));
+$('#rTo').addEventListener('change',e=>rtGo(null,e.target.value));
+$('#rSwap').addEventListener('click',()=>rtGo(RS.to,RS.from));
+$('#rAvoid').addEventListener('change',e=>{RS.avoid=e.target.checked;RS.alt=0;save();rtDraw()});
+$('#rMode').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||b.dataset.rm===RS.mode)return;RS.mode=b.dataset.rm;RS.alt=0;save();rtSetup();rtDraw()});
+$('#rpKind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;RS.rk=b.dataset.k;save();rtSetup()});
+$('#rpGo').addEventListener('click',sendReport);
+$('#routeView').addEventListener('click',e=>{
+  const cp=e.target.closest('.cp');if(cp){copyBtn(cp);return}
+  if(e.target.closest('#rReload')){loadReports();return}
+  const q=e.target.closest('[data-rgo]');if(q){rtGo(null,q.dataset.rgo);return}
+  const al=e.target.closest('[data-ralt]');if(al){RS.alt=+al.dataset.ralt;rtDraw();return}
+  const rp=e.target.closest('[data-rrep]');if(rp){rtReport(rp.dataset.rrep);return}
+  const fr=e.target.closest('[data-rfrom]');if(fr){rtGo(fr.dataset.rfrom,null);return}
+  const to=e.target.closest('[data-rto]');if(to){rtGo(null,to.dataset.rto);return}
+  if(e.target.closest('[data-rclose]')){RS.sel=null;save();rtDraw();return}
+  const z=e.target.closest('[data-z]');if(z)rtSelect(z.dataset.z,!z.closest('#rMap'))});
+setInterval(()=>{if(S.tab==='rotas'&&document.visibilityState==='visible')loadReports()},60000);
+document.addEventListener('visibilitychange',()=>{if(S.tab==='rotas'&&document.visibilityState==='visible'&&Date.now()-RPTAT>30000)loadReports()});
+function bagRoute(b){const f=ZCITY[b.city],t=(b.dest||BM)===BM?'3003':ZCITY[b.dest];return f&&t&&f!==t?`<button type="button" class="btnd sm" data-broute="${f}>${t}" title="Rota com menos zonas vermelhas">Rota segura</button>`:''}
 
 labels();compute();renderBag();refreshBag();showTab();drawCap();drawHistChip();loadShared(true);
 }
