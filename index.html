@@ -514,7 +514,7 @@ function rowHTML(r){
   const avgLine=v&&v.a?(c.sp>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média: pode sumir antes de você chegar">⚠ média da semana ${fmt(v.a)}</small>`:`<small>média da semana ${fmt(v.a)}</small>`):'';
   const sellNote=so?`<small>com pedido de venda${!city&&c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''}</small>`:'';
   let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
-<div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}">Copiar nome</button></div></div></div></div>
+<div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}" title="Copiar o nome do item para colar na busca do jogo">Copiar</button></div></div></div></div>
 <div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></div>
 <div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}</small>${sellNote}${avgLine}</div>
 <div><span class="lab">Lucro (cada)</span><span class="gain${c.profit<0?' neg':''}">${c.profit>=0?'+':''}${fmt(c.profit)}</span><small>${pct(c.roi)} sobre o custo</small></div>
@@ -566,7 +566,7 @@ async function listClick(e){
   const cp=e.target.closest('.cp');
   if(cp){e.stopPropagation();const t=cp.dataset.copy;
     try{await navigator.clipboard.writeText(t)}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}
-    cp.textContent='Copiado!';setTimeout(()=>cp.textContent='Copiar nome',1400);return}
+    cp.textContent='Copiado!';setTimeout(()=>cp.textContent='Copiar',1400);return}
   if(e.target.closest('.det'))return;
   const row=e.target.closest('.row');if(!row)return;const k=row.dataset.k;OPEN.has(k)?OPEN.delete(k):OPEN.add(k);render();
 }
