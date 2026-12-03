@@ -29,9 +29,6 @@ body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 Alegreya,Georgia,
 .medal svg{width:40px;height:40px}
 h1{margin:0;font:700 clamp(25px,3.2vw,34px)/1.05 Alegreya,serif;color:#dccbab;text-shadow:0 2px 0 #140d08,0 0 14px rgba(0,0,0,.7);letter-spacing:.01em}
 .top .sub{margin:2px 0 0;color:#a8957a;font-size:15px}
-.who{display:inline-flex;align-items:center;gap:7px;color:#e9d6b0;font:700 15px Alegreya,serif}
-.who img{border-radius:50%;border:1px solid #c9a86a}
-.who a{color:#f3c64f;font-weight:700}
 .topr{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .selp,.dd>summary,.btnd{font:600 15px Alegreya,serif;color:#eee0c4;background:var(--pill);border:2px solid var(--pillB);border-radius:999px;min-height:42px;cursor:pointer;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 4px rgba(0,0,0,.45)}
@@ -446,7 +443,6 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
    <button type="button" class="btnd capchip off" id="capChip" title="Preços capturados pelo site"><span class="cdot"></span>Capturados</button>
    <button type="button" class="btnd bagchip" id="bagChip" hidden></button>
    <select class="selp" id="server" aria-label="Servidor"></select>
-   <span class="who" id="who" hidden></span>
   </div>
  </div>
  <div class="fbar">
@@ -1510,13 +1506,6 @@ srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();
 
 /* ======================= Preços capturados (banco do site) ======================= */
 const SB_URL='https://fqgkdhyavgzylppmlrbl.supabase.co',SB_KEY='sb_publishable_NKT4AgfaXj58_gxK5Atorg_yG_insVI';
-/* com login do Discord (Cloudflare Pages), o banco passa pela ponte /api/sb; sem login, vai direto */
-const GATE=location.protocol==='https:'?fetch('/auth/me',{cache:'no-store'}).then(r=>r.ok&&(r.headers.get('Content-Type')||'').includes('json')?r.json():null).catch(()=>null):Promise.resolve(null);
-async function sbFetch(path,opt={}){const g=await GATE;
-  if(g&&g.id)return fetch('/api/sb/'+path,{...opt,cache:'no-store'});
-  return fetch(`${SB_URL}/${path}`,{...opt,headers:{apikey:SB_KEY,...(opt.headers||{})}})}
-GATE.then(g=>{if(!g||!g.id)return;const w=$('#who');w.hidden=false;
-  w.innerHTML=`${g.avatar?`<img src="https://cdn.discordapp.com/avatars/${encodeURIComponent(g.id)}/${encodeURIComponent(g.avatar)}.png?size=64" alt="" width="26" height="26">`:''}<span>${esc(g.name)}</span><a href="/auth/logout">Sair</a>`});
 const MINE=new Map(),CAPBM=new Map(),CAPTTL=48*36e5;let shAt=0,shSrv='',shBusy=false,shErr='',shLoaded=false,shNew=0;
 try{localStorage.removeItem('bmflip.mine.v1')}catch(e){}
 const upd=(o,m)=>{o=o?{...o}:{s:0,sd:0,b:0,bd:0};if(m.sd&&m.s>0&&m.sd>=(o.sd||0)){o.s=m.s;o.sd=m.sd}if(m.bd&&m.b>0&&m.bd>=(o.bd||0)){o.b=m.b;o.bd=m.bd}return o};
@@ -1566,7 +1555,7 @@ async function loadShared(full){if(shBusy)return;shBusy=true;const srv=S.server;
     if(full||shSrv!==srv){if(shSrv!==srv)MINE.clear();shSrv=srv;shAt=Date.now()-CAPTTL}
     let since=new Date(shAt).toISOString(),maxT=shAt,ids=new Set(),n=0;
     for(let off=0;off<60000;off+=1000){
-      const r=await sbFetch(`rest/v1/prices?select=loc,item_id,quality,s,sd,b,bd,updated_at&server=eq.${srv}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=1000&offset=${off}`,{});
+      const r=await fetch(`${SB_URL}/rest/v1/prices?select=loc,item_id,quality,s,sd,b,bd,updated_at&server=eq.${srv}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=1000&offset=${off}`,{headers:{apikey:SB_KEY}});
       if(!r.ok)throw new Error('HTTP '+r.status);
       const arr=await r.json();
       for(const x of arr){const k=x.loc+'|'+x.item_id+'|'+x.quality,m={s:+x.s||0,sd:x.sd?Date.parse(x.sd):0,b:+x.b||0,bd:x.bd?Date.parse(x.bd):0,srv};
@@ -1749,7 +1738,7 @@ let RPT=[],RPTAT=0,RPTSRV='',RPTERR='',rptBusy=false,RTS=[],RPTOFF=false;
 /* avisos da comunidade */
 async function loadReports(){if(rptBusy)return;rptBusy=true;const srv=S.server;
   try{const since=new Date(Date.now()-RWIN).toISOString();
-    const r=await sbFetch(`rest/v1/zone_reports?select=id,zone,kind,n,created_at&server=eq.${srv}&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=500`,{});
+    const r=await fetch(`${SB_URL}/rest/v1/zone_reports?select=id,zone,kind,n,created_at&server=eq.${srv}&created_at=gt.${encodeURIComponent(since)}&order=created_at.desc&limit=500`,{headers:{apikey:SB_KEY}});
     if(r.status===404||r.status===400){RPTOFF=true;RPTAT=Date.now();RPTSRV=srv}
     else{if(!r.ok)throw new Error('HTTP '+r.status);
     const j=await r.json();if(srv!==S.server)return;
@@ -1850,7 +1839,7 @@ function rpMsg(t,err){$('#rpMsg').innerHTML=t?`<p class="note${err?' err':''}">$
 async function sendReport(){const z=$('#rpZone').value,k=RS.rk,n=k==='limpo'?0:Math.max(1,Math.min(50,parseInt($('#rpN').value,10)||1)),btn=$('#rpGo');
   if(!ZID.has(z)){rpMsg('Escolha a zona.',true);return}
   btn.disabled=true;rpMsg('Enviando…');
-  try{const r=await sbFetch('rest/v1/rpc/add_report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_server:S.server,p_zone:z,p_kind:k,p_n:n})});
+  try{const r=await fetch(`${SB_URL}/rest/v1/rpc/add_report`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_server:S.server,p_zone:z,p_kind:k,p_n:n})});
     const j=await r.json().catch(()=>null);
     if(!r.ok||!j||!j.ok)rpMsg(esc((j&&j.erro)||'Não deu para enviar agora. Tente de novo em instantes.'),true);
     else{rpMsg(`Aviso enviado para <b>${esc(ZID.get(z).n)}</b>. Todo mundo que abrir o site vai ver pelas próximas 4 horas.`);RPT.unshift({id:0,z,k,n,t:Date.now()});rtDraw();setTimeout(loadReports,1500)}}
