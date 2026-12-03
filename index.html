@@ -418,6 +418,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
 .bksum{margin:10px 0 0;font-size:16px}
 .bkhelp{margin-top:10px}
 @media(max-width:640px){.bkn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bkl li{grid-template-columns:40px minmax(0,1fr) auto}.bkl li .btn{grid-column:2/-1;justify-self:start}}
+.qty-cap{display:block;color:#2f5f8a;font-weight:700}
 </style>
 </head>
 <body>
@@ -895,8 +896,8 @@ function rowHTML(r){
   const sellNote=so?`<small>com pedido de venda${!city?(c.basis==='comp'?` · 1 abaixo do menor pedido lá (${fmt(c.comp)})`:c.basis==='avg'?' · média da semana':''):''}${!city?(r.bm?(c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''):' · sem ordem de compra agora'):''}</small>`:'';
   let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
 <div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}" title="Copiar o nome do item para colar na busca do jogo">Copiar</button></div></div></div></div>
-<div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${mineTag(c.c,r.id,c.q,c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small></div>
-<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}${mineTag(c.dest,r.id,r.q,c.sd)}</small>${sellNote}${avgLine}</div>
+<div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${mineTag(c.c,r.id,c.q,c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small>${S.mode!=='order'?qWant(capQ(c.c,r.id,c.q,'s',c.price),'à venda nesse preço:'):''}</div>
+<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}${mineTag(c.dest,r.id,r.q,c.sd)}</small>${so?(!city&&r.bm?qWant(capQ(BM,r.id,r.q,'b',r.bm),`pedido de ${short(r.bm)} quer`):''):qWant(capQ(c.dest,r.id,r.q,'b',c.sp),'pedido quer')}${sellNote}${avgLine}</div>
 <div><span class="lab">Lucro (cada)</span><span class="gain${c.profit<0?' neg':''}">${c.profit>=0?'+':''}${fmt(c.profit)}</span><small>${pct(c.roi)} sobre o custo</small></div>
 <div><span class="lab">Vende por dia</span><b style="font-size:17px">${v?num1(v.v):'…'}</b>${v&&v.v>0&&c.profit>0?`<small>até +${short(c.profit*v.v)}/dia</small>`:''}</div>
 <div><span class="lab">Atualizado</span><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></div></div>`;
@@ -1037,7 +1038,8 @@ function bagCalc(){
     H('.v-min',unitC?`Para não perder dinheiro, ${so?'seu pedido precisa ser de':'só venda se pagarem'} pelo menos <b>${fmt(Math.ceil(unitC/(1-fee)))}</b> por item.`:'');
     const pick=fr=>{let o=null;for(const l of LOCS){const x=priceAt(l,b.id,b.q);if(x&&x.p>0&&(!fr||Date.now()-x.d<=maxAge)&&(!o||x.p>o.p))o={l,p:x.p,d:x.d}}return o};
     const bl=pick(true)||pick(false);
-    H('.v-best',bl?`Quem paga mais agora: <b>${esc(locName(bl.l))}</b>, ${fmt(bl.p)} cada (${ago(bl.d)}).`:'Ninguém está comprando esse item agora. Aperte "Atualizar preços" ou crie um pedido de venda.');
+    const bw=bl&&capQ(bl.l,b.id,b.q,'b',bl.p);
+    H('.v-best',bl?`Quem paga mais agora: <b>${esc(locName(bl.l))}</b>, ${fmt(bl.p)} cada (${ago(bl.d)}).${bw?` O pedido quer <b>${fmt(bw.n)}</b> (sua captura, ${ago(bw.d)})${b.qty>bw.n?`: você tem ${fmt(b.qty)}, então ${fmt(b.qty-bw.n)} vão para o próximo pedido, que paga menos.`:'.'}`:''}`:'Ninguém está comprando esse item agora. Aperte "Atualizar preços" ou crie um pedido de venda.');
     const price=so?(b.sellPrice||0):(m&&m.p>0?m.p:0);
     if(!price){H('.v-gl','Venda');H('.v-gross',so?'informe o preço do pedido':`ninguém comprando em ${esc(locName(dest))}`);for(const c of ['.v-tax','.v-of','.v-ret'])H(c,'—');H('.v-pro','—');miss++;return}
     const gross=price*b.qty,tv=gross*tax,ov=so?gross*0.025:0,R=gross-tv-ov,P=R-cost;inv+=cost;ret+=R;n+=b.qty;
@@ -1518,6 +1520,10 @@ function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.la
   if(loc===BM&&m.b>0&&m.bd){const o=CAPBM.get(id+'|'+q);if(!o||m.bd>=o.d)CAPBM.set(id+'|'+q,{p:m.b,d:m.bd,cap:1})}
   if(RAWC&&RAWC.server===S.server&&loc!==BM){const kk=id+'|'+q;let l=RAWC.g.get(kk);if(!l)RAWC.g.set(kk,l=[]);
     const x=l.findIndex(z=>z[0]===loc),n=upd(x>=0?l[x][1]:null,m);if(x>=0)l[x]=[loc,n];else l.push([loc,n])}}
+/* quantidade do pedido na última captura, se o preço mostrado for o mesmo da captura */
+function capQ(loc,id,q,side,price){const m=MINE.get(loc+'|'+id+'|'+q);if(!m||m.srv!==S.server)return null;
+  const p=side==='b'?m.b:m.s,n=side==='b'?m.bq:m.sq,d=side==='b'?m.bd:m.sd;if(!(n>0)||!(p>0)||(price&&Math.round(price)!==p))return null;return {n,d,p}}
+const qWant=(x,lab)=>x?`<small class="qty-cap" title="Da sua última captura, ${ago(x.d)}. Atualiza quando você capturar de novo.">${lab} ${fmt(x.n)}</small>`:'';
 function overlayAll(){for(const [k,m] of MINE)applyMine(k,m)}
 function bmOrderPrice(id,q,now,maxAge){
   const k=id+'|'+q,v=(RAW&&RAW.server===S.server&&RAW.bm.get(k))||null,c=CAPBM.get(k),bv=[v,c].filter(x=>x&&now-x.d<=maxAge).sort((a,b)=>b.d-a.d)[0];
@@ -1555,10 +1561,10 @@ async function loadShared(full){if(shBusy)return;shBusy=true;const srv=S.server;
     if(full||shSrv!==srv){if(shSrv!==srv)MINE.clear();shSrv=srv;shAt=Date.now()-CAPTTL}
     let since=new Date(shAt).toISOString(),maxT=shAt,ids=new Set(),n=0;
     for(let off=0;off<60000;off+=1000){
-      const r=await fetch(`${SB_URL}/rest/v1/prices?select=loc,item_id,quality,s,sd,b,bd,updated_at&server=eq.${srv}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=1000&offset=${off}`,{headers:{apikey:SB_KEY}});
+      const r=await fetch(`${SB_URL}/rest/v1/prices?select=loc,item_id,quality,s,sd,sq,b,bd,bq,updated_at&server=eq.${srv}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=1000&offset=${off}`,{headers:{apikey:SB_KEY}});
       if(!r.ok)throw new Error('HTTP '+r.status);
       const arr=await r.json();
-      for(const x of arr){const k=x.loc+'|'+x.item_id+'|'+x.quality,m={s:+x.s||0,sd:x.sd?Date.parse(x.sd):0,b:+x.b||0,bd:x.bd?Date.parse(x.bd):0,srv};
+      for(const x of arr){const k=x.loc+'|'+x.item_id+'|'+x.quality,m={s:+x.s||0,sd:x.sd?Date.parse(x.sd):0,sq:+x.sq||0,b:+x.b||0,bd:x.bd?Date.parse(x.bd):0,bq:+x.bq||0,srv};
         MINE.set(k,m);applyMine(k,m);ids.add(x.item_id);n++;const u=Date.parse(x.updated_at);if(u>maxT)maxT=u}
       if(arr.length<1000)break}
     shAt=maxT;shErr='';
@@ -1568,7 +1574,7 @@ async function loadShared(full){if(shBusy)return;shBusy=true;const srv=S.server;
   finally{shBusy=false;capPrune();drawCap()}}
 /* preço capturado vale 48 horas: depois disso some do site (e do banco) */
 function capPrune(){const lim=Date.now()-CAPTTL;
-  for(const [k,m] of MINE){if(m.sd&&m.sd<lim){m.s=0;m.sd=0}if(m.bd&&m.bd<lim){m.b=0;m.bd=0}if(!m.sd&&!m.bd)MINE.delete(k)}
+  for(const [k,m] of MINE){if(m.sd&&m.sd<lim){m.s=0;m.sd=0;m.sq=0}if(m.bd&&m.bd<lim){m.b=0;m.bd=0;m.bq=0}if(!m.sd&&!m.bd)MINE.delete(k)}
   for(const [k,c] of CAPBM)if(c.cap&&c.d<lim)CAPBM.delete(k)}
 async function capFetch(ids,mk){if(!ids.length)return;const srvNow=S.server;
   try{
@@ -1998,7 +2004,8 @@ function bank(){const B=S.bank;if(!B)return null;
 function bankFit(r,K){return r.best.cost>=K.lo&&r.best.cost<=Math.min(K.hi,K.free)}
 function bankPlan(K){if(!K||!ROWS.length)return [];let free=K.free;
   const cand=filtered(true).filter(r=>r.best.profit>0&&r.best.cost>=K.lo&&r.best.cost<=K.hi).map(r=>{const v=vol(r),pd=v?v.v:0;
-    return {r,qmax:Math.min(Math.max(1,Math.floor(pd)),Math.floor(K.total*BK_ONE/r.best.cost)),score:r.best.roi*(pd>=3?1:pd>=1?0.8:v?0.35:0.5)}}).filter(c=>c.qmax>=1).sort((a,b)=>b.score-a.score);
+    const bw=S.sell!=='order'?capQ(r.best.dest,r.id,r.q,'b',r.best.sp):null,av=S.mode!=='order'?capQ(r.best.c,r.id,r.best.q,'s',r.best.price):null;
+    return {r,qmax:Math.min(Math.max(1,Math.floor(pd)),Math.floor(K.total*BK_ONE/r.best.cost),bw?bw.n:Infinity,av?av.n:Infinity),score:r.best.roi*(pd>=3?1:pd>=1?0.8:v?0.35:0.5)}}).filter(c=>c.qmax>=1).sort((a,b)=>b.score-a.score);
   const out=[];for(const c of cand){const u=c.r.best.cost;if(free<u)continue;const q=Math.min(c.qmax,Math.floor(free/u));if(q<1)continue;
     out.push({r:c.r,q,cost:q*u,profit:q*c.r.best.profit});free-=q*u;if(out.length>=BK_LINES)break}
   return out}
