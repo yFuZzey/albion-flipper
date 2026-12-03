@@ -1474,7 +1474,7 @@ srv.addEventListener('change',()=>{PX.clear();PXSRV=S.server;CD={};IFET.clear();
 
 /* ======================= Preços capturados (banco do site) ======================= */
 const SB_URL='https://fqgkdhyavgzylppmlrbl.supabase.co',SB_KEY='sb_publishable_NKT4AgfaXj58_gxK5Atorg_yG_insVI';
-const MINE=new Map(),CAPBM=new Map();let shAt=0,shSrv='',shBusy=false,shErr='',shLoaded=false,shNew=0;
+const MINE=new Map(),CAPBM=new Map(),CAPTTL=48*36e5;let shAt=0,shSrv='',shBusy=false,shErr='',shLoaded=false,shNew=0;
 try{localStorage.removeItem('bmflip.mine.v1')}catch(e){}
 const upd=(o,m)=>{o=o?{...o}:{s:0,sd:0,b:0,bd:0};if(m.sd&&m.s>0&&m.sd>=(o.sd||0)){o.s=m.s;o.sd=m.sd}if(m.bd&&m.b>0&&m.bd>=(o.bd||0)){o.b=m.b;o.bd=m.bd}return o};
 function applyMine(k,m){if(m.srv!==S.server)return;const i=k.indexOf('|'),j=k.lastIndexOf('|'),loc=k.slice(0,i),id=k.slice(i+1,j),q=+k.slice(j+1);
@@ -1520,7 +1520,7 @@ const mineTag=(loc,id,q,t)=>mineAt(loc,id,q,t)?' · <b class="mine" title="Preç
 function capRefresh(){if(S.tab==='flip'){if(!busy)compute()}else if(S.tab==='craft'){if(!cBusy)craftCompute()}else if(S.tab==='items'){renderGrid();if(IS.sel&&$('#iDet .idet'))$('#iDet').innerHTML=itemDetHTML(IS.sel)}bagCalc()}
 async function loadShared(full){if(shBusy)return;shBusy=true;const srv=S.server;
   try{
-    if(full||shSrv!==srv){if(shSrv!==srv)MINE.clear();shSrv=srv;shAt=Date.now()-7*864e5}
+    if(full||shSrv!==srv){if(shSrv!==srv)MINE.clear();shSrv=srv;shAt=Date.now()-CAPTTL}
     let since=new Date(shAt).toISOString(),maxT=shAt,ids=new Set(),n=0;
     for(let off=0;off<60000;off+=1000){
       const r=await fetch(`${SB_URL}/rest/v1/prices?select=loc,item_id,quality,s,sd,b,bd,updated_at&server=eq.${srv}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=1000&offset=${off}`,{headers:{apikey:SB_KEY}});
@@ -1533,7 +1533,11 @@ async function loadShared(full){if(shBusy)return;shBusy=true;const srv=S.server;
     if(n){if(shLoaded){shNew+=n;capFetch([...ids],false)}else{capRefresh();capFetch(recentIds(900),false)}}
     shLoaded=true;
   }catch(e){shErr=String(e.message||e)}
-  finally{shBusy=false;drawCap()}}
+  finally{shBusy=false;capPrune();drawCap()}}
+/* preço capturado vale 48 horas: depois disso some do site (e do banco) */
+function capPrune(){const lim=Date.now()-CAPTTL;
+  for(const [k,m] of MINE){if(m.sd&&m.sd<lim){m.s=0;m.sd=0}if(m.bd&&m.bd<lim){m.b=0;m.bd=0}if(!m.sd&&!m.bd)MINE.delete(k)}
+  for(const [k,c] of CAPBM)if(c.cap&&c.d<lim)CAPBM.delete(k)}
 async function capFetch(ids,mk){if(!ids.length)return;const srvNow=S.server;
   try{
     if(mk&&!busy){if(!RAW||RAW.server!==srvNow)RAW={bm:new Map(),city:new Map(),cities:[...S.cities],server:srvNow,at:Date.now(),n:0};
@@ -1563,7 +1567,7 @@ function drawCap(){
   const body=$('#capBody');if(!body||!$('#capDlg').open)return;
   const rec=[...MINE].filter(([,m])=>m.srv===S.server).sort((a,b)=>Math.max(b[1].sd,b[1].bd)-Math.max(a[1].sd,a[1].bd)).slice(0,20);
   const item=k=>{const [loc,id,q]=k.split('|');const it=BYB[parseId(id).b];return {loc,html:esc(idName(id))+` <small style="display:inline">${teTxt(id)}${it&&!it.res?' · '+QN[+q]:''}</small>`}};
-  body.innerHTML=`<div class="capst ${shErr?'err':fresh?'on':n?'try':'off'}"><span class="cdot"></span><span>${shErr?'Não consegui ler o banco de preços agora ('+esc(shErr)+'). Tento de novo em instantes.':n?`<b>${fmt(n)}</b> preços capturados no servidor ${SRV[S.server]} nos últimos 7 dias. O mais novo chegou ${ago(last)}.`:`Nenhum preço capturado ainda no servidor ${SRV[S.server]}.`}</span></div>
+  body.innerHTML=`<div class="capst ${shErr?'err':fresh?'on':n?'try':'off'}"><span class="cdot"></span><span>${shErr?'Não consegui ler o banco de preços agora ('+esc(shErr)+'). Tento de novo em instantes.':n?`<b>${fmt(n)}</b> preços capturados no servidor ${SRV[S.server]} nas últimas 48 horas. O mais novo chegou ${ago(last)}. Preço capturado há mais de 48 horas sai do site sozinho.`:`Nenhum preço capturado ainda no servidor ${SRV[S.server]}.`}</span></div>
 ${(()=>{const fl=capFlips(),tx=S.prem==='sim'?'4%':'8%';if(!n)return '';const seg=`<div class="seg sm" role="group" aria-label="Como vender no Mercado Negro"><button type="button" data-capsell="direct" aria-selected="${S.sell!=='order'}">Vender na hora</button><button type="button" data-capsell="order" aria-selected="${S.sell==='order'}">Pedido de venda</button></div>`;
   if(!fl.length)return `<h3 class="h3" style="margin-top:4px">Melhores para vender no Mercado Negro</h3>${seg}<p class="tip">Nenhum item capturado está dando lucro no Mercado Negro ${S.sell==='order'?'com pedido de venda':'vendendo na hora'} agora${CAPBM.size?'':' (ainda lendo os preços do Mercado Negro…)'}${S.sell==='order'&&capVolBusy?' (lendo o histórico do Mercado Negro…)':''}.</p>`;
   const stale=fl.slice(0,12).filter(f=>f.basis!=='avg'&&!f.cap&&Date.now()-f.bd>36e5).length;
