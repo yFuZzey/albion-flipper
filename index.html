@@ -391,6 +391,36 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
 .mtab tr.fit td{background:rgba(95,110,32,.12)}
 .mtab tr.me td:first-child{box-shadow:inset 3px 0 0 #7d8e31}
 .mtab .u{font-weight:800}.mtab .u.ok{color:var(--green)}.mtab .u.mid{color:#9a5b0e}.mtab .u.hi{color:var(--fee)}
+
+.bank{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:linear-gradient(rgba(255,250,236,.75),rgba(244,228,196,.75));border:1px solid rgba(150,110,70,.55);box-shadow:0 2px 0 rgba(90,60,30,.12)}
+.bank:empty{display:none}
+.bkh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bkh b{font:700 21px Alegreya,serif;color:#36220f}
+.bkh .btnd{margin-left:auto}
+.bank .lv{font:700 13px/1.6 Alegreya,serif;text-transform:uppercase;letter-spacing:.05em;color:#fff3df;background:#5c6b20;border-radius:5px;padding:0 8px}
+.bkn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;margin:10px 0 4px}
+.bklab{display:block;font:700 13px Alegreya,serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.bkn b{display:block;font:800 22px/1.2 Alegreya,serif;color:var(--ink);font-variant-numeric:lining-nums}
+.bkn small{display:block;color:var(--mute);font-size:14px}
+.bkn .neg{color:var(--fee)}
+.bkf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.bkf input{font:700 18px Alegreya,serif;color:var(--ink);background:#f7ecd6;border:1px solid #b08d63;border-radius:6px;padding:6px 10px;min-height:42px;width:220px;max-width:100%}
+.bkchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bkerr{margin:6px 0 0;color:var(--fee);font-weight:700}.bkerr:empty{display:none}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#7a4a12;text-decoration:underline;cursor:pointer}
+.bkfit{display:inline-flex;gap:7px;align-items:center;margin:8px 0 2px;font-weight:600;color:var(--ink2)}
+.bkt{margin:12px 0 4px;font:700 18px Alegreya,serif;color:#36220f}
+.bkc{margin-top:8px}
+.bkcity{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.bkcity small{color:var(--mute);font-weight:600}
+.bkl{list-style:none;margin:4px 0 0;padding:0}
+.bkl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 4px;border-top:1px dashed rgba(110,75,40,.3)}
+.bkl li b{display:block;line-height:1.2}
+.bkl li small{display:block;color:var(--mute)}
+.bkp{text-align:right}.bkp .gain{font-weight:800}
+.bksum{margin:10px 0 0;font-size:16px}
+.bkhelp{margin-top:10px}
+@media(max-width:640px){.bkn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bkl li{grid-template-columns:40px minmax(0,1fr) auto}.bkl li .btn{grid-column:2/-1;justify-self:start}}
 </style>
 </head>
 <body>
@@ -442,6 +472,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
   <div id="flipView">
   <div class="content" id="content">
    <div>
+    <div class="bank" id="bank"></div>
     <section class="intro" id="intro">
      <div class="medal"><svg viewBox="0 0 48 48"><use href="#flag"/></svg></div>
      <div><h2 id="introT"></h2><p id="introP"></p><p class="est" id="est"></p></div>
@@ -853,9 +884,9 @@ const tierLine=(r,q)=>r.it.res?`Grau ${r.t}.${r.e}`:`${TPT[r.t]} · ${r.t}.${r.e
 const vol=r=>VOL.get(vkey(r.best.dest,r.id,r.q));
 const oldest=r=>Math.min(r.best.d,r.best.sd);
 const KEYS={profit:r=>r.best.profit,roi:r=>r.best.roi,bm:r=>r.best.sp,vol:r=>vol(r)?.v??null,pot:r=>vol(r)?r.best.profit*vol(r).v:null,age:oldest,name:r=>nameOf(r),city:r=>r.best.c};
-function filtered(){
-  const q=S.q.trim().toLowerCase(),minP=+S.minProfit||0,minR=(+S.minRoi||0)/100,maxC=+S.maxCost||0,mv=+S.minVol||0;
-  const f=ROWS.filter(r=>(!S.onlyMine||mineAt(r.best.c,r.id,r.best.q,r.best.d)||mineAt(r.best.dest,r.id,r.q,r.best.sd))&&r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!mv||(vol(r)?.v??-1)>=mv)&&(!q||nameOf(r).toLowerCase().includes(q)||(r.it.en||'').toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
+function filtered(noCost){
+  const q=S.q.trim().toLowerCase(),minP=+S.minProfit||0,minR=(+S.minRoi||0)/100,maxC=noCost?0:+S.maxCost||0,mv=+S.minVol||0,FK=!noCost&&S.bank&&S.bank.fit?bank():null;
+  const f=ROWS.filter(r=>(!FK||bankFit(r,FK))&&(!S.onlyMine||mineAt(r.best.c,r.id,r.best.q,r.best.d)||mineAt(r.best.dest,r.id,r.q,r.best.sd))&&r.best.profit>=minP&&r.best.roi>=minR&&(!maxC||r.best.cost<=maxC)&&(!mv||(vol(r)?.v??-1)>=mv)&&(!q||nameOf(r).toLowerCase().includes(q)||(r.it.en||'').toLowerCase().includes(q)||r.id.toLowerCase().includes(q)));
   const g=KEYS[S.sort]||KEYS.profit,d=S.dir||-1;
   return f.sort((a,b)=>{const x=g(a),y=g(b);if(x==null||y==null)return (x==null)-(y==null);return (typeof x==='string'?x.localeCompare(y,'pt-BR'):x-y)*d});
 }
@@ -897,7 +928,7 @@ document.querySelector('.tmode').addEventListener('click',e=>{const b=e.target.c
   if(b.dataset.buym){if(S.mode===b.dataset.buym)return;S.mode=b.dataset.buym}else{if(S.sell===b.dataset.sellm)return;S.sell=b.dataset.sellm}
   save();drawOpts();syncModes();compute();bagCalc()});
 function render(){
-  syncModes();
+  syncModes();drawBank();
   document.querySelectorAll('#lhead [data-s]').forEach(b=>b.setAttribute('aria-sort',b.dataset.s===S.sort?(S.dir<0?'descending':'ascending'):'none'));
   $('#sortSel').value=S.sort;$('#dirBtn').textContent=S.dir<0?'▼':'▲';$('#dirBtn').title=S.dir<0?'Do maior para o menor':'Do menor para o maior';
   const R=isCity()?RAWC:RAW;
@@ -907,7 +938,7 @@ function render(){
   $('#list').innerHTML=list.slice(0,LIMIT).map(rowHTML).join('');
   $('#more').hidden=list.length<=LIMIT;
   em.hidden=list.length>0;
-  if(!list.length)em.innerHTML=ROWS.length?`<b>Nenhum flip com esses filtros</b>Diminua o lucro mínimo${+S.minVol?' ou as vendas por dia':''}, ou em Opções aceite preços mais antigos.`:'<b>Nenhum flip encontrado</b>Os preços podem estar velhos neste horário. Em Opções, aceite preços mais antigos, ou inclua mais cidades.';
+  if(!list.length)em.innerHTML=ROWS.length?(S.bank&&S.bank.fit?`<b>Nada cabe na sua banca agora</b>Desmarque "Mostrar na lista só o que cabe na banca", ou venda o que está na bolsa para liberar dinheiro.`:`<b>Nenhum flip com esses filtros</b>Diminua o lucro mínimo${+S.minVol?' ou as vendas por dia':''}, ou em Opções aceite preços mais antigos.`):'<b>Nenhum flip encontrado</b>Os preços podem estar velhos neste horário. Em Opções, aceite preços mais antigos, ou inclua mais cidades.';
   const b=list[0]||null;
   $('#bestbar').hidden=!b;
   if(b){const c=b.best,bv=vol(b),perDay=S.sort==='pot'&&bv&&bv.v>0;
@@ -1021,6 +1052,7 @@ function bagCalc(){
   const P=ret-inv;
   $('#bagSum').innerHTML=BAG.length?`${fmt(n)} ${n===1?'item':'itens'} · investido <b>${fmt(inv)}</b> · recebe <b>${fmt(ret)}</b><div class="bs${P<0?' neg':''}">Lucro ${P>=0?'+':''}${fmt(P)}${inv?` (${pct(P/inv)})`:''}</div>${miss?`<div>${miss} sem preço de venda</div>`:''}`:'';
   if(typeof drawBagW==='function')drawBagW();
+  if(typeof drawBank==='function')drawBank();
   const chip=$('#bagChip');chip.hidden=!BAG.length;chip.innerHTML=`Bolsa: ${fmt(n)} ${n===1?'item':'itens'} · <b>${P>=0?'+':''}${short(P)}</b>`;
 }
 $('#bagChip').addEventListener('click',()=>{if(S.tab!=='flip'){if(busy)return;S.tab='flip';save();showTab();labels();compute()}$('#bag').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
@@ -1958,6 +1990,80 @@ document.addEventListener('click',e=>{
 $('#mntDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 function craftW(r){const rc=r.rc;let mw=0;for(const i of rc.ins){const w=wOf(i.id);if(w==null)return '';mw+=w*i.n}const pw=wOf(rc.id),m=myMount(),f=fitOf(m),n=mw?Math.floor(f/mw):0;
   return `<p class="wl"><b>Peso:</b> o material de 1 fabricação pesa ${kgf(mw)}${pw!=null?` e o que sai pesa ${kgf(pw*rc.amt)}`:''}. ${m.id==='none'?'A pé':`No seu ${esc(m.n)} (${mTier(m)})`} cabe material para ~<b>${fmt(n)}</b> fabricações por viagem. <button type="button" class="btnd sm" data-mntc="${mw}" data-mq="${Math.max(1,n)}" data-ml="Material para ${esc(idName(rc.id))}">Qual montaria usar?</button></p>`}
+
+/* ======================= Minha banca: quanto investir e o que comprar ======================= */
+const BK_LO=0.01,BK_HI=0.25,BK_ONE=0.4,BK_LINES=10;
+const BK_LV=[[0,'Aprendiz'],[1e6,'Mercador'],[5e6,'Comerciante'],[25e6,'Negociante'],[1e8,'Magnata'],[5e8,'Barão do Mercado']];
+if(S.bank&&!(S.bank.ini>0))S.bank=null;
+let BKEDIT=false;
+function parseSilver(t){t=String(t||'').trim().toLowerCase().replace(/\s+/g,'').replace(/prata|silver|\$/g,'');if(!t)return 0;
+  const m=/^([\d.,]+)(kk|mi|m|k|mil|b|bi)?$/.exec(t);if(!m)return 0;let n=m[1],u=m[2]||'';
+  if(u){n=n.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')}else n=n.replace(/[.,](?=\d{3}(\D|$))/g,'').replace(',','.');
+  const v=parseFloat(n);if(!isFinite(v))return 0;const mul={k:1e3,mil:1e3,kk:1e6,m:1e6,mi:1e6,b:1e9,bi:1e9}[u]||1;return Math.round(v*mul)}
+function bank(){const B=S.bank;if(!B)return null;
+  let prof=0,sold=0;for(const h of HIST)if(h.at>=B.at&&(!h.srv||h.srv===S.server)){prof+=h.profit;sold++}
+  let inBag=0;for(const b of BAG)if((b.at||0)>=B.at)inBag+=b.total*(b.buy==='order'?1.025:1);
+  const total=Math.max(0,B.ini+prof),free=Math.max(0,total-inBag);
+  let lv=0;for(let i=0;i<BK_LV.length;i++)if(total>=BK_LV[i][0])lv=i;
+  return {ini:B.ini,at:B.at,prof,sold,inBag,total,free,lo:Math.round(total*BK_LO),hi:Math.round(total*BK_HI),lv,next:BK_LV[lv+1]||null}}
+function bankFit(r,K){return r.best.cost>=K.lo&&r.best.cost<=Math.min(K.hi,K.free)}
+function bankPlan(K){if(!K||!ROWS.length)return [];let free=K.free;
+  const cand=filtered(true).filter(r=>r.best.profit>0&&r.best.cost>=K.lo&&r.best.cost<=K.hi).map(r=>{const v=vol(r),pd=v?v.v:0;
+    return {r,qmax:Math.min(Math.max(1,Math.floor(pd)),Math.floor(K.total*BK_ONE/r.best.cost)),score:r.best.roi*(pd>=3?1:pd>=1?0.8:v?0.35:0.5)}}).filter(c=>c.qmax>=1).sort((a,b)=>b.score-a.score);
+  const out=[];for(const c of cand){const u=c.r.best.cost;if(free<u)continue;const q=Math.min(c.qmax,Math.floor(free/u));if(q<1)continue;
+    out.push({r:c.r,q,cost:q*u,profit:q*c.r.best.profit});free-=q*u;if(out.length>=BK_LINES)break}
+  return out}
+function drawBank(){const el=$('#bank');if(!el)return;const K=bank();
+  if(!K||BKEDIT){if(document.activeElement&&document.activeElement.id==='bkIn')return;const cur=S.bank?S.bank.ini:'';
+    el.className='bank edit';el.innerHTML=`<div class="bkh"><b>${S.bank?'Mudar a banca':'Quanto você quer investir?'}</b></div>
+<p class="tip">Diga com quanto quer começar. O site sugere o que comprar com esse dinheiro. Conforme você vende no Mercado Negro e salva a venda na bolsa, o lucro entra na banca e o site passa a sugerir itens mais caros.</p>
+<div class="bkf"><input type="text" id="bkIn" inputmode="decimal" autocomplete="off" placeholder="ex.: 2kk ou 2.000.000" value="${cur?fmt(cur):''}" aria-label="Quanto investir"><button type="button" class="btn sm" data-bk="save">${S.bank?'Salvar':'Começar'}</button>${S.bank?'<button type="button" class="btnd sm" data-bk="cancel">Cancelar</button>':''}</div>
+<div class="bkchips">${[5e5,1e6,5e6,2e7].map(v=>`<button type="button" class="btnd sm" data-bkv="${v}">${short(v)}</button>`).join('')}</div>
+<p class="bkerr" id="bkErr"></p>
+${S.bank?`<p class="tip">Mudar o valor mantém o lucro já contado. <button type="button" class="lnk" data-bk="reset">Recomeçar a contagem do zero</button> · <button type="button" class="lnk" data-bk="off">Desligar a banca</button></p>`:''}`;return}
+  const N=K.next,pg=N?Math.min(1,Math.max(0,(K.total-BK_LV[K.lv][0])/(N[0]-BK_LV[K.lv][0]))):1;
+  let plan='';
+  if(!ROWS.length)plan=`<p class="tip">Aperte <b>Buscar</b> para o site montar o que comprar com a sua banca.</p>`;
+  else if(K.free<K.lo)plan=`<p class="tip">Quase todo o dinheiro está na bolsa. Venda os itens e aperte <b>Vendi</b> na bolsa: o lucro entra na banca e libera novas compras.</p>`;
+  else{const P=bankPlan(K);
+    if(!P.length)plan=`<p class="tip">Nenhum flip na sua faixa (${short(K.lo)} a ${short(K.hi)} por item) com os filtros de agora. Inclua mais cidades, graus ou encantamentos, ou aceite preços mais antigos em Opções.</p>`;
+    else{const by=new Map();for(const p of P){const c=p.r.best.c;if(!by.has(c))by.set(c,[]);by.get(c).push(p)}
+      const g=[...by.entries()].sort((a,b)=>b[1].reduce((s,p)=>s+p.profit,0)-a[1].reduce((s,p)=>s+p.profit,0));
+      const tc=P.reduce((s,p)=>s+p.cost,0),tp=P.reduce((s,p)=>s+p.profit,0);
+      plan=`<h3 class="bkt">O que comprar com ${short(K.free)} livres</h3>${g.map(([c,ps])=>`<div class="bkc"><div class="bkcity">Em ${locTag(c)} <small>gasta ${short(ps.reduce((s,p)=>s+p.cost,0))} · lucro +${short(ps.reduce((s,p)=>s+p.profit,0))}</small></div>
+<ul class="bkl">${ps.map(p=>{const r=p.r,k=r.id+'|'+r.q;return `<li>${icon(r.id,r.best.q,40)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)} · ${p.q} × ${fmt(r.best.price)}</small></div><div class="bkp"><span class="gain">+${short(p.profit)}</span><small>${pct(r.best.roi)}</small></div><button type="button" class="btn sm" data-bkadd="${esc(k)}" data-bkq="${p.q}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei '+p.q}</button></li>`}).join('')}</ul></div>`).join('')}
+<p class="bksum">Total: gasta <b>${short(tc)}</b>, lucro esperado <b class="gain">+${short(tp)}</b> (${pct(tc?tp/tc:0)}). ${K.free-tc>=K.lo?`Sobram ${short(K.free-tc)}.`:''}${g.length>1?` São ${g.length} cidades: se quiser uma viagem só, fique com ${esc(locName(g[0][0]))}.`:''}</p>`}}
+  el.className='bank';
+  el.innerHTML=`<div class="bkh"><b>Minha banca</b><span class="lv">${BK_LV[K.lv][1]}</span><button type="button" class="btnd sm" data-bk="edit">Mudar</button></div>
+<div class="bkn"><div><span class="bklab">Banca</span><b>${short(K.total)}</b><small>começou com ${short(K.ini)} · <span class="${K.prof<0?'neg':'gain'}">${K.prof>=0?'+':''}${short(K.prof)}</span></small></div>
+<div><span class="bklab">Livre para comprar</span><b>${short(K.free)}</b>${K.inBag?`<small>${short(K.inBag)} na bolsa</small>`:''}</div>
+<div><span class="bklab">Faixa por item</span><b>${short(K.lo)} a ${short(K.hi)}</b><small>de 1% a 25% da banca</small></div></div>
+${N?`<div class="lbar" role="img" aria-label="${Math.round(pg*100)}% até o próximo nível"><i style="width:${(pg*100).toFixed(1)}%"></i></div><p class="tip">Faltam <b>${short(N[0]-K.total)}</b> de lucro para o nível <b>${N[1]}</b>: aí o site passa a sugerir itens de até ${short(N[0]*BK_HI)}.</p>`:''}
+<label class="ck bkfit"><input type="checkbox" id="bkFit"${S.bank.fit?' checked':''}> Mostrar na lista só o que cabe na banca</label>
+${plan}
+<details class="help bkhelp"><summary>Como a banca funciona</summary><ul>
+<li><b>Banca</b> é o que você investiu no começo mais o lucro de tudo que você salvou como vendido (ou perdido) desde então.</li>
+<li><b>Livre</b> é a banca menos o que está na bolsa esperando venda.</li>
+<li>Para não pôr tudo num item só, o site sugere itens que custam de 1% a 25% da banca e põe no máximo 40% dela no mesmo item. A quantidade também respeita quantos o Mercado Negro vende por dia.</li>
+<li>Quanto mais você lucra, mais a faixa sobe e aparecem itens mais caros, que costumam dar mais prata por viagem.</li>
+</ul></details>`}
+function bankSave(reset){const v=parseSilver($('#bkIn')&&$('#bkIn').value);
+  if(!(v>=1e4)){const e=$('#bkErr');if(e)e.textContent='Digite um valor de pelo menos 10 mil. Exemplos: 500k, 2kk, 1,5kk ou 2.000.000.';return}
+  S.bank={ini:v,at:reset||!S.bank?Date.now():S.bank.at,fit:S.bank?!!S.bank.fit:false};BKEDIT=false;save();drawBank();if(S.bank.fit)render()}
+function bankAdd(k,q){const [id,qs]=k.split('|'),qq=+qs,r=ROWS.find(x=>x.id===id&&x.q===qq);if(!r)return;const c=r.best;
+  let b=BAG.find(x=>x.id===id&&x.q===qq);
+  if(b){b.qty+=q;b.total+=Math.round(c.price*q)}else BAG.push({id,q:qq,qty:q,at:Date.now(),total:Math.round(c.price*q),city:c.c,dest:c.dest,buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'?c.sp:null});
+  saveBag();renderBag();render();note(`Na bolsa: ${q} × <b>${esc(nameOf(r))}</b>. Quando vender, aperte <b>Vendi</b> na bolsa para o lucro entrar na banca.`)}
+$('#bank').addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('[data-bkadd]');if(a){bankAdd(a.dataset.bkadd,+a.dataset.bkq||1);return}
+  const v=t.closest('[data-bkv]');if(v){const i=$('#bkIn');if(i){i.value=fmt(+v.dataset.bkv);i.focus()}return}
+  const b=t.closest('[data-bk]');if(!b)return;const k=b.dataset.bk;
+  if(k==='save')bankSave(false);else if(k==='reset')bankSave(true);
+  else if(k==='edit'){BKEDIT=true;drawBank();const i=$('#bkIn');if(i)i.focus()}
+  else if(k==='cancel'){BKEDIT=false;drawBank()}
+  else if(k==='off'){S.bank=null;BKEDIT=false;save();drawBank();render()}});
+$('#bank').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bkIn'){e.preventDefault();bankSave(false)}});
+$('#bank').addEventListener('change',e=>{if(e.target.id==='bkFit'&&S.bank){S.bank.fit=e.target.checked;save();LIMIT=120;render()}});
 
 labels();compute();renderBag();refreshBag();showTab();drawCap();drawHistChip();loadShared(true);
 }
