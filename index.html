@@ -419,11 +419,17 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
 .bkhelp{margin-top:10px}
 @media(max-width:640px){.bkn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bkl li{grid-template-columns:40px minmax(0,1fr) auto}.bkl li .btn{grid-column:2/-1;justify-self:start}}
 .qty-cap{display:block;color:#2f5f8a;font-weight:700}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;flex-shrink:0}
+.bmo-tip{margin:8px 0 0;padding:8px 11px;border-radius:7px;background:rgba(232,180,80,.18);border:1px solid rgba(184,134,44,.5)}
+.sellfix b{color:var(--ink)}
+@media(max-width:720px){.tab{flex:1 0 auto}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="coin" viewBox="0 0 20 20"><ellipse cx="10" cy="15.5" rx="7.5" ry="3" fill="#7d858c"/><path d="M2.5 12v3.5h15V12z" fill="#8f979e"/><ellipse cx="10" cy="12" rx="7.5" ry="3" fill="#e4e8eb"/><ellipse cx="10" cy="12" rx="4.6" ry="1.7" fill="#bcc4ca"/><ellipse cx="9" cy="8" rx="6.3" ry="2.6" fill="#8f979e"/><path d="M2.7 5.2V8h12.6V5.2z" fill="#9ca4ab"/><ellipse cx="9" cy="5.2" rx="6.3" ry="2.6" fill="#f1f3f5"/><ellipse cx="9" cy="5.2" rx="3.8" ry="1.4" fill="#c7ced3"/></symbol>
+ <symbol id="scrl" viewBox="0 0 48 48"><path d="M12 8h22a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V12" fill="#e9d3a6" stroke="#2a1a0c" stroke-width="2" stroke-linejoin="round"/><path d="M10 12a4 4 0 0 1 8 0v4h-8z" fill="#cdb28a" stroke="#2a1a0c" stroke-width="2" stroke-linejoin="round"/><path d="M19 18h14M19 24h14M19 30h9" stroke="#8c6f53" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="35" r="5.5" fill="#a8281d" stroke="#2a1a0c" stroke-width="1.6"/><path d="M31 35l1.6 1.6 3-3.2" fill="none" stroke="#fff3df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="flag" viewBox="0 0 48 48"><rect x="9" y="5" width="3.2" height="40" rx="1.5" fill="#8c6f53"/><path d="M12 7h27l-6 9 6 9H12z" fill="#1b1520" stroke="#c9a25f" stroke-width="1.5"/><path d="M22 12c-1-2 5-2 4 0l-1 1c4 1 6 5 6 7 0 3-3 3-7 3s-7 0-7-3c0-2 2-6 6-7z" fill="#d8442f"/><circle cx="24" cy="19" r="1.6" fill="#1b1520"/></symbol>
  <symbol id="anvil" viewBox="0 0 48 48"><path d="M5 15h31c0 5 5 7 9 7v4H34c-2 0-3 2-3 4v3h4v5H13v-5h4v-3c0-3-3-6-8-6H5z" fill="#8f979e" stroke="#20170f" stroke-width="2" stroke-linejoin="round"/><path d="M7 17h28" stroke="#e4e8eb" stroke-width="2"/><path d="M31 3l5 5M37 3l-6 6M39 9h-3M28 6h3" stroke="#e8b450" stroke-width="2.6" stroke-linecap="round"/></symbol>
  <symbol id="fish" viewBox="0 0 48 48"><path d="M4 24c7-10 20-12 30-5l9-7v24l-9-7C24 36 11 34 4 24z" fill="#4f86d9" stroke="#14202f" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="22" r="2.2" fill="#14202f"/><path d="M21 17c3 4 3 10 0 14M27 18c2 3 2 9 0 12" stroke="#b7d1f5" stroke-width="2" fill="none"/></symbol>
@@ -458,6 +464,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
  </div>
  <nav class="tabs" role="tablist" aria-label="Seções">
   <button type="button" class="tab" role="tab" data-view="bm"><svg viewBox="0 0 48 48"><use href="#flag"/></svg><span class="tl">Mercado Negro</span><span class="ts">M. Negro</span></button>
+  <button type="button" class="tab" role="tab" data-view="bmo" title="Lucrar com pedido de venda no Mercado Negro"><svg viewBox="0 0 48 48"><use href="#scrl"/></svg><span class="tl">Pedido no MN</span><span class="ts">Pedido</span></button>
   <button type="button" class="tab" role="tab" data-view="city"><svg viewBox="0 0 48 48"><use href="#cart"/></svg><span class="tl">Entre Cidades</span><span class="ts">Cidades</span></button>
   <button type="button" class="tab" role="tab" data-view="craft"><svg viewBox="0 0 48 48"><use href="#anvil"/></svg><span class="tl">Refino e Craft</span><span class="ts">Refino</span></button>
   <button type="button" class="tab" role="tab" data-view="items"><svg viewBox="0 0 48 48"><use href="#fish"/></svg><span class="tl">Itens</span><span class="ts">Itens</span></button>
@@ -479,7 +486,7 @@ code{font-size:.92em;background:rgba(120,85,45,.15);padding:0 4px;border-radius:
      <div class="stats" id="stats"></div>
      <div class="tools tmode">
       <span class="tml">Comprar</span><div class="seg sm" id="buySeg" role="group" aria-label="Como comprar"><button type="button" data-buym="instant">Na hora</button><button type="button" data-buym="order">Ordem de compra</button></div>
-      <span class="tml">Vender</span><div class="seg sm" id="sellSeg" role="group" aria-label="Como vender"><button type="button" data-sellm="direct">Na hora</button><button type="button" data-sellm="order">Pedido de venda</button></div>
+      <span class="tml sellfix" id="sellFix" hidden>Vender com <b>pedido de venda no Mercado Negro</b></span><span class="tml">Vender</span><div class="seg sm" id="sellSeg" role="group" aria-label="Como vender"><button type="button" data-sellm="direct">Na hora</button><button type="button" data-sellm="order">Pedido de venda</button></div>
      </div>
      <div class="tools">
       <label>Lucro mínimo <input type="number" id="minProfit" min="0" step="1000" inputmode="numeric"></label>
@@ -652,11 +659,11 @@ const locTag=l=>l===BM?`<span class="loc"><svg viewBox="0 0 48 48"><use href="#f
 const icon=(id,q,sz)=>`<img loading="lazy" alt="" width="${sz}" height="${sz}" src="https://render.albiononline.com/v1/item/${esc(id)}.png?quality=${q}&size=96">`;
 
 const FKEYS=['minProfit','minRoi','maxCost','minVol','sort','dir'];
-const FDEF={bm:{minProfit:5000,minRoi:10,maxCost:'',minVol:3,sort:'profit',dir:-1},city:{minProfit:0,minRoi:5,maxCost:'',minVol:10,sort:'pot',dir:-1}};
+const FDEF={bm:{minProfit:5000,minRoi:10,maxCost:'',minVol:3,sort:'profit',dir:-1},bmo:{minProfit:10000,minRoi:10,maxCost:'',minVol:5,sort:'pot',dir:-1},city:{minProfit:0,minRoi:5,maxCost:'',minVol:10,sort:'pot',dir:-1}};
 const DEF={view:'bm',server:'west',cities:['Bridgewatch','Fort Sterling','Lymhurst','Martlock','Thetford','Caerleon'],tiers:[4,5,6,7,8],ench:[0,1,2,3,4],qual:[1,2,3,4,5],cats:CATS.map(c=>c[0]),mode:'instant',sell:'direct',prem:'sim',age:'4',hq:false,q:'',lang:'pt',...FDEF.bm};
 const KEY='bmflip.v1';
 let S;try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S={...DEF}}
-if(S.view!=='city')S.view='bm';
+if(!['bm','bmo','city'].includes(S.view))S.view='bm';
 if(!['flip','items','craft','rotas'].includes(S.tab))S.tab='flip';
 if(!S.fv||typeof S.fv!=='object')S.fv={bm:Object.fromEntries(FKEYS.map(k=>[k,S[k]]))};
 const loadFilters=v=>{const f={...FDEF[v],...(S.fv[v]||{})};for(const k of FKEYS)S[k]=f[k]};
@@ -672,6 +679,8 @@ let volSaveT=null;
 function saveVol(){clearTimeout(volSaveT);volSaveT=setTimeout(()=>{const cut=Date.now()-VTTL,e=[];for(const [k,x] of VOL)if(x.t>cut)e.push([k,Math.round(x.v*100)/100,Math.round(x.a),x.t]);
   if(e.length>40000)e.splice(0,e.length-40000);try{localStorage.setItem(VKEY,JSON.stringify({srv:S.server,e}))}catch(err){}},2000)}
 const isCity=()=>S.view==='city';
+/* aba Pedido no MN: sempre vende com pedido de venda no Mercado Negro */
+const sellOrd=()=>S.view==='bmo'||S.sell==='order';
 
 /* ---------- menus ---------- */
 const rangeTxt=(v,pre='')=>{const a=[...v].sort((x,y)=>x-y);if(!a.length)return'nenhum';const cont=a.every((x,i)=>!i||x===a[i-1]+1);return a.length===1?pre+a[0]:cont?`${pre}${a[0]}–${pre}${a[a.length-1]}`:a.map(x=>pre+x).join(', ')};
@@ -825,7 +834,7 @@ $('#go').addEventListener('click',scan);
 function compute(){
   const city0=isCity(),R=city0?RAWC:RAW;
   if(!R){ROWS=[];render();return}
-  const maxAge=parseFloat(S.age)*36e5,now=Date.now(),tax=S.prem==='sim'?0.04:0.08,so=S.sell==='order',fee=tax+(so?0.025:0),rows=[];
+  const maxAge=parseFloat(S.age)*36e5,now=Date.now(),tax=S.prem==='sim'?0.04:0.08,so=sellOrd(),fee=tax+(so?0.025:0),rows=[];
   const buyOf=o=>{if(S.mode==='instant')return o.s>0&&now-o.sd<=maxAge?{price:o.s,cost:o.s,d:o.sd}:null;
     return o.b>0&&o.s>0&&o.b>=o.s*0.6&&now-o.bd<=maxAge?{price:o.b+1,cost:(o.b+1)*1.025,d:o.bd}:null};
   if(isCity()){
@@ -890,14 +899,14 @@ function filtered(noCost){
 
 /* ---------- lista ---------- */
 function rowHTML(r){
-  const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5,city=isCity(),so=S.sell==='order',open=OPEN.has(k);
+  const c=r.best,v=vol(r),k=r.id+'|'+r.q,maxAge=parseFloat(S.age)*36e5,city=isCity(),so=sellOrd(),open=OPEN.has(k);
   const fresh=t=>Date.now()-t<Math.min(36e5,maxAge/2)?'fresh':'';
   const avgLine=v&&v.a?(c.sp>v.a*1.3?`<small class="spike" title="Preço atual bem acima da média: pode sumir antes de você chegar">⚠ média da semana ${fmt(v.a)}</small>`:`<small>média da semana ${fmt(v.a)}</small>`):'';
   const sellNote=so?`<small>com pedido de venda${!city?(c.basis==='comp'?` · 1 abaixo do menor pedido lá (${fmt(c.comp)})`:c.basis==='avg'?' · média da semana':''):''}${!city?(r.bm?(c.sp>r.bm?` · paga ${fmt(r.bm)} agora`:''):' · sem ordem de compra agora'):''}</small>`:'';
   let h=`<div class="row${open?' open':''}" data-k="${esc(k)}" role="button" tabindex="0" aria-expanded="${open}">
 <div class="c-item"><div class="it">${icon(r.id,r.q,58)}<div><b>${esc(nameOf(r))}</b><small>${tierLine(r,r.q)}${c.q!==r.q?` · compre ${QN[c.q]}`:''}</small><div class="acts"><button type="button" class="btn sm add${inBag(r.id,r.q)?' in':''}" data-add="${esc(k)}">${inBag(r.id,r.q)?'Na bolsa ✓':'Comprei'}</button><button type="button" class="btnd sm cp" data-copy="${esc(fullName(r))}" title="Copiar o nome do item para colar na busca do jogo">Copiar</button></div></div></div></div>
 <div><span class="lab">Comprar em</span>${locTag(c.c)}${c.c==='Caerleon'&&!city?'<span class="tag">sem viagem</span>':''}<div>${money(c.price)}</div><small class="${fresh(c.d)}">${ago(c.d)}${mineTag(c.c,r.id,c.q,c.d)}${r.cands.length>1?` · +${r.cands.length-1} opções`:''}</small>${S.mode!=='order'?qWant(capQ(c.c,r.id,c.q,'s',c.price),'à venda nesse preço:'):''}</div>
-<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}${mineTag(c.dest,r.id,r.q,c.sd)}</small>${so?(!city&&r.bm?qWant(capQ(BM,r.id,r.q,'b',r.bm),`pedido de ${short(r.bm)} quer`):''):qWant(capQ(c.dest,r.id,r.q,'b',c.sp),'pedido quer')}${sellNote}${avgLine}</div>
+<div><span class="lab">Vender em</span>${locTag(c.dest)}<div>${money(c.sp)}</div><small class="${fresh(c.sd)}">${ago(c.sd)}${mineTag(c.dest,r.id,r.q,c.sd)}</small>${so?(!city&&r.bm?qWant(capQ(BM,r.id,r.q,'b',r.bm),`pedido de ${short(r.bm)} quer`):''):qWant(capQ(c.dest,r.id,r.q,'b',c.sp),'pedido quer')}${S.view==='bmo'&&c.comp?qWant(capQ(BM,r.id,r.q,'s',c.comp),'concorrência nesse preço:'):''}${sellNote}${avgLine}</div>
 <div><span class="lab">Lucro (cada)</span><span class="gain${c.profit<0?' neg':''}">${c.profit>=0?'+':''}${fmt(c.profit)}</span><small>${pct(c.roi)} sobre o custo</small></div>
 <div><span class="lab">Vende por dia</span><b style="font-size:17px">${v?num1(v.v):'…'}</b>${v&&v.v>0&&c.profit>0?`<small>até +${short(c.profit*v.v)}/dia</small>`:''}</div>
 <div><span class="lab">Atualizado</span><span class="${fresh(oldest(r))}" style="white-space:nowrap">${ago(oldest(r))}</span></div></div>`;
@@ -905,22 +914,26 @@ function rowHTML(r){
     const tx=S.prem==='sim'?'4%':'8%';
     const how=city?`Vender em ${esc(locName(c.dest))} ${so?`com pedido de venda a ${fmt(c.sp)}`:`para a ordem de compra de ${fmt(c.sp)}`}`:(so?`Pedido de venda no Mercado Negro a ${fmt(c.sp)} (${c.basis==='comp'?`1 prata abaixo do menor pedido que já está lá, de ${fmt(c.comp)}`:c.basis==='avg'?'o que ele pagou em média na última semana':'igual à ordem de compra de agora'}${r.bm?(c.sp>r.bm?`; agora ele paga ${fmt(r.bm)} na hora`:''):'; agora não tem ordem de compra, o pedido espera o Mercado Negro voltar a comprar'})`:`Vender na hora para o Mercado Negro por ${fmt(r.bm)}`);
     h+=`<div class="det"><div class="sc"><table><thead><tr><th>Comprar em</th><th>Qualidade</th><th class="n">Preço</th><th class="n">Custo total</th><th>Vender em</th><th class="n">Você recebe</th><th class="n">Lucro</th><th>Atualizado</th></tr></thead><tbody>${r.cands.map(x=>`<tr><td>${locTag(x.c)}</td><td>${r.it.res?'—':QN[x.q]}</td><td class="n">${fmt(x.price)}</td><td class="n">${fmt(x.cost)}</td><td>${locTag(x.dest)}</td><td class="n">${fmt(x.rev)}</td><td class="n"><b style="color:${x.profit>0?'var(--green)':'var(--fee)'}">${fmt(x.profit)}</b> (${pct(x.roi)})</td><td>${ago(Math.min(x.d,x.sd))}</td></tr>`).join('')}</tbody></table></div>
-<p>${how}, menos ${tx} de imposto${so?' e 2,5% de taxa do pedido':''}: você recebe <b>${fmt(c.rev)}</b> por item.${v&&v.a?` Na última semana, ${esc(locName(c.dest))} vendeu ~${num1(v.v)} por dia, a ${fmt(v.a)} em média.`:v?` Nenhuma venda registrada em ${esc(locName(c.dest))} na última semana.`:''} No jogo, procure por <b>${esc(fullName(r))}</b>${r.e?` com encantamento .${r.e}`:''}.${city&&[c.c,c.dest].some(x=>x==='Caerleon'||x==='Brecilien')?' Atenção: a rota passa por zona vermelha ou pelas Brumas.':''}</p>${wLine(r.id,(BAG.find(b=>b.id===r.id&&b.q===r.q)||{}).qty||(v&&v.v>=1?Math.round(v.v):0),nameOf(r))}</div>`;
+<p>${how}, menos ${tx} de imposto${so?' e 2,5% de taxa do pedido':''}: você recebe <b>${fmt(c.rev)}</b> por item.${v&&v.a?(c.dest===BM?` Na última semana, o Mercado Negro comprou ~${num1(v.v)} por dia, a ${fmt(v.a)} em média.`:` Na última semana, ${esc(locName(c.dest))} vendeu ~${num1(v.v)} por dia, a ${fmt(v.a)} em média.`):v?` Nenhuma venda registrada em ${esc(locName(c.dest))} na última semana.`:''} No jogo, procure por <b>${esc(fullName(r))}</b>${r.e?` com encantamento .${r.e}`:''}.${city&&[c.c,c.dest].some(x=>x==='Caerleon'||x==='Brecilien')?' Atenção: a rota passa por zona vermelha ou pelas Brumas.':''}</p>${S.view==='bmo'?bmoTip(r,c,v):''}${wLine(r.id,(BAG.find(b=>b.id===r.id&&b.q===r.q)||{}).qty||(v&&v.v>=1?Math.round(v.v):0),nameOf(r))}</div>`;
   }
   return h;
 }
+function bmoTip(r,c,v){const n=v&&v.v>=1?Math.floor(v.v):1,cq=c.comp?capQ(BM,r.id,r.q,'s',c.comp):null;
+  return `<p class="bmo-tip"><b>Quanto pôr no pedido:</b> até ${fmt(n)}, que é o que o Mercado Negro compra em mais ou menos 1 dia. Com mais que isso, o pedido demora mais para sair e você fica mais tempo com o dinheiro parado.${c.comp?` <b>Concorrência:</b> o pedido de venda mais barato lá está a ${fmt(c.comp)}${cq?`, com ${fmt(cq.n)} ${cq.n===1?'unidade':'unidades'} (sua captura, ${ago(cq.d)})`:''}. O seu fica 1 prata abaixo, então sai antes dele.`:''} Se alguém puser um pedido mais barato que o seu, o dele sai primeiro: passe no Mercado Negro de vez em quando e baixe o preço se precisar. Até ${short(c.profit*(v?Math.max(v.v,1):1))} de lucro por dia é o máximo, se o Mercado Negro comprar tudo de você.</p>`}
 function labels(){
   const city=isCity();
   syncTabs();
   $('#go').textContent=busy?'Cancelar':'Buscar';
   for(const m of MENUS)drawMenu(m);drawOpts();
-  $('#introT').textContent=city?'Flips entre cidades':'Flips para o Mercado Negro';
-  $('#introP').textContent=city?'Aqui você acha itens e recursos que valem mais numa cidade do que em outra. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. O lucro por unidade costuma ser pequeno, mas alguns vendem milhares por dia.':'O Mercado Negro de Caerleon compra equipamentos para os monstros dropparem. Aqui você acha itens que custam menos numa cidade do que ele está pagando. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. Quando comprar um item, aperte Comprei para acompanhar o lucro na sua bolsa.';
+  const bmo=S.view==='bmo';
+  $('#introT').textContent=city?'Flips entre cidades':bmo?'Pedido de venda no Mercado Negro':'Flips para o Mercado Negro';
+  $('#introP').textContent=city?'Aqui você acha itens e recursos que valem mais numa cidade do que em outra. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. O lucro por unidade costuma ser pequeno, mas alguns vendem milhares por dia.':bmo?'Aqui você acha itens que o Mercado Negro compra todo dia (5 ou mais por dia, dá para mudar em Filtros) e que dão lucro com pedido de venda. Você compra na cidade, cria um pedido de venda no Mercado Negro 1 prata abaixo do mais barato que já está lá e espera ele comprar. Rende mais do que vender na hora, mas o dinheiro volta aos poucos.':'O Mercado Negro de Caerleon compra equipamentos para os monstros dropparem. Aqui você acha itens que custam menos numa cidade do que ele está pagando. Escolha o grau, o encantamento e as cidades lá em cima e aperte Buscar. Quando comprar um item, aperte Comprei para acompanhar o lucro na sua bolsa.';
   estimate();
 }
 document.addEventListener('click',e=>{if(e.target.closest('#offMine')){S.onlyMine=false;save();drawOpts();compute()}});
 function syncModes(){document.querySelectorAll('#buySeg [data-buym]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.buym===(S.mode==='order'?'order':'instant'))));
-  document.querySelectorAll('#sellSeg [data-sellm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sellm===(S.sell==='order'?'order':'direct'))))}
+  document.querySelectorAll('#sellSeg [data-sellm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sellm===(S.sell==='order'?'order':'direct'))));
+  const sg=$('#sellSeg'),fixed=S.view==='bmo';sg.hidden=fixed;if(sg.previousElementSibling)sg.previousElementSibling.hidden=fixed;const fx=$('#sellFix');if(fx)fx.hidden=!fixed}
 document.querySelector('.tmode').addEventListener('click',e=>{const b=e.target.closest('[data-buym],[data-sellm]');if(!b)return;
   if(b.dataset.buym){if(S.mode===b.dataset.buym)return;S.mode=b.dataset.buym}else{if(S.sell===b.dataset.sellm)return;S.sell=b.dataset.sellm}
   save();drawOpts();syncModes();compute();bagCalc()});
@@ -995,7 +1008,7 @@ function addToBag(k){
   const [id,qs]=k.split('|'),q=+qs;
   let i=BAG.findIndex(b=>b.id===id&&b.q===q);
   if(i<0){const r=ROWS.find(x=>x.id===id&&x.q===q),c=r&&r.best;
-    BAG.push({id,q,qty:1,at:Date.now(),total:Math.round(c?c.price:0),city:c?c.c:'',dest:c?c.dest:BM,buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'&&c?c.sp:null});
+    BAG.push({id,q,qty:1,at:Date.now(),total:Math.round(c?c.price:0),city:c?c.c:'',dest:c?c.dest:BM,buy:S.mode==='order'?'order':'direct',sell:sellOrd()?'order':'direct',sellPrice:sellOrd()&&c?c.sp:null});
     i=BAG.length-1;saveBag();render()}
   renderBag();
   const inp=document.querySelector(`.bc[data-i="${i}"] .qty`);
@@ -2004,7 +2017,7 @@ function bank(){const B=S.bank;if(!B)return null;
 function bankFit(r,K){return r.best.cost>=K.lo&&r.best.cost<=Math.min(K.hi,K.free)}
 function bankPlan(K){if(!K||!ROWS.length)return [];let free=K.free;
   const cand=filtered(true).filter(r=>r.best.profit>0&&r.best.cost>=K.lo&&r.best.cost<=K.hi).map(r=>{const v=vol(r),pd=v?v.v:0;
-    const bw=S.sell!=='order'?capQ(r.best.dest,r.id,r.q,'b',r.best.sp):null,av=S.mode!=='order'?capQ(r.best.c,r.id,r.best.q,'s',r.best.price):null;
+    const bw=!sellOrd()?capQ(r.best.dest,r.id,r.q,'b',r.best.sp):null,av=S.mode!=='order'?capQ(r.best.c,r.id,r.best.q,'s',r.best.price):null;
     return {r,qmax:Math.min(Math.max(1,Math.floor(pd)),Math.floor(K.total*BK_ONE/r.best.cost),bw?bw.n:Infinity,av?av.n:Infinity),score:r.best.roi*(pd>=3?1:pd>=1?0.8:v?0.35:0.5)}}).filter(c=>c.qmax>=1).sort((a,b)=>b.score-a.score);
   const out=[];for(const c of cand){const u=c.r.best.cost;if(free<u)continue;const q=Math.min(c.qmax,Math.floor(free/u));if(q<1)continue;
     out.push({r:c.r,q,cost:q*u,profit:q*c.r.best.profit});free-=q*u;if(out.length>=BK_LINES)break}
@@ -2048,7 +2061,7 @@ function bankSave(reset){const v=parseSilver($('#bkIn')&&$('#bkIn').value);
   S.bank={ini:v,at:reset||!S.bank?Date.now():S.bank.at,fit:S.bank?!!S.bank.fit:false};BKEDIT=false;save();drawBank();if(S.bank.fit)render()}
 function bankAdd(k,q){const [id,qs]=k.split('|'),qq=+qs,r=ROWS.find(x=>x.id===id&&x.q===qq);if(!r)return;const c=r.best;
   let b=BAG.find(x=>x.id===id&&x.q===qq);
-  if(b){b.qty+=q;b.total+=Math.round(c.price*q)}else BAG.push({id,q:qq,qty:q,at:Date.now(),total:Math.round(c.price*q),city:c.c,dest:c.dest,buy:S.mode==='order'?'order':'direct',sell:S.sell==='order'?'order':'direct',sellPrice:S.sell==='order'?c.sp:null});
+  if(b){b.qty+=q;b.total+=Math.round(c.price*q)}else BAG.push({id,q:qq,qty:q,at:Date.now(),total:Math.round(c.price*q),city:c.c,dest:c.dest,buy:S.mode==='order'?'order':'direct',sell:sellOrd()?'order':'direct',sellPrice:sellOrd()?c.sp:null});
   saveBag();renderBag();render();note(`Na bolsa: ${q} × <b>${esc(nameOf(r))}</b>. Quando vender, aperte <b>Vendi</b> na bolsa para o lucro entrar na banca.`)}
 $('#bank').addEventListener('click',e=>{const t=e.target;
   const a=t.closest('[data-bkadd]');if(a){bankAdd(a.dataset.bkadd,+a.dataset.bkq||1);return}
